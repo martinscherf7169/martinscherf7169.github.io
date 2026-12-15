@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de ahorro: cuánto ahorrar por mes</title>
+<meta name="description" content="Calculadora de ahorro gratis: cuánto ahorrar por mes para llegar a tu meta en un plazo o fecha, con interés opcional, o en cuánto tiempo llegas.">
+<link rel="canonical" href="https://martinscherf7169.github.io/herramientas/calculadora-de-ahorro/">
+<link rel="alternate" hreflang="en" href="https://martinscherf7169.github.io/en/tools/savings-goal-calculator/">
+<link rel="alternate" hreflang="es" href="https://martinscherf7169.github.io/herramientas/calculadora-de-ahorro/">
+<link rel="alternate" hreflang="x-default" href="https://martinscherf7169.github.io/herramientas/calculadora-de-ahorro/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Planisheets">
+<meta property="og:locale" content="es_419">
+<meta property="og:title" content="Calculadora de ahorro: cuánto ahorrar por mes">
+<meta property="og:description" content="Calculadora de ahorro gratis: cuánto ahorrar por mes para llegar a tu meta en un plazo o fecha, con interés opcional, o en cuánto tiempo llegas.">
+<meta property="og:url" content="https://martinscherf7169.github.io/herramientas/calculadora-de-ahorro/">
+<meta property="og:image" content="https://martinscherf7169.github.io/img/og-presupuesto.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#18203a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?v=32556e06">
+<link rel="stylesheet" href="/assets/herramientas.css?v=2471aece">
+<script>document.documentElement.classList.remove("no-js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de ahorro para tu meta","description":"Calculadora de ahorro gratis: cuánto ahorrar por mes para llegar a tu meta en un plazo o fecha, con interés opcional, o en cuánto tiempo llegas.","url":"https://martinscherf7169.github.io/herramientas/calculadora-de-ahorro/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"es","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Planisheets"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Planisheets","item":"https://martinscherf7169.github.io/"},{"@type":"ListItem","position":2,"name":"Herramientas gratis","item":"https://martinscherf7169.github.io/herramientas/"},{"@type":"ListItem","position":3,"name":"Calculadora de ahorro para tu meta","item":"https://martinscherf7169.github.io/herramientas/calculadora-de-ahorro/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo calculo cuánto ahorrar por mes?","acceptedAnswer":{"@type":"Answer","text":"Resta lo que ya tienes a tu meta y divide entre los meses que faltan. Si tu ahorro genera intereses, la cuota baja un poco: la calculadora lo considera si escribes la tasa anual."}},{"@type":"Question","name":"¿Qué tasa de interés pongo?","acceptedAnswer":{"@type":"Answer","text":"La tasa anual de tu cuenta de ahorro o inversión. Si no sabes o el dinero no genera intereses, deja 0."}},{"@type":"Question","name":"¿Incluye la inflación?","acceptedAnswer":{"@type":"Answer","text":"No. Si quieres considerarla, sube la meta a lo que crees que costará lo que quieres comprar en la fecha objetivo."}},{"@type":"Question","name":"¿Por qué el resultado en meses se redondea hacia arriba?","acceptedAnswer":{"@type":"Answer","text":"Porque con menos meses no llegarías a la meta: el último mes completa lo que falta."}},{"@type":"Question","name":"¿Se guardan mis datos?","acceptedAnswer":{"@type":"Answer","text":"No. El cálculo se hace en tu navegador."}}]}</script>
+</head>
+<body class="t-fin">
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i></i>Planisheets</a>
+<nav class="nav" aria-label="Principal"><a href="/plantilla-presupuesto-personal/">Presupuesto</a><a href="/planner-2027/">Planner 2027</a><a href="/planilla-rentabilidad-mercado-libre/">Mercado Libre</a><a href="/herramientas/">Herramientas gratis</a><a href="/guias/">Guías</a></nav>
+<a class="lang" href="/en/tools/savings-goal-calculator/" hreflang="en" lang="en">English</a>
+</div></header>
+<main>
+<section class="tool-hero"><div class="wrap"><div class="crumbs"><a href="/">Inicio</a> › <a href="/herramientas/">Herramientas gratis</a></div>
+<h1>Calculadora de ahorro para tu meta</h1><p class="lead">Escribe tu meta, lo que ya tienes y el plazo: ves cuánto ahorrar por mes. O escribe cuánto puedes ahorrar y ves en cuánto tiempo llegas.</p><p class="meta">Revisado el 15 de diciembre de 2026</p></div></section>
+<section class="tool-sec"><div class="wrap"><div class="tool" data-tool="savings">
+<form autocomplete="off">
+<label>¿Qué quieres calcular?<select name="mode">
+<option value="months">Cuánto ahorrar por mes para llegar en X meses</option>
+<option value="date">Cuánto ahorrar por mes para llegar a una fecha</option>
+<option value="amount">En cuánto tiempo llego ahorrando un monto fijo</option>
+</select></label>
+<div class="g2">
+<label>Meta de ahorro<input name="goal" type="number" inputmode="decimal" min="0" step="any" value="10000"></label>
+<label>Lo que ya tienes ahorrado<input name="current" type="number" inputmode="decimal" min="0" step="any" value="1000"></label>
+<label data-mode="months">Plazo (meses)<input name="months" type="number" inputmode="numeric" min="1" step="1" value="12"></label>
+<label data-mode="date" hidden>Fecha objetivo<input name="date" type="date"></label>
+<label data-mode="amount" hidden>Ahorro por mes<input name="monthly" type="number" inputmode="decimal" min="0" step="any" value="500"></label>
+<label>Interés anual (%)<input name="rate" type="number" inputmode="decimal" min="0" step="any" value="0"><small>Opcional. Capitalización mensual.</small></label>
+</div>
+</form>
+<div class="out" aria-live="polite">
+<div data-mode="months date">Necesitas ahorrar por mes</div>
+<div data-mode="amount" hidden>Tiempo para llegar a tu meta</div>
+<div class="res" data-o="big"></div><div class="sub" data-o="detail"></div>
+<div class="bar"></div>
+<div class="legend"><span><b class="c3"></b>Ya ahorrado</span><span><b class="c1"></b>Tus depósitos</span><span><b class="c4"></b>Intereses</span></div>
+<div class="row"><span>Total que depositas</span><span data-o="deposits"></span></div>
+<div class="row"><span>Intereses ganados</span><span data-o="interest"></span></div>
+<div class="row tot"><span>Saldo final</span><span data-o="final"></span></div>
+<p class="note">Supone depósitos al final de cada mes y una tasa fija. Cálculo en tu navegador.</p>
+</div></div></div></section>
+<section><div class="wrap"><div class="final rv t-fin"><h2>¿Quieres hacerlo con todo tu año?</h2><p>La herramienta gratis calcula un caso. Presupuesto Personal 2027 lo hace con todo: Plantilla de presupuesto mensual y anual en tu moneda: gastos, pagos a plazos y metas de ahorro, con resumen anual automático.</p>
+<div class="cta-row" style="justify-content:center"><a class="btn big soon" href="/herramientas/calculadora-regla-50-30-20/" data-soon="presupuesto">Disponible muy pronto</a><a class="btn ghost" href="/plantilla-presupuesto-personal/">Ver Presupuesto 2027</a></div></div></div></section>
+<section><div class="wrap"><article class="art" style="padding-top:0"><h2>Cómo usar la calculadora de ahorro</h2>
+<p>Elige qué quieres saber. Si tienes un plazo, escribe tu meta, lo que ya tienes ahorrado y la cantidad de meses (o una fecha): la calculadora te dice cuánto separar cada mes. Si ya sabes cuánto puedes ahorrar por mes, elige la tercera opción y te dice en cuántos meses llegas y en qué mes y año.</p>
+<h2>La fórmula</h2>
+<p>Sin interés, la cuenta es directa: <b>(meta − lo ahorrado) ÷ meses</b>. Para juntar 10.000 en 12 meses, empezando con 1.000, necesitas 750 por mes.</p>
+<p>Con interés, el dinero que ya tienes y cada depósito crecen mes a mes. La calculadora usa la tasa anual dividida entre 12 (capitalización mensual) y supone que depositas al final de cada mes. La cuota mensual sale de despejar el valor futuro de una serie de depósitos:</p>
+<p><b>cuota = (meta − ahorrado × (1 + i)<sup>n</sup>) × i ÷ ((1 + i)<sup>n</sup> − 1)</b>, donde <i>i</i> es la tasa mensual y <i>n</i> la cantidad de meses.</p>
+<h2>Ejemplo</h2>
+<p>Meta: 12.000 en 12 meses, sin ahorro previo. Sin interés necesitas 1.000 por mes. Con una cuenta que paga 6 % anual (0,5 % por mes) alcanza con unos <b>972,80 por mes</b>: depositas 11.673,60 y los 326,40 restantes los ponen los intereses.</p>
+<h2>Consejos para llegar a la meta</h2>
+<ul>
+<li>Programa una transferencia automática el día que cobras, por el monto que te dio la calculadora.</li>
+<li>Usa una cuenta separada para cada meta grande, así no la mezclas con tus gastos.</li>
+<li>Si la cuota no te alcanza, alarga el plazo o baja la meta en lugar de abandonarla.</li>
+<li>Revisa la tasa: la calculadora supone que no cambia. Si es variable, recalcula cada tanto.</li>
+</ul>
+<p>Funciona con cualquier moneda: escribe los montos en la tuya.</p>
+<h2>Preguntas frecuentes</h2><div class="faq"><details class="rv"><summary>¿Cómo calculo cuánto ahorrar por mes?</summary><p><p>Resta lo que ya tienes a tu meta y divide entre los meses que faltan. Si tu ahorro genera intereses, la cuota baja un poco: la calculadora lo considera si escribes la tasa anual.</p></p></details><details class="rv"><summary>¿Qué tasa de interés pongo?</summary><p><p>La tasa anual de tu cuenta de ahorro o inversión. Si no sabes o el dinero no genera intereses, deja 0.</p></p></details><details class="rv"><summary>¿Incluye la inflación?</summary><p><p>No. Si quieres considerarla, sube la meta a lo que crees que costará lo que quieres comprar en la fecha objetivo.</p></p></details><details class="rv"><summary>¿Por qué el resultado en meses se redondea hacia arriba?</summary><p><p>Porque con menos meses no llegarías a la meta: el último mes completa lo que falta.</p></p></details><details class="rv"><summary>¿Se guardan mis datos?</summary><p><p>No. El cálculo se hace en tu navegador.</p></p></details></div>
+
+</article></div></section>
+<section class="alt"><div class="wrap"><div class="center"><div class="kicker">Herramientas gratis relacionadas</div></div><div class="grid"><a class="card rv d0" href="/herramientas/calculadora-comisiones-etsy/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>Calculadora de comisiones de Etsy</h3><p>Calcula gratis las comisiones de Etsy: publicación, 6,5 % de transacción, procesamiento por país, Offsite Ads y tarifa regulatoria. Ve tu ganancia real.</p></a><a class="card rv d1" href="/herramientas/calculadora-costos-mercado-libre/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>Calculadora de costos de Mercado Libre</h3><p>Calcula gratis tus costos de Mercado Libre en México o Argentina: comisión por categoría, envío, cuotas, retenciones y tu ganancia neta por venta.</p></a><a class="card rv d2" href="/herramientas/calculadora-comisiones-amazon/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>Calculadora de comisiones de Amazon</h3><p>Calcula gratis la comisión por referencia de Amazon.com por categoría, el plan Individual o Professional y tu ganancia neta por venta.</p></a></div></div></section>
+</main>
+<footer><div class="wrap cols">
+<div><p class="fh">Planisheets</p><p>Plantillas de Excel y Google Sheets, planners imprimibles y herramientas gratis para organizar tu dinero, tu tiempo y tu negocio. Para cualquier país, en español y en inglés.</p><p>Los pagos se procesan en el checkout seguro de Impultienda. Mercado Libre y Etsy son marcas de sus respectivos titulares; este sitio no tiene relación con esas empresas. Herramientas de organización: no son asesoría financiera, contable ni fiscal.</p></div>
+<div><p class="fh">Productos</p><a href="/plantilla-presupuesto-personal/">Presupuesto 2027</a><a href="/planner-2027/">Planner 2027</a><a href="/planilla-rentabilidad-mercado-libre/">Rentabilidad Mercado Libre</a><a href="/kit-organiza-tu-2027/">Kit 2027</a></div>
+<div><p class="fh">Herramientas gratis</p><a href="/herramientas/">Herramientas gratis</a><a href="/herramientas/calculadora-comisiones-etsy/">Calculadora de comisiones de Etsy</a><a href="/herramientas/calculadora-costos-mercado-libre/">Calculadora de costos de Mercado Libre</a><a href="/herramientas/calculadora-comisiones-amazon/">Calculadora de comisiones de Amazon</a><a href="/herramientas/calculadora-regla-50-30-20/">Calculadora de la regla 50 30 20</a><a href="/herramientas/calculadora-de-ahorro/">Calculadora de ahorro para tu meta</a><a href="/herramientas/calendario-2027-para-imprimir/">Calendario 2027 para imprimir</a><a href="/herramientas/habit-tracker-para-imprimir/">Habit tracker para imprimir</a></div>
+<div><p class="fh">Guías</p><a href="/guias/">Guías extra</a><a href="/guias/feriados-2027-argentina/">Feriados 2027 Argentina</a><a href="/guias/cuanto-cobra-mercado-libre-por-vender/">Cuánto cobra Mercado Libre</a><a href="/guias/como-calcular-ganancia-mercado-libre/">Calcular ganancia en ML</a><a href="/guias/como-hacer-planilla-de-gastos-mensuales-excel/">Planilla de gastos en Excel</a><a href="/guias/como-calcular-aguinaldo-2027/">Calcular el aguinaldo 2027</a></div>
+</div></footer>
+<script src="/assets/app.js?v=32556e06" defer></script>
+<script src="/assets/herramientas.js?v=2471aece" defer></script>
+</body></html>

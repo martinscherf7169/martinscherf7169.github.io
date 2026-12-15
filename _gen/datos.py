@@ -1,46 +1,53 @@
-"""Datos del sitio: URLs, checkouts, productos. Editá acá y corré: python3 _gen/build.py"""
+"""Datos del sitio Planisheets: URLs, UTM y checkouts.
+Los checkouts se leen de productos/_checkouts.json (lo escribe el hilo T15). Regenerar: python3 _gen/build.py"""
+import json
+import os
 
 SITE = "https://martinscherf7169.github.io"   # raíz (repo martinscherf7169.github.io)
-MARCA = "Planillas y Agendas AR"
-UTM = "utm_source=sitio&utm_medium=organico&utm_campaign=sitio-pyaar&utm_content={pagina}"
-CHECKOUT_BASE = "https://planillas-agendas-ar.impultienda.ar/checkout/"
+MARCA = "Planisheets"
+UTM = "utm_source=sitio&utm_medium=organico&utm_campaign=planisheets-{lang}&utm_content={pagina}"
+CHECKOUTS_JSON = os.path.normpath(os.path.join(os.path.dirname(__file__), "../../../productos/_checkouts.json"))
 
-PRODUCTOS = {
-    "fin": dict(
-        slug="planilla-gastos-mensuales-excel",
-        checkout=CHECKOUT_BASE + "finanzas-personales-2027",
-        nombre="Finanzas Personales 2027 Argentina",
-        corto="Planilla de gastos 2027",
-        precio="6",
-        img="finanzas-01-portada", og="og-finanzas.jpg", tema="t-fin", tag="Excel + Google Sheets",
-        resumen="La planilla de gastos mensuales pensada para Argentina: cuotas de tarjeta, aguinaldo y ahorro en dólares, con resumen anual automático.",
-    ),
-    "age": dict(
-        slug="agenda-2027-imprimible-pdf",
-        checkout=CHECKOUT_BASE + "agenda-2027-argentina",
-        nombre="Agenda 2027 Argentina",
-        corto="Agenda 2027 para imprimir",
-        precio="5",
-        img="agenda-01-portada", og="og-agenda.jpg", tema="t-age", tag="PDF A4, A5 y tablet",
-        resumen="Agenda y planner 2027 en PDF con los feriados nacionales de Argentina ya marcados. Incluye de regalo la Agenda Docente 2027.",
-    ),
-    "ml": dict(
-        slug="calculadora-mercado-libre",
-        checkout=CHECKOUT_BASE + "rentabilidad-mercado-libre",
-        nombre="Planilla de Rentabilidad para Mercado Libre",
-        corto="Rentabilidad Mercado Libre",
-        precio="12",
-        img="rentabilidad-01-portada", og="og-rentabilidad.jpg", tema="t-ml", tag="Excel + Google Sheets",
-        resumen="Cargás precio y costo, y te dice cuánto ganás de verdad en cada venta de Mercado Libre y cuál es tu precio mínimo.",
-    ),
-}
+# Checkouts ya conocidos y probados (T10/T11). Solo se usan si _checkouts.json no trae el producto.
+CONOCIDOS = {}
 
-# Pack "Kit Organización 2027" (lo arma el hilo T11 dentro de Impultienda).
-# Cuando exista, poné acá la URL REAL del checkout y corré el build: aparece en la home y en las landings de Finanzas y Agenda.
-PACK = dict(
-    checkout=None,   # ej.: CHECKOUT_BASE + "<slug-real-del-pack>"  — NO inventar
-    nombre="Kit Organización 2027",
-    precio="9",
-    incluye=["fin", "age"],
-    resumen="Finanzas Personales 2027 + Agenda 2027 Argentina juntas.",
-)
+
+def _url_de(v):
+    if isinstance(v, str):
+        return v, None
+    if isinstance(v, dict):
+        u = v.get("checkout") or v.get("checkout_url") or v.get("url")
+        pr = v.get("precio") or v.get("price") or v.get("precio_usd") or v.get("price_usd")
+        return u, (str(pr).replace(".0", "") if pr not in (None, "") else None)
+    return None, None
+
+
+def cargar_checkouts(productos):
+    """Devuelve {key: (url|None, precio|None)} buscando cada producto por sus 'ids' en _checkouts.json.
+    Acepta {id: url}, {id: {checkout|url, precio|price}}, {"productos": {...}} o una lista de dicts con 'id'/'producto'/'slug'."""
+    crudo = {}
+    if os.path.exists(CHECKOUTS_JSON):
+        data = json.load(open(CHECKOUTS_JSON, encoding="utf-8"))
+        if isinstance(data, dict) and isinstance(data.get("productos"), (dict, list)):
+            data = data["productos"]
+        if isinstance(data, list):
+            for d in data:
+                for c in ("id", "producto", "carpeta", "slug", "key"):
+                    if d.get(c):
+                        crudo[str(d[c])] = d
+        elif isinstance(data, dict):
+            crudo = data
+    out = {}
+    for k, p in productos.items():
+        url = precio = None
+        for i in p["ids"]:
+            if i in crudo:
+                url, precio = _url_de(crudo[i])
+                if url:
+                    break
+        if not url and k in CONOCIDOS:
+            url = CONOCIDOS[k]
+        if url and not url.startswith("https://"):
+            url = None
+        out[k] = (url, precio)
+    return out

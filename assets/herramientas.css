@@ -1,0 +1,73 @@
+/* Planisheets: styles for the free tools (/herramientas/, /en/tools/). Scoped to [data-tool]. */
+[data-tool] fieldset{border:0;padding:0;margin:0;display:grid;gap:14px;min-width:0}
+[data-tool] fieldset[hidden],[data-tool] [hidden]{display:none!important}
+[data-tool] legend{font-weight:700;font-size:.95rem;margin-bottom:4px;padding:0}
+[data-tool] .g2,[data-tool] .g3{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-tool] .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:520px){[data-tool] .g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[data-tool] label small,[data-tool] .hint{font-weight:400;color:var(--muted);font-size:.8rem}
+[data-tool] label.chk{display:flex;align-items:center;gap:10px;font-weight:600}
+[data-tool] label.chk input{width:22px;height:22px;flex:none;accent-color:var(--p)}
+[data-tool] input[readonly]{background:var(--soft);color:var(--muted)}
+[data-tool] .res{overflow-wrap:anywhere}
+[data-tool] .sub{color:var(--muted);font-size:.9rem;min-height:1.4em}
+[data-tool] .row.hl{font-weight:700}
+[data-tool] .warn{background:#fff4d6;border:1px solid #f3d27a;color:#6b4e00;border-radius:12px;padding:10px 12px;font-size:.85rem}
+[data-tool] .bar{margin:8px 0 4px}
+[data-tool] .bar .c1,[data-tool] .legend .c1{background:var(--p)}
+[data-tool] .bar .c2,[data-tool] .legend .c2{background:#f59e0b}
+[data-tool] .bar .c3,[data-tool] .legend .c3{background:#9ca3af}
+[data-tool] .bar .c4,[data-tool] .legend .c4{background:#16a34a}
+[data-tool] .bar .c5,[data-tool] .legend .c5{background:#c7d2fe}
+[data-tool] .tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+[data-tool] .tbl th,[data-tool] .tbl td{text-align:left;padding:6px 4px;border-bottom:1px dashed var(--line)}
+[data-tool] .tbl td.n,[data-tool] .tbl th.n{text-align:right;white-space:nowrap}
+[data-tool] .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[data-tool] .habit-in{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){[data-tool] .habit-in{grid-template-columns:1fr}}
+
+/* printable tools: controls on top, the sheet preview below */
+.tool.tool-print{grid-template-columns:minmax(0,1fr)!important}
+.tool-print .preview{padding:20px;background:var(--soft);overflow-x:auto}
+.tool-print .src{font-size:.8rem;color:var(--muted);padding:0 28px 20px;margin:0}
+.print-area{color:#111;font-size:12px}
+.print-area .sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 auto 18px;max-width:1060px;min-width:640px}
+.print-area .sheet-t{font-size:1.4rem;margin:0 0 10px;color:#111}
+.print-area .ygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 16px}
+.print-area .ym h3{font-size:.85rem;margin:0 0 3px;text-transform:capitalize;color:var(--p)}
+.print-area .mgrid{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+.print-area .mgrid th{font-size:.62rem;color:#666;font-weight:600;padding:1px 0}
+.print-area .mgrid td{font-size:.7rem;padding:2px 0;line-height:1.25}
+.print-area .mgrid td.we{color:#888}
+.print-area .mgrid td.hol span{display:inline-block;min-width:1.6em;border-radius:50%;background:var(--p);color:#fff;font-weight:700}
+.print-area .hol-list{columns:3;column-gap:22px;margin:12px 0 0;padding:0;list-style:none;font-size:.68rem;line-height:1.35}
+.print-area .hol-list li{break-inside:avoid;padding:1px 0}
+.print-area .mgrid.big th{font-size:.8rem;padding:4px 0;text-transform:capitalize}
+.print-area .mgrid.big td{height:78px;vertical-align:top;text-align:left;border:1px solid #ccc;padding:4px 6px;font-size:.9rem}
+.print-area .mgrid.big td small{display:block;font-size:.62rem;color:var(--p);line-height:1.2;margin-top:2px}
+.print-area .mgrid.big td.hol span{border-radius:6px;padding:0 4px}
+.print-area .hol-foot{font-size:.7rem;color:#666;margin:6px 0 0}
+.print-area .hgrid{width:100%;border-collapse:collapse;table-layout:fixed}
+.print-area .hgrid th,.print-area .hgrid td{border:1px solid #bbb;text-align:center;font-size:.62rem;padding:0}
+.print-area .hgrid thead th{padding:2px 0;line-height:1.1}
+.print-area .hgrid thead th small{display:block;color:#777;font-weight:400;text-transform:uppercase}
+.print-area .hgrid .hn{width:22%;text-align:left;padding:0 6px;font-size:.8rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.print-area .hgrid tbody tr{height:34px}
+.print-area .hgrid .we{background:#f3f3f6}
+
+@media print{
+  body:has(.print-area) > *:not(main){display:none!important}
+  body:has(.print-area) main > *:not(.tool-sec):not(:has(.tool-sec)),
+  body:has(.print-area) main section:not(.tool-sec){display:none!important}
+  body:has(.print-area) .tool-sec *:not(:has(.print-area)):not(.print-area):not(.print-area *){display:none!important}
+  body:has(.print-area){background:#fff!important}
+  body:has(.print-area) .tool-sec,body:has(.print-area) .tool-sec *:has(.print-area){display:block!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important;max-width:none!important}
+  .print-area{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .print-area .sheet{border:0;border-radius:0;padding:0;margin:0;max-width:none;min-width:0;page-break-after:always;break-after:page}
+  .print-area .sheet:last-child{page-break-after:auto;break-after:auto}
+  .print-area .ygrid{gap:6px 14px}
+  .print-area .mgrid.big td{height:20mm}
+  .print-area .hgrid tbody tr{height:13mm}
+}
+.tool label [data-cur]{display:contents}
+.tool label{align-content:start}

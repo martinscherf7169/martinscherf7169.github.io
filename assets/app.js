@@ -1,4 +1,4 @@
-/* Planillas y Agendas AR — interacciones (vanilla, sin dependencias) */
+/* Planisheets — interacciones (vanilla, sin dependencias) */
 (function () {
   "use strict";
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -184,4 +184,17 @@
       var cnt = $("#findes-n"); if (cnt) cnt.textContent = out.length;
     }
   }
+})();
+/* Demo del CRM (landing en inglés): ingreso esperado ponderado por etapa */
+(function () {
+  var box = document.getElementById("crm-demo");
+  if (!box) return;
+  var f = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+  function calc() {
+    var v = box.querySelectorAll("[data-v]"), s = box.querySelectorAll("[data-s]"), open = 0, exp = 0;
+    for (var i = 0; i < v.length; i++) { var x = parseFloat(v[i].value) || 0; open += x; exp += x * parseFloat(s[i].value); }
+    document.getElementById("crm-open").textContent = f.format(open);
+    document.getElementById("crm-exp").textContent = f.format(exp);
+  }
+  box.addEventListener("input", calc); box.addEventListener("change", calc); calc();
 })();

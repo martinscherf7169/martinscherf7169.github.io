@@ -1,83 +1,130 @@
 #!/usr/bin/env python3
-"""Genera el sitio estático de Planillas y Agendas AR.
+"""Genera el sitio estático bilingüe de Planisheets (español neutro en /, inglés en /en/).
 Uso: python3 _gen/build.py   (desde sitio/planillas-agendas-ar/)
-Escribe los .html en la raíz del sitio, más sitemap.xml y robots.txt."""
+Lee productos/_checkouts.json (T15) para los botones de compra. Escribe los index.html, sitemap.xml (con hreflang),
+robots.txt, 404.html y las redirecciones de las URLs viejas."""
+import hashlib
 import html
 import json
 import os
+import re
+import shutil
 import sys
 from datetime import date
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
-from datos import SITE, MARCA, UTM, PRODUCTOS, PACK  # noqa: E402
-import contenido as C  # noqa: E402
+from datos import SITE, MARCA, UTM, cargar_checkouts  # noqa: E402
+import intl as I  # noqa: E402
+import contenido as C  # noqa: E402  (guías extra de Argentina)
+try:
+    from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
+except ImportError:
+    HERRAMIENTAS = []
 
 HOY = date.today().isoformat()
-import hashlib
-VER = hashlib.md5(open(os.path.join(RAIZ, "assets/estilo.css"), "rb").read() + open(os.path.join(RAIZ, "assets/app.js"), "rb").read()).hexdigest()[:8]  # cache-busting
 E = html.escape
+P = I.PRODUCTOS
+TOOLS = {t["id"]: t for t in HERRAMIENTAS}
+CHECKOUTS = cargar_checkouts(P)
+for _k, (_u, _pr) in CHECKOUTS.items():
+    if _pr:
+        P[_k]["precio"] = _pr
 
 
-def buy(k, pagina):
-    """URL de checkout de Impultienda con UTM (probado: responde 200 con los parámetros)."""
-    url = PRODUCTOS[k]["checkout"] if k != "pack" else PACK["checkout"]
-    return url + "?" + UTM.format(pagina=pagina)
+def _ver(*files):
+    h = hashlib.md5()
+    for f in files:
+        fp = os.path.join(RAIZ, f)
+        if os.path.exists(fp):
+            h.update(open(fp, "rb").read())
+    return h.hexdigest()[:8]
+
+
+VER = _ver("assets/estilo.css", "assets/app.js")
+VER_T = _ver("assets/herramientas.css", "assets/herramientas.js")
+HAY_TOOLS_ASSETS = os.path.exists(os.path.join(RAIZ, "assets/herramientas.js"))
+URLS = []          # (path, prioridad, {lang: path} alternates)
+
+
+def tool_path(tid, lang):
+    t = TOOLS[tid]
+    return f"/herramientas/{t['es']['slug']}/" if lang == "es" else f"/en/tools/{t['en']['slug']}/"
+
+
+def ppath(k):
+    return f"/{P[k]['slug']}/"
+
+
+# ------------------------------------------------------------------ helpers
+def buy_url(k, pagina):
+    url = CHECKOUTS[k][0]
+    if not url:
+        return None
+    return url + ("&" if "?" in url else "?") + UTM.format(lang=P[k]["lang"], pagina=pagina)
 
 
 def btn(k, pagina, texto=None, cls="btn big"):
-    p = PRODUCTOS[k] if k != "pack" else PACK
-    texto = texto or f"Comprar · USD {p['precio']}"
-    return f'<a class="{cls}" href="{E(buy(k, pagina))}" rel="nofollow noopener" data-buy="{k}">{texto} <span class="arr">→</span></a>'
+    lang = P[k]["lang"]
+    U = I.UI[lang]
+    url = buy_url(k, pagina)
+    if not url:   # sin checkout todavía: no se inventa URL; se manda a la herramienta gratis
+        demo = I.DEMO.get(k)
+        dest = tool_path(demo, lang) if demo in TOOLS else U["tools_path"]
+        return f'<a class="{cls} soon" href="{dest}" data-soon="{k}">{U["pronto"]}</a>'
+    texto = texto or U["buy_price"].format(p=P[k]["precio"])
+    return f'<a class="{cls}" href="{E(url)}" rel="nofollow noopener" data-buy="{k}">{texto} <span class="arr">→</span></a>'
 
 
 def ld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "</script>"
 
 
-def faq_ld(faqs):
-    return {"@context": "https://schema.org", "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": q,
-                            "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faqs]}
-
-
 def strip(s):
-    import re
     return re.sub(r"<[^>]+>", "", s)
 
 
-def product_ld(k, path, desc):
-    p = PRODUCTOS[k]
-    return {"@context": "https://schema.org", "@type": "Product", "name": p["nombre"],
-            "description": desc, "image": [f"{SITE}/img/{p['og']}"],
-            "brand": {"@type": "Brand", "name": MARCA}, "sku": p["slug"],
-            "offers": {"@type": "Offer", "price": p["precio"], "priceCurrency": "USD",
-                       "availability": "https://schema.org/InStock", "url": f"{SITE}{path}",
-                       "seller": {"@type": "Organization", "name": MARCA}}}
+def faq_ld(faqs):
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in faqs]}
 
 
 def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
-            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u}
-                                for i, (n, u) in enumerate(items)]}
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(items)]}
 
 
-def head(title, desc, path, og_img, tema="", schemas=(), og_type="website", kw=None):
+def product_ld(k, desc):
+    p = P[k]
+    o = {"@type": "Offer", "price": p["precio"], "priceCurrency": "USD", "availability": "https://schema.org/InStock" if CHECKOUTS[k][0] else "https://schema.org/PreOrder",
+         "url": SITE + ppath(k), "seller": {"@type": "Organization", "name": MARCA}}
+    return {"@context": "https://schema.org", "@type": "Product", "name": p["nombre"], "description": desc,
+            "image": [f"{SITE}/img/{p['og']}"], "brand": {"@type": "Brand", "name": MARCA}, "sku": p["slug"].split("/")[-1],
+            "inLanguage": p["lang"], "offers": o}
+
+
+def head(lang, title, desc, path, og_img, tema="", schemas=(), alt=None, og_type="website", tools_css=False, robots="index,follow,max-image-preview:large"):
+    U = I.UI[lang]
     canon = SITE + path
+    alt = alt or {lang: path}
+    hl = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">\n' for l, u in sorted(alt.items()))
+    if len(alt) > 1:
+        hl += f'<link rel="alternate" hreflang="x-default" href="{SITE}{alt.get("es", path)}">\n'
+    tcss = f'<link rel="stylesheet" href="/assets/herramientas.css?v={VER_T}">\n' if tools_css and HAY_TOOLS_ASSETS else ""
     s = "".join(ld(x) for x in schemas)
     return f"""<!doctype html>
-<html lang="es-AR" class="no-js">
+<html lang="{U['html_lang']}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{canon}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+{hl}<meta name="robots" content="{robots}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{MARCA}">
-<meta property="og:locale" content="es_AR">
+<meta property="og:locale" content="{U['og_locale']}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{canon}">
@@ -89,44 +136,50 @@ def head(title, desc, path, og_img, tema="", schemas=(), og_type="website", kw=N
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/estilo.css?v={VER}">
-<script>document.documentElement.classList.remove("no-js")</script>
+{tcss}<script>document.documentElement.classList.remove("no-js")</script>
 {s}
 </head>
 <body class="{tema}">
 """
 
 
-def header(cta_k=None, pagina=""):
-    cta = btn(cta_k, pagina + "-header", f"Comprar · USD {PRODUCTOS[cta_k]['precio']}", "btn") if cta_k else ""
+def header(lang, alt=None, cta_k=None, pagina=""):
+    U = I.UI[lang]
+    otro = "en" if lang == "es" else "es"
+    dest = (alt or {}).get(otro, "/en/" if otro == "en" else "/")
+    nav = "".join(f'<a href="{u}">{E(t)}</a>' for t, u in U["nav"])
+    cta = btn(cta_k, pagina + "-header", None, "btn") if cta_k else ""
+    home = "/" if lang == "es" else "/en/"
     return f"""<header class="top"><div class="wrap">
-<a class="logo" href="/"><i></i>{MARCA}</a>
-<nav class="nav" aria-label="Principal">
-<a href="/{PRODUCTOS['fin']['slug']}/">Finanzas 2027</a>
-<a href="/{PRODUCTOS['age']['slug']}/">Agenda 2027</a>
-<a href="/{PRODUCTOS['ml']['slug']}/">Mercado Libre</a>
-<a href="/guias/">Guías</a>
-</nav>{cta}
+<a class="logo" href="{home}"><i></i>{MARCA}</a>
+<nav class="nav" aria-label="{'Principal' if lang == 'es' else 'Main'}">{nav}</nav>
+<a class="lang" href="{dest}" hreflang="{otro}" lang="{otro}">{U['otro_idioma']}</a>{cta}
 </div></header>
 """
 
 
-def footer(extra_sticky=""):
-    g = "".join(f'<a href="/guias/{a["slug"]}/">{E(a["menu"])}</a>' for a in C.ARTICULOS)
-    p = "".join(f'<a href="/{v["slug"]}/">{E(v["corto"])}</a>' for v in PRODUCTOS.values())
-    return f"""{extra_sticky}
+def footer(lang, extra="", tools_js=False):
+    U = I.UI[lang]
+    prods = "".join(f'<a href="{ppath(k)}">{E(P[k]["corto"])}</a>' for k in I.ORDEN[lang])
+    tools = "".join(f'<a href="{tool_path(t["id"], lang)}">{E(t[lang]["h1"])}</a>' for t in HERRAMIENTAS)
+    guias = f'<div><p class="fh">{U["foot_guias"]}</p><a href="/guias/">Guías extra</a>' + "".join(f'<a href="/guias/{a["slug"]}/">{E(a["menu"])}</a>' for a in C.ARTICULOS) + "</div>" if lang == "es" else ""
+    tjs = f'<script src="/assets/herramientas.js?v={VER_T}" defer></script>' if tools_js and HAY_TOOLS_ASSETS else ""
+    return f"""{extra}
 <footer><div class="wrap cols">
-<div><h4>{MARCA}</h4><p>Planillas de Excel y agendas imprimibles pensadas para Argentina: con nuestras cuotas, nuestros feriados y nuestros impuestos.</p>
-<p>Los pagos se hacen en el checkout seguro de Impultienda. Mercado Libre es una marca de sus respectivos titulares; este sitio no tiene relación con esa empresa.</p></div>
-<div><h4>Productos</h4>{p}</div>
-<div><h4>Guías</h4>{g}</div>
+<div><p class="fh">{MARCA}</p><p>{U['foot_txt']}</p><p>{U['foot_legal']}</p></div>
+<div><p class="fh">{U['foot_prod']}</p>{prods}</div>
+<div><p class="fh">{U['foot_tools']}</p><a href="{U['tools_path']}">{U['tools_name']}</a>{tools}</div>
+{guias}
 </div></footer>
 <script src="/assets/app.js?v={VER}" defer></script>
+{tjs}
 </body></html>
 """
 
 
 def sticky(k, pagina, texto):
-    return f'<div class="sticky" aria-hidden="true"><span>{texto}</span>{btn(k, pagina + "-sticky", f"USD {PRODUCTOS[k]["precio"]} →", "btn")}</div>'
+    url_btn = btn(k, pagina + "-sticky", f"USD {P[k]['precio']} →", "btn")
+    return f'<div class="sticky"><span>{E(texto)}</span>{url_btn}</div>'
 
 
 def faq_html(faqs):
@@ -134,18 +187,15 @@ def faq_html(faqs):
 
 
 def stats_html(stats):
-    return "".join(f'<div class="stat rv d{i % 4}"><b data-n="{n}" data-suf="{suf}">{n}{suf}</b><span>{E(t)}</span></div>'
-                   for i, (n, suf, t) in enumerate(stats))
+    return "".join(f'<div class="stat rv d{i % 4}"><b data-n="{n}" data-suf="{suf}">{n}{suf}</b><span>{E(t)}</span></div>' for i, (n, suf, t) in enumerate(stats))
 
 
 def cards_html(items):
-    return "".join(f'<div class="card rv d{i % 3}"><div class="ico">{ico}</div><h3>{E(t)}</h3><p>{d}</p></div>'
-                   for i, (ico, t, d) in enumerate(items))
+    return "".join(f'<div class="card rv d{i % 3}"><div class="ico">{ico}</div><h3>{E(t)}</h3><p>{d}</p></div>' for i, (ico, t, d) in enumerate(items))
 
 
 def gal_html(imgs):
-    return "".join(f'<figure class="rv d{i % 2}"><img src="/img/{f}.webp" alt="{E(alt)}" width="960" height="540" loading="lazy" decoding="async"><figcaption>{E(alt)}</figcaption></figure>'
-                   for i, (f, alt) in enumerate(imgs))
+    return "".join(f'<figure class="rv d{i % 2}"><img src="/img/{f}.webp" alt="{E(a)}" width="960" height="540" loading="lazy" decoding="async"><figcaption>{E(a)}</figcaption></figure>' for i, (f, a) in enumerate(imgs))
 
 
 def marquee(items):
@@ -153,14 +203,48 @@ def marquee(items):
     return f'<div class="marquee" aria-hidden="true"><div>{s}{s}</div></div>'
 
 
-def pack_block(pagina):
-    if not PACK["checkout"]:
-        return ""  # lugar reservado: se activa al cargar la URL real en datos.py
-    nombres = " + ".join(PRODUCTOS[k]["corto"] for k in PACK["incluye"])
-    return f"""<section><div class="wrap"><div class="final rv"><div class="pill">Pack</div>
-<h2>{E(PACK['nombre'])}: {E(nombres)}</h2><p>{E(PACK['resumen'])}</p>{btn('pack', pagina + '-pack', f"Comprar el pack · USD {PACK['precio']}")}</div></div></section>"""
+def prod_card(k, i):
+    p = P[k]
+    U = I.UI[p["lang"]]
+    return f"""<a class="card prod {p['tema']} rv d{i % 3}" href="{ppath(k)}"><img src="/img/{p['img']}.webp" alt="{E(p['nombre'])}" width="960" height="540" loading="lazy">
+<div class="in"><span class="tag">{E(p['tag'])}</span><h3>{E(p['nombre'])}</h3><p>{E(p['resumen'])}</p>
+<div class="foot"><b>USD {p['precio']}</b><span class="btn sm">{U['ver_mas']} <span class="arr">→</span></span></div></div></a>"""
 
 
+def tool_cards(lang, ids=None):
+    out = ""
+    for i, t in enumerate(HERRAMIENTAS):
+        if ids and t["id"] not in ids:
+            continue
+        x = t[lang]
+        out += f'<a class="card rv d{i % 3}" href="{tool_path(t["id"], lang)}" style="text-decoration:none;color:inherit"><div class="ico">{x.get("ico", t.get("ico", "🧮"))}</div><h3>{E(x["h1"])}</h3><p>{E(x["desc"])}</p></a>'
+    return out
+
+
+def demo_html(k):
+    """Demo interactiva de la landing: la herramienta gratis correspondiente (T20) o la demo del CRM."""
+    lang = P[k]["lang"]
+    tid = I.DEMO.get(k)
+    if tid and tid in TOOLS:
+        return TOOLS[tid][lang]["tool_html"], True
+    if k == "crm":
+        return CRM_DEMO, False
+    return "", False
+
+
+CRM_DEMO = """<div class="tool" id="crm-demo"><form onsubmit="return false">
+<label>Deal 1 value (USD)<input type="number" inputmode="decimal" value="3000" min="0" data-v></label>
+<label>Stage<select data-s><option value=".1">Lead (10%)</option><option value=".3">Proposal sent (30%)</option><option value=".6" selected>Negotiation (60%)</option><option value=".9">Verbal yes (90%)</option></select></label>
+<label>Deal 2 value (USD)<input type="number" inputmode="decimal" value="1200" min="0" data-v></label>
+<label>Stage<select data-s><option value=".1">Lead (10%)</option><option value=".3" selected>Proposal sent (30%)</option><option value=".6">Negotiation (60%)</option><option value=".9">Verbal yes (90%)</option></select></label>
+<label>Deal 3 value (USD)<input type="number" inputmode="decimal" value="800" min="0" data-v></label>
+<label>Stage<select data-s><option value=".1" selected>Lead (10%)</option><option value=".3">Proposal sent (30%)</option><option value=".6">Negotiation (60%)</option><option value=".9">Verbal yes (90%)</option></select></label>
+</form><div class="out" aria-live="polite"><div class="row"><span>Open pipeline</span><b id="crm-open">$5,000</b></div>
+<div>Expected revenue (weighted)</div><div class="res" id="crm-exp">$2,240</div>
+<p class="note">Each deal counts its value × its chance to close. Example percentages; in the CRM you set your own stages.</p>{cta}</div></div>"""
+
+
+# ------------------------------------------------------------------ escritura
 def write(path, s):
     out = os.path.join(RAIZ, path.strip("/"), "index.html") if path.endswith("/") else os.path.join(RAIZ, path.lstrip("/"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -169,164 +253,330 @@ def write(path, s):
     return out
 
 
-# ----------------------------------------------------------------- landing
+def related_tools(k):
+    lang = P[k]["lang"]
+    ids = [t for t in I.LANDINGS[k].get("tools", []) if t in TOOLS]
+    if not ids:
+        return ""
+    U = I.UI[lang]
+    return f"""<section class="alt"><div class="wrap"><div class="center"><div class="kicker rv">{U['k_tools']}</div></div><div class="grid">{tool_cards(lang, ids)}</div></div></section>"""
+
+
+def kit_block(k, pagina):
+    if k not in P["kit"]["incluye"]:
+        return ""
+    kit = P["kit"]
+    return f"""<section><div class="wrap"><div class="final rv"><div class="pill">Kit</div>
+<h2>{E(kit['nombre'])}: {' + '.join(E(P[x]['corto']) for x in kit['incluye'])}</h2><p>{E(kit['resumen'])} USD {kit['precio']}.</p>
+<a class="btn big" href="{ppath('kit')}">Ver el kit <span class="arr">→</span></a></div></div></section>"""
+
+
+# ------------------------------------------------------------------ landing
 def landing(k):
-    p, L = PRODUCTOS[k], C.LANDINGS[k]
-    path, pag = f"/{p['slug']}/", L["pagina"]
-    schemas = [product_ld(k, path, L["desc"]), faq_ld(L["faq"]),
-               crumbs_ld([(MARCA, "/"), (p["corto"], path)])]
-    h = head(L["title"], L["desc"], path, p["og"], p["tema"], schemas)
-    h += header(k, pag)
+    p, L = P[k], I.LANDINGS[k]
+    lang, U = p["lang"], I.UI[p["lang"]]
+    path = ppath(k)
+    pag = "lp-" + p["slug"].split("/")[-1]
+    home = "/" if lang == "es" else "/en/"
+    schemas = [product_ld(k, L["desc"]), faq_ld(L["faq"]), crumbs_ld([(MARCA, home), (p["corto"], path)])]
+    demo, usa_tools = demo_html(k)
+    demo = demo.replace("{cta}", f'<div class="cta-in"><p>{E(p["resumen"])}</p>{btn(k, pag + "-demo", None, "btn")}</div>')
+    h = head(lang, L["title"], L["desc"], path, p["og"], p["tema"], schemas, tools_css=usa_tools)
+    h += header(lang, None, k, pag)
+    if k == "kit":
+        inc = "".join(prod_card(x, i) for i, x in enumerate(p["incluye"]))
+        kit_prods = f'<section class="alt"><div class="wrap"><div class="grid two">{inc}</div></div></section>'
+    else:
+        kit_prods = ""
     h += f"""<main>
 <section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
 <div><div class="pill">{L['pill']}</div><h1>{L['h1']}</h1><p class="lead">{L['lead']}</p>
 <ul class="chips">{''.join(f'<li>{E(c)}</li>' for c in L['chips'])}</ul>
-<div class="cta-row">{btn(k, pag + '-hero')}<div class="price">USD {p['precio']}<small>Pago con tarjeta · lo recibís por email al instante</small></div></div></div>
+<div class="cta-row">{btn(k, pag + '-hero')}<div class="price">USD {p['precio']}<small>{U['pago']}</small></div></div></div>
 <div class="hero-shot"><img src="/img/{p['img']}.webp" alt="{E(L['hero_alt'])}" width="960" height="540" fetchpriority="high"></div>
 </div></section>
 {marquee(L['marquee'])}
-<section><div class="wrap center"><div class="kicker rv">En números</div><h2 class="rv">{L['stats_h']}</h2>
-<div class="stats">{stats_html(L['stats'])}</div></div></section>
-<section class="alt"><div class="wrap"><div class="kicker rv">Probalo ahora</div><h2 class="rv">{L['tool_h']}</h2><p class="sub rv">{L['tool_sub']}</p>
-<div class="rv">{L['tool'](btn(k, pag + '-demo', L['tool_cta']))}</div></div></section>
-<section><div class="wrap"><div class="kicker rv">Qué hace por vos</div><h2 class="rv">{L['feat_h']}</h2>
+<section><div class="wrap center"><h2 class="rv">{L['stats_h']}</h2><div class="stats">{stats_html(L['stats'])}</div></div></section>
+{kit_prods}
+{f'''<section class="alt tool-sec" id="demo"><div class="wrap"><div class="kicker rv">{U['k_demo']}</div><h2 class="rv">{L['demo_h']}</h2><p class="sub rv">{L['demo_sub']}</p>
+<div class="rv">{demo}</div></div></section>''' if demo else ''}
+<section><div class="wrap"><div class="kicker rv">{U['k_feat']}</div><h2 class="rv">{L['feat_h']}</h2>
 <div class="grid">{cards_html(L['features'])}</div></div></section>
-<section class="alt"><div class="wrap"><div class="kicker rv">Capturas reales</div><h2 class="rv">{L['gal_h']}</h2>
+<section class="alt"><div class="wrap"><div class="kicker rv">{U['k_gal']}</div><h2 class="rv">{L['gal_h']}</h2>
 <div class="gal">{gal_html(L['gal'])}</div></div></section>
 <section><div class="wrap grid two" style="align-items:center">
-<div class="rv"><div class="kicker">Qué recibís</div><h2>{L['inc_h']}</h2><ul class="check">{''.join(f'<li>{x}</li>' for x in L['incluye'])}</ul></div>
+<div class="rv"><div class="kicker">{U['k_inc']}</div><h2>{L['inc_h']}</h2><ul class="check">{''.join(f'<li>{x}</li>' for x in L['incluye'])}</ul></div>
 <div class="card rv d1"><h3>{E(p['nombre'])}</h3><p style="margin-bottom:14px">{E(p['resumen'])}</p>
-<p class="price" style="font-size:2rem;color:var(--fg)">USD {p['precio']}</p><p style="margin-bottom:16px">Pago único con tarjeta de débito o crédito en el checkout seguro de Impultienda. Descarga inmediata.</p>{btn(k, pag + '-incluye')}</div>
+<p class="price" style="font-size:2rem;color:var(--fg)">USD {p['precio']}</p><p style="margin-bottom:16px">{U['pago_card']}</p>{btn(k, pag + '-incluye')}</div>
 </div></section>
-{pack_block(pag) if k in PACK['incluye'] else ''}
-<section class="alt"><div class="wrap"><div class="center"><div class="kicker rv">Preguntas frecuentes</div><h2 class="rv">Lo que suelen preguntar</h2></div>
+{kit_block(k, pag)}
+<section class="alt"><div class="wrap"><div class="center"><div class="kicker rv">{U['k_faq']}</div><h2 class="rv">{U['faq_h']}</h2></div>
 <div class="faq">{faq_html(L['faq'])}</div></div></section>
-<section><div class="wrap"><div class="final rv"><span class="blob a"></span><h2>{L['final_h']}</h2><p>{L['final_p']}</p>{btn(k, pag + '-final')}</div>
-<p class="center" style="margin-top:28px">Guías relacionadas: {' · '.join(f'<a href="/guias/{a["slug"]}/">{E(a["menu"])}</a>' for a in C.ARTICULOS if a['prod'] == k)}</p></div></section>
+{related_tools(k)}
+<section><div class="wrap"><div class="final rv"><span class="blob a"></span><h2>{L['final_h']}</h2><p>{L['final_p']}</p>{btn(k, pag + '-final')}</div></div></section>
 </main>"""
-    h += footer(sticky(k, pag, L["sticky"]))
+    h += footer(lang, sticky(k, pag, L["sticky"]), tools_js=usa_tools)
+    URLS.append((path, "0.9", {lang: path}))
     return write(path, h)
 
 
-# ----------------------------------------------------------------- home
-def home():
-    H = C.HOME
-    schemas = [{"@context": "https://schema.org", "@type": "WebSite", "name": MARCA, "url": SITE + "/", "inLanguage": "es-AR"},
-               {"@context": "https://schema.org", "@type": "Organization", "name": MARCA, "url": SITE + "/",
-                "logo": SITE + "/favicon.svg"},
+# ------------------------------------------------------------------ home
+def home(lang):
+    H, U = I.HOME[lang], I.UI[lang]
+    path = "/" if lang == "es" else "/en/"
+    alt = {"es": "/", "en": "/en/"}
+    schemas = [{"@context": "https://schema.org", "@type": "WebSite", "name": MARCA, "url": SITE + path, "inLanguage": lang},
+               {"@context": "https://schema.org", "@type": "Organization", "name": MARCA, "url": SITE + "/", "logo": SITE + "/favicon.svg"},
                faq_ld(H["faq"])]
-    h = head(H["title"], H["desc"], "/", "og-finanzas.jpg", "", schemas)
-    h += header()
-    cards = ""
-    for i, (k, cls) in enumerate((("fin", "fin"), ("age", "age"), ("ml", "ml"))):
-        p = PRODUCTOS[k]
-        cards += f"""<a class="card prod {cls} rv d{i}" href="/{p['slug']}/"><img src="/img/{p['img']}.webp" alt="{E(p['nombre'])}" width="960" height="540" loading="lazy">
-<div class="in"><span class="tag">{E(p['tag'])}</span><h3>{E(p['nombre'])}</h3><p>{E(p['resumen'])}</p>
-<div class="foot"><b>USD {p['precio']}</b><span class="btn" style="padding:10px 18px;font-size:.9rem">Ver más <span class="arr">→</span></span></div></div></a>"""
-    guias = "".join(f'<a class="card rv d{i % 3}" href="/guias/{a["slug"]}/" style="text-decoration:none;color:inherit"><div class="ico">{a["ico"]}</div><h3>{E(a["h1"])}</h3><p>{E(a["desc"])}</p></a>'
-                    for i, a in enumerate(C.ARTICULOS))
+    og = P[I.ORDEN[lang][0]]["og"]
+    h = head(lang, H["title"], H["desc"], path, og, "", schemas, alt)
+    h += header(lang, alt)
+    cards = "".join(prod_card(k, i) for i, k in enumerate(I.ORDEN[lang]))
+    otro = "en" if lang == "es" else "es"
+    otros = "".join(f'<a href="{ppath(k)}" lang="{otro}">{E(P[k]["nombre"])}</a> · ' for k in I.ORDEN[otro]).rstrip(" · ")
+    guias = ""
+    if lang == "es":
+        guias = f"""<section><div class="wrap center"><div class="kicker rv">Guías</div><h2 class="rv">{H['guias_h']}</h2><p class="sub rv">{H['guias_p']}</p><a class="btn ghost" href="/guias/">Ver las guías</a></div></section>"""
     h += f"""<main>
 <section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
-<div><div class="pill">Hecho en Argentina · para 2027</div><h1>{H['h1']}</h1><p class="lead">{H['lead']}</p>
-<div class="cta-row"><a class="btn big" href="#productos" style="background:#fff;color:#1c2350">Ver los productos <span class="arr">→</span></a><a class="btn ghost" href="/guias/">Guías gratis</a></div></div>
-<div class="hero-shot"><img src="/img/rentabilidad-03-tablero.webp" alt="Tablero de la planilla de rentabilidad con gráficos de ganancia" width="960" height="540" fetchpriority="high"></div>
+<div><div class="pill">{H['pill']}</div><h1>{H['h1']}</h1><p class="lead">{H['lead']}</p>
+<div class="cta-row"><a class="btn big inv" href="#productos">{'Ver las plantillas' if lang == 'es' else 'See the templates'} <span class="arr">→</span></a><a class="btn ghost" href="{U['tools_path']}">{U['tools_name']}</a></div></div>
+<div class="hero-shot"><img src="/img/{H['hero_img'][0]}.webp" alt="{E(H['hero_img'][1])}" width="960" height="540" fetchpriority="high"></div>
 </div></section>
 {marquee(H['marquee'])}
-<section id="productos"><div class="wrap"><div class="center"><div class="kicker rv">Productos</div><h2 class="rv">Elegí por dónde empezar a ordenar tu 2027</h2>
-<p class="sub rv">Archivos para descargar: los pagás una vez y son tuyos. Funcionan en Excel, Google Sheets (gratis) o se imprimen.</p></div>
+<section id="productos"><div class="wrap"><div class="center"><h2 class="rv">{H['prod_h']}</h2><p class="sub rv">{H['prod_sub']}</p></div>
 <div class="grid">{cards}</div></div></section>
-{pack_block('home')}
-<section class="alt"><div class="wrap center"><div class="kicker rv">En números</div><h2 class="rv">Lo que trae cada archivo</h2>
-<div class="stats">{stats_html(H['stats'])}</div></div></section>
-<section><div class="wrap"><div class="center"><div class="kicker rv">Por qué estas</div><h2 class="rv">Pensadas para cómo se vive acá</h2></div>
-<div class="grid">{cards_html(H['features'])}</div></div></section>
-<section class="alt"><div class="wrap"><div class="center"><div class="kicker rv">Guías gratis</div><h2 class="rv">Aprendé a hacer las cuentas</h2></div>
-<div class="grid">{guias}</div></div></section>
-<section><div class="wrap"><div class="center"><div class="kicker rv">Preguntas frecuentes</div><h2 class="rv">Antes de comprar</h2></div>
-<div class="faq">{faq_html(H['faq'])}</div></div></section>
+<section class="alt"><div class="wrap"><div class="center"><h2 class="rv">{H['tools_h']}</h2><p class="sub rv">{H['tools_sub']}</p></div>
+<div class="grid">{tool_cards(lang)}</div></div></section>
+<section><div class="wrap center"><h2 class="rv">{H["en_h"]}</h2><p class="sub rv">{H['en_p']}</p><p>{otros}</p></div></section>
+{guias}
+<section class="alt"><div class="wrap"><div class="center"><h2 class="rv">{I.UI[lang]['faq_h']}</h2></div><div class="faq">{faq_html(H['faq'])}</div></div></section>
 </main>"""
-    h += footer()
-    return write("/", h)
+    h += footer(lang)
+    URLS.append((path, "1.0", alt))
+    return write(path, h)
 
 
-# ----------------------------------------------------------------- artículos
+# ------------------------------------------------------------------ herramientas (T20)
+def tool_page(t, lang):
+    x, U = t[lang], I.UI[lang]
+    path = tool_path(t["id"], lang)
+    alt = {"es": tool_path(t["id"], "es"), "en": tool_path(t["id"], "en")}
+    home = "/" if lang == "es" else "/en/"
+    k = t["producto"][lang]
+    p = P[k]
+    pag = "tool-" + t["id"]
+    schemas = [{"@context": "https://schema.org", "@type": "WebApplication", "name": x["h1"], "description": x["desc"], "url": SITE + path,
+                "applicationCategory": "BusinessApplication" if t["id"] in ("etsy", "ml", "amazon", "shopify") else "UtilitiesApplication",
+                "operatingSystem": "Any", "inLanguage": lang, "isAccessibleForFree": True,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": x.get("revisado", HOY),
+                "publisher": {"@type": "Organization", "name": MARCA}},
+               crumbs_ld([(MARCA, home), (U["tools_name"], U["tools_path"]), (x["h1"], path)])]
+    if x.get("faq"):
+        schemas.append(faq_ld(x["faq"]))
+    tema = {"etsy": "t-etsy", "ml": "t-ml", "presupuesto": "t-fin", "planner": "t-age", "goals": "t-goal", "crm": "t-crm"}.get(k, "")
+    h = head(lang, x["title"], x["desc"], path, p["og"], tema, schemas, alt, tools_css=True)
+    h += header(lang, alt)
+    rev = x.get("revisado", HOY)
+    rev_txt = U["revisado"].format(f=fecha_txt(rev, lang))
+    fuentes = "".join(f'<li><a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(n)}</a></li>' for n, u in x.get("fuentes", []))
+    misma_lengua = p["lang"] == lang
+    cta_p = U["cta_tool_p"].format(n=p["nombre"], r=p["resumen"])
+    if not misma_lengua:
+        cta_p += " (" + ("en español" if lang == "en" else "en inglés") + ")"
+    cta = f"""<section><div class="wrap"><div class="final rv {p['tema']}"><h2>{U['cta_tool_h']}</h2><p>{E(cta_p)}</p>
+<div class="cta-row" style="justify-content:center">{btn(k, pag + '-' + lang)}<a class="btn ghost" href="{ppath(k)}">{U['cta_tool_btn'].format(n=E(p['corto']))}</a></div></div></div></section>"""
+    otras = [o for o in HERRAMIENTAS if o["id"] != t["id"]][:3]
+    h += f"""<main>
+<section class="tool-hero"><div class="wrap"><div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{U['tools_path']}">{U['tools_name']}</a></div>
+<h1>{x['h1']}</h1><p class="lead">{x['lead']}</p><p class="meta">{rev_txt}</p></div></section>
+<section class="tool-sec"><div class="wrap">{x['tool_html']}</div></section>
+{cta}
+<section><div class="wrap"><article class="art" style="padding-top:0">{x['cuerpo_html']}
+{f'<h2>{U["k_faq"]}</h2><div class="faq">{faq_html(x["faq"])}</div>' if x.get('faq') else ''}
+{f'<h2>{U["fuentes"]}</h2><ul class="src">{fuentes}</ul><p class="meta">{rev_txt}</p>' if fuentes else ''}
+</article></div></section>
+<section class="alt"><div class="wrap"><div class="center"><div class="kicker">{U['k_tools']}</div></div><div class="grid">{tool_cards(lang, [o['id'] for o in otras])}</div></div></section>
+</main>"""
+    h += footer(lang, tools_js=True)
+    URLS.append((path, "0.9", alt))
+    return write(path, h)
+
+
+MESES = {"es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+         "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]}
+
+
+def fecha_txt(iso, lang):
+    y, m, d = (int(v) for v in iso.split("-"))
+    return f"{d} de {MESES['es'][m - 1]} de {y}" if lang == "es" else f"{MESES['en'][m - 1]} {d}, {y}"
+
+
+def tools_hub(lang):
+    U = I.UI[lang]
+    path = U["tools_path"]
+    alt = {"es": "/herramientas/", "en": "/en/tools/"}
+    home = "/" if lang == "es" else "/en/"
+    if lang == "es":
+        t, d, h1, sub = ("Herramientas gratis: calculadoras de comisiones, presupuesto y calendario 2027",
+                         "Calculadoras gratis de comisiones de Etsy y Mercado Libre, presupuesto 50/30/20, ahorro, calendario 2027 con festivos y habit tracker para imprimir.",
+                         "Herramientas gratis", "Calculadoras y plantillas para imprimir que funcionan en el navegador, sin registrarte. Con fuentes oficiales y fecha de revisión.")
+    else:
+        t, d, h1, sub = ("Free tools: fee calculators, budget, savings and 2027 printables",
+                         "Free Etsy and Mercado Libre fee calculators, 50/30/20 budget, savings goal calculator, printable 2027 calendar with holidays and habit tracker.",
+                         "Free tools", "Calculators and printables that run in your browser, no sign-up. Official sources and review date on every tool.")
+    schemas = [crumbs_ld([(MARCA, home), (U["tools_name"], path)]),
+               {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "url": SITE + tool_path(x["id"], lang), "name": x[lang]["h1"]} for i, x in enumerate(HERRAMIENTAS)]}]
+    h = head(lang, t, d, path, P[I.ORDEN[lang][0]]["og"], "", schemas, alt)
+    h += header(lang, alt)
+    h += f"""<main><section><div class="wrap"><div class="crumbs"><a href="{home}">{U['home_name']}</a> › {U['tools_name']}</div><h1>{h1}</h1>
+<p class="sub">{sub}</p><div class="grid" style="margin-top:30px">{tool_cards(lang)}</div></div></section></main>"""
+    h += footer(lang)
+    URLS.append((path, "0.8", alt))
+    return write(path, h)
+
+
+# ------------------------------------------------------------------ guías extra (es)
+ML_TOOL_PATH = None
+
+
 def articulo(a):
-    k, p = a["prod"], PRODUCTOS[a["prod"]]
+    k, p = a["prod"], P[a["prod"]]
     path, pag = f"/guias/{a['slug']}/", "guia-" + a["slug"][:40]
     schemas = [{"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"],
-                "image": [f"{SITE}/img/{p['og']}"], "datePublished": a["fecha"], "dateModified": a["fecha"],
-                "inLanguage": "es-AR", "author": {"@type": "Organization", "name": MARCA},
+                "image": [f"{SITE}/img/{p['og']}"], "datePublished": a["fecha"], "dateModified": a["fecha"], "inLanguage": "es",
+                "author": {"@type": "Organization", "name": MARCA},
                 "publisher": {"@type": "Organization", "name": MARCA, "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}},
                 "mainEntityOfPage": SITE + path},
                crumbs_ld([(MARCA, "/"), ("Guías", "/guias/"), (a["h1"], path)])]
     if a.get("faq"):
         schemas.append(faq_ld(a["faq"]))
     promo = f"""<aside class="promo"><img src="/img/{p['img']}.webp" alt="{E(p['nombre'])}" width="960" height="540" loading="lazy">
-<div><h3>{E(p['nombre'])}</h3><p>{E(p['resumen'])}</p>{btn(k, pag + '-{pos}', f"Comprar · USD {p['precio']}", "btn")} <a href="/{p['slug']}/" style="margin-left:10px">Ver detalles</a></div></aside>"""
+<div><h3>{E(p['nombre'])}</h3><p>{E(p['resumen'])}</p>{btn(k, pag + '-{pos}', None, 'btn')} <a href="{ppath(k)}" style="margin-left:10px">Ver detalles</a></div></aside>"""
     cuerpo = a["cuerpo"](lambda pos: promo.replace("{pos}", pos), lambda txt, pos: btn(k, pag + "-" + pos, txt, "btn"))
     faq = f'<h2>Preguntas frecuentes</h2><div class="faq">{faq_html(a["faq"])}</div>' if a.get("faq") else ""
     fuentes = "".join(f'<li><a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(t)}</a></li>' for t, u in a.get("fuentes", []))
-    h = head(a["title"], a["desc"], path, p["og"], p["tema"], schemas, "article")
-    h += header(k, pag)
+    h = head("es", a["title"], a["desc"], path, p["og"], p["tema"], schemas, og_type="article")
+    h += header("es")
     h += f"""<main><article class="art">
-<div class="crumbs"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></div>
+<div class="crumbs"><a href="/">Inicio</a> › <a href="/guias/">Guías extra</a></div>
 <h1>{a['h1']}</h1><div class="meta">Actualizado el {a['fecha_txt']} · {a['min']} min de lectura</div>
 {cuerpo}
 {faq}
 {'<h2>Fuentes</h2><ul class="src">' + fuentes + '</ul>' if fuentes else ''}
 {promo.replace('{pos}', 'final')}
 </article></main>"""
-    h += footer(sticky(k, pag, p["corto"]))
+    h += footer("es", sticky(k, pag, p["corto"]))
+    if ML_TOOL_PATH:
+        h = h.replace('href="/calculadora-mercado-libre/"', f'href="{ML_TOOL_PATH}"')
+    URLS.append((path, "0.6", {"es": path}))
     return write(path, h)
 
 
 def guias_index():
     path = "/guias/"
-    t = "Guías gratis: gastos, feriados 2027 y ventas en Mercado Libre | " + MARCA
-    d = "Guías prácticas para Argentina: cómo armar tu planilla de gastos, calcular el aguinaldo, los feriados 2027 y cuánto cobra Mercado Libre por vender."
-    h = head(t, d, path, "og-finanzas.jpg", "", [crumbs_ld([(MARCA, "/"), ("Guías", path)])])
-    h += header()
+    t = "Guías extra: feriados 2027, aguinaldo y Mercado Libre en Argentina | " + MARCA
+    d = "Guías con datos oficiales y fecha de revisión: feriados 2027 y aguinaldo en Argentina, comisiones de Mercado Libre y cómo hacer una planilla de gastos."
+    h = head("es", t, d, path, P["presupuesto"]["og"], "", [crumbs_ld([(MARCA, "/"), ("Guías extra", path)])])
+    h += header("es")
     cards = "".join(f'<a class="card rv d{i % 3}" href="/guias/{a["slug"]}/" style="text-decoration:none;color:inherit"><div class="ico">{a["ico"]}</div><h3>{E(a["h1"])}</h3><p>{E(a["desc"])}</p></a>'
                     for i, a in enumerate(C.ARTICULOS))
-    h += f"""<main><section><div class="wrap"><div class="crumbs"><a href="/">Inicio</a> › Guías</div><h1>Guías gratis</h1>
-<p class="sub">Cuentas claras para Argentina, con datos verificados y la fecha en que los revisamos.</p><div class="grid" style="margin-top:30px">{cards}</div></div></section></main>"""
-    h += footer()
+    h += f"""<main><section><div class="wrap"><div class="crumbs"><a href="/">Inicio</a> › Guías extra</div><h1>Guías extra</h1>
+<p class="sub">Guías con datos verificados en fuentes oficiales y la fecha en que los revisamos. Varias son sobre Argentina (feriados, aguinaldo, Mercado Libre); para otros países usa las <a href="/herramientas/">herramientas gratis</a>, que traen selector de país.</p>
+<div class="grid" style="margin-top:30px">{cards}</div></div></section></main>"""
+    h += footer("es")
+    URLS.append((path, "0.5", {"es": path}))
     return write(path, h)
 
 
-def extras(urls):
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for u, pr in urls:
-        sm += f"  <url><loc>{SITE}{u}</loc><lastmod>{HOY}</lastmod><priority>{pr}</priority></url>\n"
-    sm += "</urlset>\n"
-    open(os.path.join(RAIZ, "sitemap.xml"), "w").write(sm)
+# ------------------------------------------------------------------ redirecciones, sitemap, 404
+def redirect(old, new):
+    h = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{MARCA}</title>
+<link rel="canonical" href="{SITE}{new}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url={new}">
+<script>location.replace("{new}"+location.search+location.hash)</script></head>
+<body><p><a href="{new}">{SITE}{new}</a></p></body></html>"""
+    return write(old, h)
+
+
+def sitemap():
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for u, pr, alt in URLS:
+        links = ""
+        if len(alt) > 1:
+            links = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{v}"/>' for l, v in sorted(alt.items()))
+            links += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{alt["es"]}"/>'
+        sm.append(f"  <url><loc>{SITE}{u}</loc><lastmod>{HOY}</lastmod><priority>{pr}</priority>{links}</url>")
+    sm.append("</urlset>")
+    open(os.path.join(RAIZ, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
     open(os.path.join(RAIZ, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    open(os.path.join(RAIZ, "favicon.svg"), "w").write(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0" stop-color="#12833f"/><stop offset=".5" stop-color="#ffd31a"/><stop offset="1" stop-color="#d4593f"/></linearGradient></defs>'
-        '<rect width="64" height="64" rx="16" fill="url(#g)"/><rect x="14" y="16" width="36" height="32" rx="5" fill="#fff"/>'
-        '<path d="M14 26h36M26 26v22M38 26v22" stroke="#18203a" stroke-width="3"/></svg>')
-    h = head("Página no encontrada | " + MARCA, "La página que buscás no existe.", "/404.html", "og-finanzas.jpg")
-    h = h.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">')
-    h += header() + '<main><section><div class="wrap center"><h1>No encontramos esa página</h1><p class="sub">Puede que se haya movido. Probá desde el inicio.</p><a class="btn big" href="/">Ir al inicio</a></div></section></main>' + footer()
+
+
+def notfound():
+    U = I.UI["es"]
+    h = head("es", "Página no encontrada | " + MARCA, "La página que buscas no existe.", "/404.html", P["presupuesto"]["og"], robots="noindex")
+    h += header("es") + f"""<main><section><div class="wrap center"><h1>{U['no_encontrada']}</h1><p class="sub">{U['no_encontrada_p']}</p>
+<a class="btn big" href="/">{U['ir_inicio']}</a> <a class="btn ghost" href="/en/">English</a></div></section></main>""" + footer("es")
     open(os.path.join(RAIZ, "404.html"), "w").write(h)
 
 
+def enlaces():
+    """trafico/enlaces.md: qué URL poner en Pinterest, YouTube e Impultienda (con UTM por canal) — T26."""
+    dest = os.path.normpath(os.path.join(RAIZ, "../../trafico/enlaces.md"))
+    filas = []
+    for k in I.ORDEN["es"] + I.ORDEN["en"]:
+        filas.append((P[k]["nombre"], ppath(k), I.LANDINGS[k]["kw"], P[k]["lang"]))
+    for t in HERRAMIENTAS:
+        for lang in ("es", "en"):
+            filas.append((t[lang]["h1"], tool_path(t["id"], lang), t[lang].get("kw", ""), lang))
+    utm = lambda u, src, med: f"{SITE}{u}?utm_source={src}&utm_medium={med}&utm_campaign=planisheets"
+    out = ["# Enlaces al sitio Planisheets (generado por sitio/planillas-agendas-ar/_gen/build.py)", "",
+           f"Sitio: {SITE}/ (español neutro) y {SITE}/en/ (inglés). Actualizado: {HOY}.", "",
+           "Regla: cada pin, video o página de Impultienda enlaza a la página del sitio del MISMO tema e idioma, con su UTM de canal.",
+           "Los botones de compra del sitio ya llevan al checkout de Impultienda con utm_source=sitio.", ""]
+    for canal, src, med in (("Pinterest (link de destino de cada pin)", "pinterest", "social"),
+                            ("YouTube (descripción y comentario fijado)", "youtube", "video"),
+                            ("Impultienda (tiendas/landings: footer o bloque 'Herramientas gratis')", "impultienda", "referral")):
+        out += [f"## {canal}", "", "| Página | Idioma | Keyword | Enlace |", "|---|---|---|---|"]
+        out += [f"| {n} | {l} | {kw} | {utm(u, src, med)} |" for n, u, kw, l in filas]
+        out.append("")
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    return dest
+
+
 def main():
-    hechos = [home()]
-    urls = [("/", "1.0")]
-    for k in ("fin", "age", "ml"):
-        hechos.append(landing(k))
-        urls.append((f"/{PRODUCTOS[k]['slug']}/", "0.9"))
+    global ML_TOOL_PATH
+    if "ml" in TOOLS:
+        ML_TOOL_PATH = tool_path("ml", "es")
+    hechos = [home("es"), home("en")]
+    for lang in ("es", "en"):
+        for k in I.ORDEN[lang]:
+            hechos.append(landing(k))
+    if HERRAMIENTAS:
+        for lang in ("es", "en"):
+            hechos.append(tools_hub(lang))
+            for t in HERRAMIENTAS:
+                hechos.append(tool_page(t, lang))
     hechos.append(guias_index())
-    urls.append(("/guias/", "0.6"))
     for a in C.ARTICULOS:
         hechos.append(articulo(a))
-        urls.append((f"/guias/{a['slug']}/", "0.8"))
-    extras(urls)
+    # URLs viejas (sitio AR del 14/12/2026) -> universales
+    viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
+              "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml")}
+    for o, n in viejas.items():
+        redirect(o, n)
+    sitemap()
+    notfound()
+    enlaces()
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
-    print("sitemap.xml, robots.txt, 404.html, favicon.svg")
+    sin = [k for k, (u, _) in CHECKOUTS.items() if not u]
+    print("checkouts:", {k: (u or "—") for k, (u, _) in CHECKOUTS.items()})
+    if sin:
+        print("AVISO: sin checkout (botón 'Disponible muy pronto'):", ", ".join(sin))
+    print(f"{len(URLS)} URLs en sitemap.xml; robots.txt, 404.html, {len(viejas)} redirecciones")
 
 
 if __name__ == "__main__":

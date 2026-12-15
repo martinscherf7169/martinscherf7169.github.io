@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado Libre Fee Calculator (Mexico &amp; Argentina)</title>
+<meta name="description" content="Free Mercado Libre fee calculator for Mexico and Argentina: category commission, shipping, installments, tax withholding and your net profit per sale.">
+<link rel="canonical" href="https://martinscherf7169.github.io/en/tools/mercado-libre-fee-calculator/">
+<link rel="alternate" hreflang="en" href="https://martinscherf7169.github.io/en/tools/mercado-libre-fee-calculator/">
+<link rel="alternate" hreflang="es" href="https://martinscherf7169.github.io/herramientas/calculadora-costos-mercado-libre/">
+<link rel="alternate" hreflang="x-default" href="https://martinscherf7169.github.io/herramientas/calculadora-costos-mercado-libre/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Planisheets">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mercado Libre Fee Calculator (Mexico &amp; Argentina)">
+<meta property="og:description" content="Free Mercado Libre fee calculator for Mexico and Argentina: category commission, shipping, installments, tax withholding and your net profit per sale.">
+<meta property="og:url" content="https://martinscherf7169.github.io/en/tools/mercado-libre-fee-calculator/">
+<meta property="og:image" content="https://martinscherf7169.github.io/img/og-mlmx.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#18203a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?v=32556e06">
+<link rel="stylesheet" href="/assets/herramientas.css?v=2471aece">
+<script>document.documentElement.classList.remove("no-js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mercado Libre Fee Calculator","description":"Free Mercado Libre fee calculator for Mexico and Argentina: category commission, shipping, installments, tax withholding and your net profit per sale.","url":"https://martinscherf7169.github.io/en/tools/mercado-libre-fee-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"dateModified":"2026-12-15","publisher":{"@type":"Organization","name":"Planisheets"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Planisheets","item":"https://martinscherf7169.github.io/en/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://martinscherf7169.github.io/en/tools/"},{"@type":"ListItem","position":3,"name":"Mercado Libre Fee Calculator","item":"https://martinscherf7169.github.io/en/tools/mercado-libre-fee-calculator/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Mercado Libre charge sellers?","acceptedAnswer":{"@type":"Answer","text":"It depends on the country and category. In Mexico, 3% to 17% for Clásica and 7.5% to 21.5% for Premium listings. In Argentina, 11.62% to 17.75%, plus an installments fee if you offer them. Shipping and, in some cases, a per-unit fee come on top."}},{"@type":"Question","name":"Where do I find my category's exact percentage?","acceptedAnswer":{"@type":"Answer","text":"In your seller account, under selling costs or when you simulate a new listing. Mercado Libre shows the exact % before you publish. Type it in the commission field."}},{"@type":"Question","name":"Why doesn't the calculator fill in shipping?","acceptedAnswer":{"@type":"Answer","text":"Because it depends on your package's weight and size, the price and your reputation. We show an official example and link each country's table so you can copy your amount."}},{"@type":"Question","name":"Is Mexico's tax withholding a cost?","acceptedAnswer":{"@type":"Answer","text":"ISR and VAT withholding isn't an extra tax: it's a prepayment you can credit on your tax returns. But it comes out of your deposit, so the calculator subtracts it to show the cash you receive."}},{"@type":"Question","name":"Does it work for Colombia, Chile or other countries?","acceptedAnswer":{"@type":"Answer","text":"Not yet. We only include countries whose official fees we could fully verify. If you sell elsewhere, select Mexico, type your own commission and shipping, and set withholding to not applicable."}}]}</script>
+</head>
+<body class="t-ml">
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><i></i>Planisheets</a>
+<nav class="nav" aria-label="Main"><a href="/en/etsy-profit-calculator-spreadsheet/">Etsy calculator</a><a href="/en/goal-tracker-2027/">Goal tracker</a><a href="/en/crm-spreadsheet/">CRM</a><a href="/en/tools/">Free tools</a></nav>
+<a class="lang" href="/herramientas/calculadora-costos-mercado-libre/" hreflang="es" lang="es">Español</a>
+</div></header>
+<main>
+<section class="tool-hero"><div class="wrap"><div class="crumbs"><a href="/en/">Home</a> › <a href="/en/tools/">Free tools</a></div>
+<h1>Mercado Libre Fee Calculator</h1><p class="lead">Pick your country, type the price, your category's commission and your shipping cost to see what Mercado Libre deposits, your net profit and your break-even price.</p><p class="meta">Reviewed December 15, 2026</p></div></section>
+<section class="tool-sec"><div class="wrap"><div class="tool" data-tool="ml">
+<form autocomplete="off">
+<label>Country<select name="country">
+<option value="MX" selected>Mexico</option>
+<option value="AR" data-max="17.75" data-range="Between 11.62% and 17.75%, depending on category and province.">Argentina</option>
+</select><small>Only countries with verified official fees.</small></label>
+<fieldset data-only="MX">
+<label>Listing type<select name="tipo">
+<option value="clasica" data-max="17" data-range="Clásica: between 3% and 17%, depending on category.">Clásica (classic)</option>
+<option value="premium" data-max="21.5" data-range="Premium: between 7.5% and 21.5%, depending on category (includes interest-free months).">Premium</option>
+</select></label>
+</fieldset>
+<label>Your category's commission (%)<input name="com" type="number" inputmode="decimal" min="0" max="100" step="any" value="17">
+<small data-o="range"></small><small>We default to the maximum. Look up your category's exact % in your account.</small></label>
+<div class="g2">
+<label>Selling price<input name="price" type="number" inputmode="decimal" min="0" step="any" value="499"></label>
+<label>Product cost<input name="cost" type="number" inputmode="decimal" min="0" step="any" value="200"></label>
+</div>
+<fieldset data-only="AR" hidden>
+<label>Installments you offer<select name="cuo"><option value="0">No installments (+0%)</option><option value="5">Low-interest installments (3 to 12) (+5%)</option><option value="8.5">3 interest-free installments (+8.5%)</option><option value="12.9">6 interest-free installments (+12.9%)</option><option value="17.3">9 interest-free installments (+17.3%)</option><option value="20.8">12 interest-free installments (+20.8%)</option></select></label>
+<label>Shipping method<select name="log">
+<option value="flex">Flex, arrange with buyer or pickup</option>
+<option value="me">Mercado Envíos (Full, colecta, carrier)</option>
+</select></label>
+<label>Per-unit fee<input name="unit" type="number" inputmode="decimal" min="0" step="any" value="0">
+<small>With Flex, arrange or pickup it fills in from the price. With Mercado Envíos it depends on weight: type it.</small></label>
+</fieldset>
+<label>Shipping cost you pay<input name="ship" type="number" inputmode="decimal" min="0" step="any" value="66">
+<small data-only="MX">Official table by weight, price and reputation. Example: up to 0.3 kg, $499 to $998.99, green reputation = $66.</small>
+<small data-only="AR" hidden>Official example: up to 0.3 kg, green reputation: $6,190 ($33,000 to $49,999) or $6,790 (over $50,000).</small></label>
+<p class="warn" data-warn="MX" hidden>In Mexico the Mercado Envíos shipping cost applies to every sale, even when the buyer pays for shipping. Type your cost.</p>
+<p class="warn" data-warn="AR" hidden>From $33,000 free shipping is mandatory and you pay it. Type your shipping cost.</p>
+<fieldset data-only="MX">
+<label>ISR and VAT withholding<select name="ret">
+<option value="rfc" selected>With RFC: 2.5% ISR + 8% VAT</option>
+<option value="norfc">Without RFC: 20% ISR + 16% VAT</option>
+<option value="none">Not applicable</option>
+</select><small>Calculated on the price before VAT (16%).</small></label>
+</fieldset>
+<div class="g3">
+<label>Ads (%)<input name="ads" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+<label>Other taxes (%)<input name="other" type="number" inputmode="decimal" min="0" step="any" value="0"><small data-only="AR" hidden>E.g. Ingresos Brutos</small></label>
+<label>Packaging<input name="pack" type="number" inputmode="decimal" min="0" step="any" value="0"></label>
+</div>
+</form>
+<div class="out" aria-live="polite">
+<div>Your net profit per sale</div>
+<div class="res" data-o="net"></div><div class="sub" data-o="margin"></div>
+<div class="bar"></div>
+<div class="legend"><span><b class="c1"></b>Mercado Libre fees</span><span><b class="c2"></b>Taxes, ads, packaging</span><span><b class="c3"></b>Cost</span><span><b class="c4"></b>Profit</span></div>
+<div class="row"><span>− Commission (selling fee)</span><span data-o="commission"></span></div>
+<div class="row" data-only="AR" hidden><span>− Installments fee</span><span data-o="installments"></span></div>
+<div class="row" data-only="AR" hidden><span>− Per-unit fee</span><span data-o="unit"></span></div>
+<div class="row"><span>− Shipping you pay</span><span data-o="ship"></span></div>
+<div class="row" data-only="MX"><span>− ISR and VAT withholding</span><span data-o="ret"></span></div>
+<div class="row tot"><span>Mercado Libre pays you (approx.)</span><span data-o="deposit"></span></div>
+<div class="row"><span>− Ads, other taxes and packaging</span><span data-o="others"></span></div>
+<div class="row"><span>− Product cost</span><span data-o="cost"></span></div>
+<div class="row hl"><span>Break-even price</span><span data-o="breakeven"></span></div>
+<p class="note">Ranges and fees from Mercado Libre's official help pages for each country. Confirm your category % and shipping cost in your account. Reviewed Dec 15, 2026.</p>
+</div></div></div></section>
+<section><div class="wrap"><div class="final rv t-ml"><h2>Want this for your whole year?</h2><p>The free tool handles one case. Rentabilidad Mercado Libre 2027 (edición México) does it all: Cuánto ganas de verdad en cada venta: comisión, envío por peso y reputación, retenciones e IVA, con las tarifas oficiales cargadas. (en español)</p>
+<div class="cta-row" style="justify-content:center"><a class="btn big soon" href="/herramientas/calculadora-costos-mercado-libre/" data-soon="ml">Disponible muy pronto</a><a class="btn ghost" href="/planilla-rentabilidad-mercado-libre/">See Rentabilidad Mercado Libre</a></div></div></div></section>
+<section><div class="wrap"><article class="art" style="padding-top:0"><h2>What Mercado Libre charges on each sale</h2>
+<p>The calculator subtracts your category commission, each country's extra fees, the shipping you pay and the taxes withheld from you. What's left is what Mercado Libre deposits; subtract ads, packaging and product cost and you see your <b>real profit</b>. Pick your country in the selector: for now it covers Mexico and Argentina, both with fees verified on Mercado Libre's official help pages.</p>
+<h3>Mexico</h3>
+<ul>
+<li><b>Selling fee:</b> Clásica listings 3% to 17%; Premium 7.5% to 21.5%, with interest-free months. The exact % depends on the category.</li>
+<li><b>Shipping:</b> the Mercado Envíos cost is deducted from every sale, even when the buyer pays for shipping. It depends on weight, price and your reputation. Free shipping is mandatory from MXN 299.</li>
+<li><b>Withholding:</b> with an RFC (tax ID), 2.5% ISR and 8% VAT; without one, 20% ISR and 16% VAT. Both are calculated on the price before VAT.</li>
+</ul>
+<h3>Argentina</h3>
+<ul>
+<li><b>Selling fee:</b> 11.62% to 17.75%, depending on category and province.</li>
+<li><b>Installments fee:</b> 5% (low-interest), 8.5% (3 interest-free installments), 12.9% (6), 17.3% (9) or 20.8% (12).</li>
+<li><b>Per-unit fee:</b> only on items under ARS 33,000. With Flex, arranged delivery or pickup: ARS 1,330 up to 14,999, ARS 2,740 from 15,000 to 23,999 and ARS 3,320 from 24,000 to 32,999. With Mercado Envíos it depends on weight.</li>
+<li><b>Shipping:</b> from ARS 33,000 free shipping is mandatory and you pay it.</li>
+</ul>
+<h2>Example in Mexico</h2>
+<p>A MXN 499 item in a Clásica listing at 17%, up to 0.3 kg with green reputation (MXN 66 shipping), sold by an individual with an RFC: commission MXN 84.83, shipping MXN 66 and withholding MXN 45.17. Mercado Libre deposits about <b>MXN 303</b>. If the item costs you MXN 200, you make about MXN 103, 21% of the price.</p>
+<h2>Example in Argentina</h2>
+<p>An ARS 52,900 item with a 16% selling fee, 6 interest-free installments (12.9%) and ARS 6,790 shipping: you receive ARS 30,821.90, 58% of the price, before product cost and provincial taxes.</p>
+<h2>Why other countries aren't included</h2>
+<p>We only add a country when we can verify all of its fees on the official help pages. For Colombia and Chile we found conflicting information about mandatory free shipping and couldn't confirm tax withholding, so they're not included yet.</p>
+<h2>FAQ</h2><div class="faq"><details class="rv"><summary>How much does Mercado Libre charge sellers?</summary><p><p>It depends on the country and category. In Mexico, 3% to 17% for Clásica and 7.5% to 21.5% for Premium listings. In Argentina, 11.62% to 17.75%, plus an installments fee if you offer them. Shipping and, in some cases, a per-unit fee come on top.</p></p></details><details class="rv"><summary>Where do I find my category&#x27;s exact percentage?</summary><p><p>In your seller account, under selling costs or when you simulate a new listing. Mercado Libre shows the exact % before you publish. Type it in the commission field.</p></p></details><details class="rv"><summary>Why doesn&#x27;t the calculator fill in shipping?</summary><p><p>Because it depends on your package's weight and size, the price and your reputation. We show an official example and link each country's table so you can copy your amount.</p></p></details><details class="rv"><summary>Is Mexico&#x27;s tax withholding a cost?</summary><p><p>ISR and VAT withholding isn't an extra tax: it's a prepayment you can credit on your tax returns. But it comes out of your deposit, so the calculator subtracts it to show the cash you receive.</p></p></details><details class="rv"><summary>Does it work for Colombia, Chile or other countries?</summary><p><p>Not yet. We only include countries whose official fees we could fully verify. If you sell elsewhere, select Mexico, type your own commission and shipping, and set withholding to not applicable.</p></p></details></div>
+<h2>Official sources</h2><ul class="src"><li><a href="https://www.mercadolibre.com.mx/ayuda/870" rel="nofollow noopener" target="_blank">Mercado Libre México: ¿Cuánto pago por vender un producto? (ayuda/870)</a></li><li><a href="https://www.mercadolibre.com.mx/ayuda/40538" rel="nofollow noopener" target="_blank">Mercado Libre México: Costos de envío con reputación verde (ayuda/40538)</a></li><li><a href="https://www.mercadolibre.com.mx/ayuda/costos-envios-gratis_3287" rel="nofollow noopener" target="_blank">Mercado Libre México: Envíos gratis (ayuda/3287)</a></li><li><a href="https://www.mercadopago.com.mx/blog/rfc-actualizado-ventas-en-linea" rel="nofollow noopener" target="_blank">Mercado Pago México: Retenciones de ISR e IVA en ventas en línea</a></li><li><a href="https://www.mercadolibre.com.ar/ayuda/870" rel="nofollow noopener" target="_blank">Mercado Libre Argentina: Costos por vender un producto y opciones de cuotas (ayuda/870)</a></li><li><a href="https://www.mercadolibre.com.ar/ayuda/40538" rel="nofollow noopener" target="_blank">Mercado Libre Argentina: Costos de envío con reputación verde (ayuda/40538)</a></li></ul><p class="meta">Reviewed December 15, 2026</p>
+</article></div></section>
+<section class="alt"><div class="wrap"><div class="center"><div class="kicker">Related free tools</div></div><div class="grid"><a class="card rv d0" href="/en/tools/etsy-fee-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>Etsy Fee Calculator</h3><p>Free Etsy fee calculator: listing fee, 6.5% transaction fee, payment processing by country, Offsite Ads and regulatory fees. See your real profit per sale.</p></a><a class="card rv d2" href="/en/tools/amazon-fee-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>Amazon Fee Calculator</h3><p>Free Amazon fee calculator for Amazon.com: referral fee by category, Individual or Professional plan, and your net profit per sale. No FBA guesswork.</p></a><a class="card rv d0" href="/en/tools/50-30-20-budget-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>50/30/20 Budget Calculator</h3><p>Free 50/30/20 budget calculator: split your take-home pay into needs, wants and savings, then compare it with what you spend today.</p></a></div></div></section>
+</main>
+<footer><div class="wrap cols">
+<div><p class="fh">Planisheets</p><p>Excel and Google Sheets templates, printable planners and free tools to organize your money, your time and your business. For any country, in English and Spanish.</p><p>Payments are processed in Impultienda's secure checkout. Etsy and Mercado Libre are trademarks of their respective owners; this site is not affiliated with them. Planning tools only: not financial, accounting or tax advice.</p></div>
+<div><p class="fh">Products</p><a href="/en/etsy-profit-calculator-spreadsheet/">Etsy Profit Calculator</a><a href="/en/goal-tracker-2027/">Goal &amp; Habit Tracker</a><a href="/en/crm-spreadsheet/">Simple CRM</a></div>
+<div><p class="fh">Free tools</p><a href="/en/tools/">Free tools</a><a href="/en/tools/etsy-fee-calculator/">Etsy Fee Calculator</a><a href="/en/tools/mercado-libre-fee-calculator/">Mercado Libre Fee Calculator</a><a href="/en/tools/amazon-fee-calculator/">Amazon Fee Calculator</a><a href="/en/tools/50-30-20-budget-calculator/">50/30/20 Budget Calculator</a><a href="/en/tools/savings-goal-calculator/">Savings Goal Calculator</a><a href="/en/tools/printable-calendar-2027/">Printable Calendar 2027</a><a href="/en/tools/printable-habit-tracker/">Printable Habit Tracker</a></div>
+
+</div></footer>
+<script src="/assets/app.js?v=32556e06" defer></script>
+<script src="/assets/herramientas.js?v=2471aece" defer></script>
+</body></html>
