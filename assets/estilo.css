@@ -259,3 +259,4 @@ body[class=""] .blob.a{--c:#5ad1ff}
 .final .btn.ghost{color:var(--hero-fg)}
 footer .fh{color:var(--fg);margin:0 0 8px;font-size:.95rem;font-weight:600}
 @media(max-width:760px){.top .btn{display:none}}
+@media(max-width:760px){.top .lang{margin-left:auto}}

@@ -353,7 +353,7 @@ def _ml(lang):
         ("Does it work for Colombia, Chile or other countries?", "<p>Not yet. We only include countries whose official fees we could fully verify. If you sell elsewhere, select Mexico, type your own commission and shipping, and set withholding to not applicable.</p>"),
     ]
     return dict(slug="mercado-libre-fee-calculator", kw="mercado libre fee calculator",
-                title="Mercado Libre Fee Calculator (Mexico & Argentina)",
+                title="Mercado Libre Fee Calculator: commissions, shipping, profit",
                 desc="Free Mercado Libre fee calculator for Mexico and Argentina: category commission, shipping, installments, tax withholding and your net profit per sale.",
                 h1="Mercado Libre Fee Calculator",
                 lead="Pick your country, type the price, your category's commission and your shipping cost to see what Mercado Libre deposits, your net profit and your break-even price.",
