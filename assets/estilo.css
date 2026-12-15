@@ -249,7 +249,7 @@ body[class=""] .blob.a{--c:#5ad1ff}
 .btn.sm{padding:10px 18px;font-size:.9rem}
 .btn.inv{background:#fff;color:#1c2350}
 .btn.soon{background:var(--muted);box-shadow:none}
-footer .cols{grid-template-columns:2fr 1fr 1.3fr 1.3fr}
+@media(min-width:761px){footer .cols{grid-template-columns:2fr 1fr 1.3fr 1.3fr}}
 .tool-hero{padding:40px 0 10px}
 .tool-hero h1{font-size:clamp(1.9rem,5vw,2.9rem)}
 .tool-hero .lead{font-size:1.1rem;color:var(--muted);max-width:44em}
@@ -258,3 +258,4 @@ footer .cols{grid-template-columns:2fr 1fr 1.3fr 1.3fr}
 .final .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .final .btn.ghost{color:var(--hero-fg)}
 footer .fh{color:var(--fg);margin:0 0 8px;font-size:.95rem;font-weight:600}
+@media(max-width:760px){.top .btn{display:none}}
