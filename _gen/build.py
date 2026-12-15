@@ -15,7 +15,8 @@ from datos import SITE, MARCA, UTM, PRODUCTOS, PACK  # noqa: E402
 import contenido as C  # noqa: E402
 
 HOY = date.today().isoformat()
-VER = HOY.replace("-", "")  # cache-busting de css/js
+import hashlib
+VER = hashlib.md5(open(os.path.join(RAIZ, "assets/estilo.css"), "rb").read() + open(os.path.join(RAIZ, "assets/app.js"), "rb").read()).hexdigest()[:8]  # cache-busting
 E = html.escape
 
 
