@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-AR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo hacer una planilla de gastos mensuales en Excel (2027, paso a paso)</title>
+<meta name="description" content="Armá tu planilla de gastos mensuales en Excel o Google Sheets: categorías, SUMAR.SI.CONJUNTO, presupuesto vs. real, cuotas de tarjeta y regla 50/30/20.">
+<link rel="canonical" href="https://martinscherf7169.github.io/guias/como-hacer-planilla-de-gastos-mensuales-excel/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Planillas y Agendas AR">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Cómo hacer una planilla de gastos mensuales en Excel (2027, paso a paso)">
+<meta property="og:description" content="Armá tu planilla de gastos mensuales en Excel o Google Sheets: categorías, SUMAR.SI.CONJUNTO, presupuesto vs. real, cuotas de tarjeta y regla 50/30/20.">
+<meta property="og:url" content="https://martinscherf7169.github.io/guias/como-hacer-planilla-de-gastos-mensuales-excel/">
+<meta property="og:image" content="https://martinscherf7169.github.io/img/og-finanzas.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#18203a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?v=20261214">
+<script>document.documentElement.classList.remove("no-js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo hacer una planilla de gastos mensuales en Excel (paso a paso, 2027)","description":"Armá tu planilla de gastos mensuales en Excel o Google Sheets: categorías, SUMAR.SI.CONJUNTO, presupuesto vs. real, cuotas de tarjeta y regla 50/30/20.","image":["https://martinscherf7169.github.io/img/og-finanzas.jpg"],"datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"es-AR","author":{"@type":"Organization","name":"Planillas y Agendas AR"},"publisher":{"@type":"Organization","name":"Planillas y Agendas AR","logo":{"@type":"ImageObject","url":"https://martinscherf7169.github.io/favicon.svg"}},"mainEntityOfPage":"https://martinscherf7169.github.io/guias/como-hacer-planilla-de-gastos-mensuales-excel/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Planillas y Agendas AR","item":"https://martinscherf7169.github.io/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://martinscherf7169.github.io/guias/"},{"@type":"ListItem","position":3,"name":"Cómo hacer una planilla de gastos mensuales en Excel (paso a paso, 2027)","item":"https://martinscherf7169.github.io/guias/como-hacer-planilla-de-gastos-mensuales-excel/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué fórmula uso para sumar gastos por categoría?","acceptedAnswer":{"@type":"Answer","text":"SUMAR.SI o SUMAR.SI.CONJUNTO si además querés filtrar por mes. En configuración de Argentina los argumentos se separan con punto y coma."}},{"@type":"Question","name":"¿Sirve en Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Sí: las mismas fórmulas funcionan en Google Sheets en español."}}]}</script>
+</head>
+<body class="t-fin">
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i></i>Planillas y Agendas AR</a>
+<nav class="nav" aria-label="Principal">
+<a href="/planilla-gastos-mensuales-excel/">Finanzas 2027</a>
+<a href="/agenda-2027-imprimible-pdf/">Agenda 2027</a>
+<a href="/calculadora-mercado-libre/">Mercado Libre</a>
+<a href="/guias/">Guías</a>
+</nav><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/checkout/finanzas-personales-2027?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=sitio-pyaar&amp;utm_content=guia-como-hacer-planilla-de-gastos-mensuales--header" rel="nofollow noopener" data-buy="fin">Comprar · USD 6 <span class="arr">→</span></a>
+</div></header>
+<main><article class="art">
+<div class="crumbs"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></div>
+<h1>Cómo hacer una planilla de gastos mensuales en Excel (paso a paso, 2027)</h1><div class="meta">Actualizado el 14 de diciembre de 2026 · 7 min de lectura</div>
+<p>Una <b>planilla de gastos mensuales en Excel</b> se arma en cinco pasos: registrar cada movimiento, categorizarlo, sumar por categoría, comparar con un presupuesto y repartir las cuotas en los meses en que se pagan. Acá tenés el paso a paso con las fórmulas, pensado para Argentina y para 2027.</p>
+<h2>Paso 1: una fila por movimiento</h2>
+<p>Creá una hoja "Gastos" con estas columnas: <b>Fecha, Categoría, Descripción, Medio de pago y Monto</b>. Una fila por gasto. Hacé lo mismo con una hoja "Ingresos" (sueldo, aguinaldo, trabajos extra).</p>
+<p>Tip: convertí el rango en tabla (Insertar → Tabla) para que las fórmulas se extiendan solas cuando agregás filas.</p>
+<h2>Paso 2: categorías con lista desplegable</h2>
+<p>Armá una lista de categorías (alquiler, expensas, servicios, súper, transporte, salud, educación, salidas, suscripciones, tarjeta, ahorro) y usala en la columna Categoría con <b>Datos → Validación de datos → Lista</b>. Así evitás escribir "Super", "súper" y "supermercado" y que te sumen separado.</p>
+<h2>Paso 3: sumar por categoría y por mes</h2>
+<p>En una hoja "Resumen", con las categorías en la columna A y los meses en la fila 1, usá <b>SUMAR.SI.CONJUNTO</b>:</p>
+<div class="box"><p><code>=SUMAR.SI.CONJUNTO(Gastos!E:E; Gastos!B:B; $A2; Gastos!A:A; "&gt;="&amp;B$1; Gastos!A:A; "&lt;"&amp;FECHA.MES(B$1;1))</code></p></div>
+<p>Donde B1 tiene la fecha del primer día del mes (01/01/2027). En Excel y Google Sheets en español con configuración de Argentina se usa <b>punto y coma</b> para separar los argumentos.</p>
+<h2>Paso 4: presupuesto vs. real</h2>
+<p>Al lado de cada categoría poné cuánto pensás gastar y calculá la diferencia. Con <b>Formato condicional</b> pintá de rojo cuando el real supera al presupuesto. Si los precios suben todos los meses, podés ajustar el presupuesto por la inflación que estimes.</p>
+<h2>Paso 5: las cuotas de la tarjeta</h2>
+<p>Este es el paso que casi ninguna plantilla resuelve. Para cada compra en cuotas registrá el total, la cantidad de cuotas y el mes de la primera. La cuota de un mes es:</p>
+<div class="box"><p><code>=SI(Y(mes&gt;=primer_mes; mes&lt;FECHA.MES(primer_mes; cuotas)); total/cuotas; 0)</code></p></div>
+<p>Sumando esa fórmula por mes sabés cuánto de tu sueldo ya está comprometido antes de cobrarlo, y cuándo se libera. No te olvides de las compras de 2026 que siguen pagándose en 2027.</p>
+<h2>Probá tu presupuesto con la regla 50/30/20</h2>
+<p>La regla 50/30/20 propone destinar hasta el 50 % a necesidades, hasta el 30 % a gustos y al menos el 20 % a ahorro. Probala con tus números:</p>
+<div class="tool">
+<form id="calc-pres" autocomplete="off">
+<label>Ingreso neto del mes ($)<input id="ing" inputmode="decimal" value="1.200.000"></label>
+<label>Gastos fijos: alquiler, expensas, servicios, prepaga ($)<input id="fij" inputmode="decimal" value="480.000"></label>
+<label>Cuotas de tarjeta que vencen este mes ($)<input id="cuot" inputmode="decimal" value="150.000"></label>
+<label>Gastos variables: súper, salidas, transporte ($)<input id="var" inputmode="decimal" value="330.000"></label>
+<p class="note" style="margin:0">Los valores de ejemplo son inventados: poné los tuyos. No se guarda ni se envía nada.</p>
+</form>
+<div class="out" aria-live="polite">
+<div>Te queda para ahorrar</div><div class="res" id="o-libre">$ 0</div>
+<div class="bar" id="o-bar2" style="margin:10px 0 4px"></div>
+<div class="legend"><span><b style="background:#12833f"></b>Necesidades (fijos + cuotas)</span><span><b style="background:#f5b400"></b>Variables</span><span><b style="background:#22c55e"></b>Ahorro</span></div>
+<div class="row"><span>Necesidades</span><span id="o-nec"></span></div>
+<div class="row"><span>Gastos variables</span><span id="o-des"></span></div>
+<div class="row"><span>Ahorro</span><span id="o-aho"></span></div>
+<p id="o-msg" style="margin-top:10px;font-weight:600"></p>
+<div class="cta-in"><p>La planilla hace esto <b>todos los meses</b>, reparte cada compra en cuotas en los meses que vienen y te arma el resumen anual con gráficos.</p><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/checkout/finanzas-personales-2027?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=sitio-pyaar&amp;utm_content=guia-como-hacer-planilla-de-gastos-mensuales--presupuesto" rel="nofollow noopener" data-buy="fin">Quiero la planilla ya armada <span class="arr">→</span></a></div>
+</div></div>
+<aside class="promo"><img src="/img/finanzas-01-portada.webp" alt="Finanzas Personales 2027 Argentina" width="960" height="540" loading="lazy">
+<div><h3>Finanzas Personales 2027 Argentina</h3><p>La planilla de gastos mensuales pensada para Argentina: cuotas de tarjeta, aguinaldo y ahorro en dólares, con resumen anual automático.</p><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/checkout/finanzas-personales-2027?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=sitio-pyaar&amp;utm_content=guia-como-hacer-planilla-de-gastos-mensuales--medio" rel="nofollow noopener" data-buy="fin">Comprar · USD 6 <span class="arr">→</span></a> <a href="/planilla-gastos-mensuales-excel/" style="margin-left:10px">Ver detalles</a></div></aside>
+<h2>Extra para Argentina: aguinaldo y dólares</h2>
+<p>Sumá una hoja para el aguinaldo (lo cobrás en junio y diciembre; mirá <a href="/guias/como-calcular-aguinaldo-2027/">cómo calcularlo</a>) y otra para el ahorro en dólares: fecha, dólares comprados y tipo de cambio pagado. Con eso sacás el precio promedio de compra y, con la cotización del día, cuánto valen hoy en pesos.</p>
+<h2>¿La armo o la compro hecha?</h2>
+<p>Armarla te lleva unas horas y te sirve para entender cada fórmula. Si preferís empezar ya, la <a href="/planilla-gastos-mensuales-excel/">planilla de Finanzas Personales 2027</a> trae todo esto armado: cuotas que se arrastran, presupuesto vs. real, aguinaldo, dólares y resumen anual con gráficos, por USD 6.</p>
+<h2>Preguntas frecuentes</h2><div class="faq"><details class="rv"><summary>¿Qué fórmula uso para sumar gastos por categoría?</summary><p>SUMAR.SI o SUMAR.SI.CONJUNTO si además querés filtrar por mes. En configuración de Argentina los argumentos se separan con punto y coma.</p></details><details class="rv"><summary>¿Sirve en Google Sheets?</summary><p>Sí: las mismas fórmulas funcionan en Google Sheets en español.</p></details></div>
+
+<aside class="promo"><img src="/img/finanzas-01-portada.webp" alt="Finanzas Personales 2027 Argentina" width="960" height="540" loading="lazy">
+<div><h3>Finanzas Personales 2027 Argentina</h3><p>La planilla de gastos mensuales pensada para Argentina: cuotas de tarjeta, aguinaldo y ahorro en dólares, con resumen anual automático.</p><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/checkout/finanzas-personales-2027?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=sitio-pyaar&amp;utm_content=guia-como-hacer-planilla-de-gastos-mensuales--final" rel="nofollow noopener" data-buy="fin">Comprar · USD 6 <span class="arr">→</span></a> <a href="/planilla-gastos-mensuales-excel/" style="margin-left:10px">Ver detalles</a></div></aside>
+</article></main><div class="sticky" aria-hidden="true"><span>Planilla de gastos 2027</span><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/checkout/finanzas-personales-2027?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=sitio-pyaar&amp;utm_content=guia-como-hacer-planilla-de-gastos-mensuales--sticky" rel="nofollow noopener" data-buy="fin">USD 6 → <span class="arr">→</span></a></div>
+<footer><div class="wrap cols">
+<div><h4>Planillas y Agendas AR</h4><p>Planillas de Excel y agendas imprimibles pensadas para Argentina: con nuestras cuotas, nuestros feriados y nuestros impuestos.</p>
+<p>Los pagos se hacen en el checkout seguro de Impultienda. Mercado Libre es una marca de sus respectivos titulares; este sitio no tiene relación con esa empresa.</p></div>
+<div><h4>Productos</h4><a href="/planilla-gastos-mensuales-excel/">Planilla de gastos 2027</a><a href="/agenda-2027-imprimible-pdf/">Agenda 2027 para imprimir</a><a href="/calculadora-mercado-libre/">Rentabilidad Mercado Libre</a></div>
+<div><h4>Guías</h4><a href="/guias/feriados-2027-argentina/">Feriados 2027 Argentina</a><a href="/guias/cuanto-cobra-mercado-libre-por-vender/">Cuánto cobra Mercado Libre</a><a href="/guias/como-calcular-ganancia-mercado-libre/">Calcular ganancia en ML</a><a href="/guias/como-hacer-planilla-de-gastos-mensuales-excel/">Planilla de gastos en Excel</a><a href="/guias/como-calcular-aguinaldo-2027/">Calcular el aguinaldo 2027</a></div>
+</div></footer>
+<script src="/assets/app.js?v=20261214" defer></script>
+</body></html>
