@@ -263,7 +263,7 @@ def related_tools(k):
 
 
 def kit_block(k, pagina):
-    if k not in P["kit"]["incluye"]:
+    if k not in P["kit"]["incluye"] or not CHECKOUTS["kit"][0]:
         return ""
     kit = P["kit"]
     return f"""<section><div class="wrap"><div class="final rv"><div class="pill">Kit</div>
@@ -550,6 +550,9 @@ def main():
     global ML_TOOL_PATH
     if "ml" in TOOLS:
         ML_TOOL_PATH = tool_path("ml", "es")
+    if not CHECKOUTS["kit"][0]:   # sin checkout del kit internacional: no se publica su landing
+        I.ORDEN["es"].remove("kit")
+        shutil.rmtree(os.path.join(RAIZ, P["kit"]["slug"]), ignore_errors=True)
     hechos = [home("es"), home("en")]
     for lang in ("es", "en"):
         for k in I.ORDEN[lang]:
@@ -572,7 +575,9 @@ def main():
     enlaces()
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
-    sin = [k for k, (u, _) in CHECKOUTS.items() if not u]
+    sin = [k for k, (u, _) in CHECKOUTS.items() if not u and k != "kit"]
+    if not CHECKOUTS["kit"][0]:
+        print("AVISO: kit sin checkout en _checkouts.json -> landing del kit no publicada")
     print("checkouts:", {k: (u or "—") for k, (u, _) in CHECKOUTS.items()})
     if sin:
         print("AVISO: sin checkout (botón 'Disponible muy pronto'):", ", ".join(sin))
