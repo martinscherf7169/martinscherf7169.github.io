@@ -48,7 +48,7 @@ PRODUCTOS = {
         resumen="Clients, deals, follow-ups and invoices in one spreadsheet, with a dashboard of expected revenue, win rate and who to follow up today.",
     ),
     "kit": dict(
-        lang="es", ids=["kit-intl", "organiza-tu-2027", "kit-organiza-tu-2027", "kit-2027-intl", "kit"],
+        lang="es", ids=["kit-presupuesto-planner-2027", "kit-intl", "organiza-tu-2027", "kit-organiza-tu-2027", "kit-2027-intl", "kit"],
         slug="kit-organiza-tu-2027", tema="t-kit", precio="11",
         nombre="Kit Organiza tu 2027", corto="Kit 2027", tag="Presupuesto + Planner",
         img="presupuesto-02-resumen-anual", og="og-planner.jpg",
