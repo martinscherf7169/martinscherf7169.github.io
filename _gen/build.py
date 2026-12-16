@@ -17,6 +17,7 @@ RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 from datos import CHECKOUTS_JSON, SITE, MARCA, UTM, cargar_checkouts  # noqa: E402
 import intl as I  # noqa: E402
+import guias as G  # noqa: E402  (T29)
 import contenido as C  # noqa: E402  (guías extra de Argentina)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
@@ -193,7 +194,8 @@ def footer(lang, extra="", tools_js=False):
     U = I.UI[lang]
     prods = "".join(f'<a href="{ppath(k)}">{E(P[k]["corto"])}</a>' for k in I.ORDEN[lang])
     tools = "".join(f'<a href="{tool_path(t["id"], lang)}">{E(t[lang]["h1"])}</a>' for t in HERRAMIENTAS)
-    guias = f'<div><p class="fh">{U["foot_guias"]}</p><a href="/guias/">Guías extra</a>' + "".join(f'<a href="/guias/{a["slug"]}/">{E(a["menu"])}</a>' for a in C.ARTICULOS) + "</div>" if lang == "es" else ""
+    gu = "".join(f'<a href="{gpath(g)}">{E(g["menu"])}</a>' for g in G.GUIAS if g["lang"] == lang)
+    guias = f'<div><p class="fh">{U["foot_guias"]}</p><a href="/guias/">Todas las guías</a>{gu}' + "".join(f'<a href="/guias/{a["slug"]}/">{E(a["menu"])}</a>' for a in C.ARTICULOS) + "</div>" if lang == "es" else f'<div><p class="fh">{U["foot_guias"]}</p><a href="/en/guides/">All guides</a>{gu}</div>'
     tjs = f'<script src="/assets/herramientas.js?v={VER_T}" defer></script>' if tools_js and HAY_TOOLS_ASSETS else ""
     return f"""{extra}
 <footer><div class="wrap cols">
@@ -378,9 +380,8 @@ def home(lang):
     cards = "".join(prod_card(k, i) for i, k in enumerate(I.ORDEN[lang]))
     otro = "en" if lang == "es" else "es"
     otros = "".join(f'<a href="{ppath(k)}" lang="{otro}">{E(P[k]["nombre"])}</a> · ' for k in I.ORDEN[otro]).rstrip(" · ")
-    guias = ""
-    if lang == "es":
-        guias = f"""<section><div class="wrap center"><div class="kicker rv">Guías</div><h2 class="rv">{H['guias_h']}</h2><p class="sub rv">{H['guias_p']}</p><a class="btn ghost" href="/guias/">Ver las guías</a></div></section>"""
+    hub, vt = ("/guias/", "Ver todas las guías") if lang == "es" else ("/en/guides/", "See all guides")
+    guias = f"""<section><div class="wrap"><div class="center"><h2 class="rv">{H['guias_h']}</h2><p class="sub rv">{H['guias_p']}</p></div><div class="grid">{guia_cards(lang)}</div><p class="center" style="margin-top:24px"><a class="btn ghost" href="{hub}">{vt}</a></p></div></section>"""
     h += f"""<main>
 <section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
 <div><div class="pill">{H['pill']}</div><h1>{H['h1']}</h1><p class="lead">{H['lead']}</p>
@@ -506,7 +507,7 @@ def articulo(a):
     h = head("es", a["title"], a["desc"], path, p["og"], p["tema"], schemas, og_type="article")
     h += header("es")
     h += f"""<main><article class="art">
-<div class="crumbs"><a href="/">Inicio</a> › <a href="/guias/">Guías extra</a></div>
+<div class="crumbs"><a href="/">Inicio</a> › <a href="/guias/">Guías</a></div>
 <h1>{a['h1']}</h1><div class="meta">Actualizado el {a['fecha_txt']} · {a['min']} min de lectura</div>
 {cuerpo}
 {faq}
@@ -520,19 +521,94 @@ def articulo(a):
     return write(path, h)
 
 
+# ------------------------------------------------------------------ guías universales es/en (T29, textos en guias.py)
+def gpath(g):
+    return f"/guias/{g['slug']}/" if g["lang"] == "es" else f"/en/guides/{g['slug']}/"
+
+
+def guia_cards(lang, excluir=None):
+    gs = [g for g in G.GUIAS if g["lang"] == lang and g["slug"] != excluir]
+    return "".join(f'<a class="card rv d{i % 3}" href="{gpath(g)}" style="text-decoration:none;color:inherit"><div class="ico">{g["ico"]}</div><h3>{E(g["h1"])}</h3><p>{E(g["desc"])}</p></a>' for i, g in enumerate(gs))
+
+
+class Ayudas:
+    """Lo que guias.py usa para armar cada cuerpo."""
+    def __init__(self, k, pag):
+        self.k, self.pag, self.lang, self.prod = k, pag, P[k]["lang"], ppath(k)
+        self.demo = CRM_DEMO.replace("{cta}", "")
+
+    def tool(self, tid):
+        n = TOOLS[tid][self.lang]["h1"]
+        return f'<a href="{tool_path(tid, self.lang)}">{E(n if tid == "etsy" else n.lower() if self.lang == "en" else n[0].lower() + n[1:])}</a>'
+
+    def img(self, f, alt):
+        return f'<p><img src="/img/{f}.webp" alt="{E(alt)}" width="960" height="540" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:16px"></p>'
+
+    def gratis(self):
+        if self.k not in GRATIS:
+            return ""
+        g, t = GRATIS[self.k], GT[self.lang]
+        return f'''<aside class="promo"><img src="/img/gratis-{self.k}.webp" alt="{E(g['nombre'])}" width="1280" height="720" loading="lazy">
+<div><h3>{E(g['nombre'])}</h3><p>{E(g['descripcion'])} {t['n']}</p><a class="btn" href="{gratis_url(self.k, self.pag)}" rel="nofollow noopener" data-gratis="{self.k}">{t['b']} <span class="arr">→</span></a></div></aside>'''
+
+
+def guia(g):
+    lang, k = g["lang"], g["prod"]
+    p, U, path = P[k], I.UI[lang], gpath(g)
+    home, hub = ("/", "/guias/") if lang == "es" else ("/en/", "/en/guides/")
+    pag = ("guia-" if lang == "es" else "guide-") + g["slug"][:40]
+    f = fecha_txt(G.FECHA, lang)
+    schemas = [{"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["desc"],
+                "image": [f"{SITE}/img/{p['og']}"], "datePublished": G.FECHA, "dateModified": G.FECHA, "inLanguage": lang,
+                "author": {"@type": "Organization", "name": MARCA, "url": SITE + home},
+                "publisher": {"@type": "Organization", "name": MARCA, "logo": {"@type": "ImageObject", "url": SITE + "/favicon.svg"}},
+                "mainEntityOfPage": SITE + path},
+               crumbs_ld([(MARCA, home), (U["foot_guias"], hub), (g["h1"], path)]), faq_ld(g["faq"])]
+    fuentes = "".join(f'<li><a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(t)}</a></li>' for t, u in g.get("fuentes", []))
+    meta = f"Actualizado el {f} · {g['min']} min de lectura" if lang == "es" else f"Updated {f} · {g['min']} min read"
+    h = head(lang, g["title"], g["desc"], path, p["og"], p["tema"], schemas, og_type="article", tools_css=True) + header(lang)
+    h += f"""<main><article class="art">
+<div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{hub}">{U['foot_guias']}</a></div>
+<h1>{E(g['h1'])}</h1><div class="meta">{meta}</div>
+{g['cuerpo'](Ayudas(k, pag))}
+<h2>{U['k_faq']}</h2><div class="faq">{faq_html(g['faq'])}</div>
+{f'<h2>{"Fuentes" if lang == "es" else "Sources"}</h2><ul class="src">{fuentes}</ul>' if fuentes else ''}
+<aside class="promo"><img src="/img/{p['img']}.webp" alt="{E(p['nombre'])}" width="960" height="540" loading="lazy">
+<div><h3>{E(p['nombre'])}</h3><p>{E(p['resumen'])}</p>{btn(k, pag + '-final', None, 'btn')} <a href="{ppath(k)}" style="margin-left:10px">{U['ver_detalles']}</a></div></aside>
+</article>
+<section class="alt"><div class="wrap"><div class="center"><div class="kicker">{U['k_tools']}</div></div><div class="grid two">{tool_cards(lang, g['tools'])}</div></div></section>
+<section><div class="wrap"><div class="center"><div class="kicker">{U['foot_guias']}</div></div><div class="grid two">{guia_cards(lang, g['slug'])}</div></div></section></main>"""
+    h += footer(lang, sticky(k, pag, p["corto"]))
+    URLS.append((path, "0.8", {lang: path}))
+    return write(path, h)
+
+
+def guides_hub():
+    path, U, H = "/en/guides/", I.UI["en"], I.HOME["en"]
+    alt = {"es": "/guias/", "en": path}
+    h = head("en", "Guides: Etsy Pricing, Client Tracking and Habits | " + MARCA, H["guias_p"], path, P["etsy"]["og"], "", [crumbs_ld([(MARCA, "/en/"), ("Guides", path)])], alt)
+    h += header("en", alt) + f"""<main><section><div class="wrap"><div class="crumbs"><a href="/en/">Home</a> › Guides</div><h1>{H['guias_h']}</h1>
+<p class="sub">{H['guias_p']}</p><div class="grid" style="margin-top:30px">{guia_cards('en')}</div></div></section></main>""" + footer("en")
+    URLS.append((path, "0.6", alt))
+    return write(path, h)
+
+
 def guias_index():
     path = "/guias/"
-    t = "Guías extra: feriados 2027, aguinaldo y Mercado Libre en Argentina | " + MARCA
-    d = "Guías con datos oficiales y fecha de revisión: feriados 2027 y aguinaldo en Argentina, comisiones de Mercado Libre y cómo hacer una planilla de gastos."
-    h = head("es", t, d, path, P["presupuesto"]["og"], "", [crumbs_ld([(MARCA, "/"), ("Guías extra", path)])])
-    h += header("es")
+    t = "Guías para organizar tus gastos, tu año y tus hábitos | " + MARCA
+    d = "Guías paso a paso con ejemplos: organizar los gastos del mes, planificar el año 2027, hacer un habit tracker y armar una planilla en Excel."
+    alt = {"es": path, "en": "/en/guides/"}
+    h = head("es", t, d, path, P["presupuesto"]["og"], "", [crumbs_ld([(MARCA, "/"), ("Guías", path)])], alt)
+    h += header("es", alt)
     cards = "".join(f'<a class="card rv d{i % 3}" href="/guias/{a["slug"]}/" style="text-decoration:none;color:inherit"><div class="ico">{a["ico"]}</div><h3>{E(a["h1"])}</h3><p>{E(a["desc"])}</p></a>'
                     for i, a in enumerate(C.ARTICULOS))
-    h += f"""<main><section><div class="wrap"><div class="crumbs"><a href="/">Inicio</a> › Guías extra</div><h1>Guías extra</h1>
-<p class="sub">Guías con datos verificados en fuentes oficiales y la fecha en que los revisamos. Varias son sobre Argentina (feriados, aguinaldo, Mercado Libre); para otros países usa las <a href="/herramientas/">herramientas gratis</a>, que traen selector de país.</p>
+    h += f"""<main><section><div class="wrap"><div class="crumbs"><a href="/">Inicio</a> › Guías</div><h1>Guías paso a paso</h1>
+<p class="sub">Con ejemplos resueltos y fórmulas para copiar. Sirven en cualquier país y moneda.</p>
+<div class="grid" style="margin-top:30px">{guia_cards("es")}</div>
+<h2 style="margin-top:50px">Guías extra</h2><p class="sub">Varias son sobre Argentina; para otros países usa las <a href="/herramientas/">herramientas gratis</a>, que traen selector de país.</p>
 <div class="grid" style="margin-top:30px">{cards}</div></div></section></main>"""
     h += footer("es")
-    URLS.append((path, "0.5", {"es": path}))
+    URLS.append((path, "0.6", alt))
     return write(path, h)
 
 
@@ -576,6 +652,7 @@ def enlaces():
     for t in HERRAMIENTAS:
         for lang in ("es", "en"):
             filas.append((t[lang]["h1"], tool_path(t["id"], lang), t[lang].get("kw", ""), lang))
+    filas += [(g["h1"], gpath(g), g["kw"], g["lang"]) for g in G.GUIAS]
     utm = lambda u, src, med: f"{SITE}{u}?utm_source={src}&utm_medium={med}&utm_campaign=planisheets"
     out = ["# Enlaces al sitio Planisheets (generado por sitio/planillas-agendas-ar/_gen/build.py)", "",
            f"Sitio: {SITE}/ (español neutro) y {SITE}/en/ (inglés). Actualizado: {HOY}.", "",
@@ -609,6 +686,9 @@ def main():
             for t in HERRAMIENTAS:
                 hechos.append(tool_page(t, lang))
     hechos.append(guias_index())
+    hechos.append(guides_hub())
+    for g in G.GUIAS:
+        hechos.append(guia(g))
     for a in C.ARTICULOS:
         hechos.append(articulo(a))
     # URLs viejas (sitio AR del 14/12/2026) -> universales

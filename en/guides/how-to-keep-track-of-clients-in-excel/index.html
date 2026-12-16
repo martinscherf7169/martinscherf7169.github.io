@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Keep Track of Clients in Excel (Formulas Included)</title>
+<meta name="description" content="Set up a client tracker in 15 minutes: the 8 columns you need, a formula that flags overdue follow-ups, expected revenue and a 10-minute weekly routine.">
+<link rel="canonical" href="https://martinscherf7169.github.io/en/guides/how-to-keep-track-of-clients-in-excel/">
+<link rel="alternate" hreflang="en" href="https://martinscherf7169.github.io/en/guides/how-to-keep-track-of-clients-in-excel/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Planisheets">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to Keep Track of Clients in Excel (Formulas Included)">
+<meta property="og:description" content="Set up a client tracker in 15 minutes: the 8 columns you need, a formula that flags overdue follow-ups, expected revenue and a 10-minute weekly routine.">
+<meta property="og:url" content="https://martinscherf7169.github.io/en/guides/how-to-keep-track-of-clients-in-excel/">
+<meta property="og:image" content="https://martinscherf7169.github.io/img/og-crm.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#18203a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/poppins-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/estilo.css?v=42039308">
+<link rel="stylesheet" href="/assets/herramientas.css?v=2471aece">
+<script>document.documentElement.classList.remove("no-js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to keep track of clients in Excel or Google Sheets","description":"Set up a client tracker in 15 minutes: the 8 columns you need, a formula that flags overdue follow-ups, expected revenue and a 10-minute weekly routine.","image":["https://martinscherf7169.github.io/img/og-crm.jpg"],"datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","author":{"@type":"Organization","name":"Planisheets","url":"https://martinscherf7169.github.io/en/"},"publisher":{"@type":"Organization","name":"Planisheets","logo":{"@type":"ImageObject","url":"https://martinscherf7169.github.io/favicon.svg"}},"mainEntityOfPage":"https://martinscherf7169.github.io/en/guides/how-to-keep-track-of-clients-in-excel/"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Planisheets","item":"https://martinscherf7169.github.io/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://martinscherf7169.github.io/en/guides/"},{"@type":"ListItem","position":3,"name":"How to keep track of clients in Excel or Google Sheets","item":"https://martinscherf7169.github.io/en/guides/how-to-keep-track-of-clients-in-excel/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use Excel as a CRM?","acceptedAnswer":{"@type":"Answer","text":"Yes, for one or two people and up to a few hundred contacts. You need a stage list, a next follow-up date and a formula that flags what's overdue."}},{"@type":"Question","name":"What information should I track for each client?","acceptedAnswer":{"@type":"Answer","text":"Name, best contact, stage, deal value, last contact, next step, next follow-up date and status. Add invoices in a separate sheet."}},{"@type":"Question","name":"How often should I follow up with a client?","acceptedAnswer":{"@type":"Answer","text":"Set the date during the conversation itself. If you didn't agree on one, three to five business days after sending a proposal is a reasonable default."}},{"@type":"Question","name":"Does this work in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The formulas in this guide are the same in Excel and Google Sheets."}}]}</script>
+</head>
+<body class="t-crm">
+<header class="top"><div class="wrap">
+<a class="logo" href="/en/"><i></i>Planisheets</a>
+<nav class="nav" aria-label="Main"><a href="/en/etsy-profit-calculator-spreadsheet/">Etsy calculator</a><a href="/en/goal-tracker-2027/">Goal tracker</a><a href="/en/crm-spreadsheet/">CRM</a><a href="/en/tools/">Free tools</a><a href="/en/guides/">Guides</a></nav>
+<a class="lang" href="/" hreflang="es" lang="es">Español</a>
+</div></header>
+<main><article class="art">
+<div class="crumbs"><a href="/en/">Home</a> › <a href="/en/guides/">Guides</a></div>
+<h1>How to keep track of clients in Excel or Google Sheets</h1><div class="meta">Updated December 16, 2026 · 6 min read</div>
+<p><b>To keep track of clients in Excel, use one row per client with eight columns: name, contact, stage, deal value, last contact, next step, next follow-up date and status. Make the status a formula that compares the follow-up date with today, then sort by it every morning.</b> The date column is the one that matters, because a client list without a next step is just an address book.</p>
+<p>The steps below work the same in Excel and Google Sheets, and take about 15 minutes.</p>
+<h2>1. Set up the columns</h2>
+<div class="tblw"><table><thead><tr><th>Column</th><th>What goes in it</th><th>Example</th></tr></thead><tbody><tr><td>A · Client</td><td>Person or company, one row each</td><td>Maya Ortiz</td></tr><tr><td>B · Contact</td><td>Email or phone, whichever they answer</td><td>maya@example.com</td></tr><tr><td>C · Stage</td><td>Pick from a list</td><td>Negotiation</td></tr><tr><td>D · Value</td><td>What the deal is worth</td><td>3000</td></tr><tr><td>E · Last contact</td><td>Date you last talked</td><td>2027-01-05</td></tr><tr><td>F · Next step</td><td>A verb: send, call, ask</td><td>Send revised scope</td></tr><tr><td>G · Next follow-up</td><td>The date you'll do it</td><td>2027-01-12</td></tr><tr><td>H · Status</td><td>Formula, never typed</td><td>Overdue</td></tr></tbody></table></div>
+<p>Freeze the first row and turn the range into a table (Ctrl + T in Excel) so formulas fill down on their own.</p>
+<h2>2. Make the stage a dropdown</h2>
+<p>If you type stages by hand, "Proposal", "proposal sent" and "Sent proposal" become three different things and nothing adds up. In Excel use <b>Data → Data Validation → List</b>; in Google Sheets, <b>Insert → Dropdown</b>. Five stages are enough for most freelancers: <b>Lead, Proposal sent, Negotiation, Won, Lost</b>.</p>
+<h2>3. Let a formula tell you who to contact</h2>
+<p>Put this in H2 and fill it down:</p>
+<div class="box"><p><code>=IF(OR(G2="",C2="Won",C2="Lost"),"",IF(G2&lt;TODAY(),"Overdue",IF(G2=TODAY(),"Today","Scheduled")))</code></p></div>
+<p>Then add conditional formatting: red when the cell says Overdue, yellow when it says Today. On January 13, 2027, a small list looks like this:</p>
+<div class="tblw"><table><thead><tr><th>Client</th><th>Deal</th><th>Stage</th><th>Value</th><th>Next follow-up</th><th>Status</th></tr></thead><tbody><tr><td>Maya Ortiz</td><td>Website redesign</td><td>Negotiation</td><td class=n>$3,000</td><td>Jan 12</td><td>Overdue</td></tr><tr><td>Leo Grant</td><td>Logo + brand guide</td><td>Proposal sent</td><td class=n>$1,200</td><td>Jan 13</td><td>Today</td></tr><tr><td>Priya Shah</td><td>Landing page</td><td>Lead</td><td class=n>$800</td><td>Jan 20</td><td>Scheduled</td></tr></tbody></table></div>
+<p>Maya gets the first message today, Leo the second, and Priya can wait a week. These clients are made up, but the order is what you want to see when you open the file.</p>
+<h2>4. Catch the clients with no next step</h2>
+<p>The expensive mistake is the client with an empty date, because nothing turns red. Count them with:</p>
+<div class="box"><p><code>=COUNTIFS(A2:A200,"&lt;&gt;",G2:G200,"",C2:C200,"&lt;&gt;Won",C2:C200,"&lt;&gt;Lost")</code></p></div>
+<p>If the result isn't zero, give each of those clients a date or mark them Lost.</p>
+<h2>5. Estimate what's coming in</h2>
+<p>Adding up every open deal makes you feel richer than you are. Multiply each value by its chance to close. With 10% for leads, 30% for proposals and 60% for negotiations:</p>
+<div class="box"><p>$3,000 × 60% + $1,200 × 30% + $800 × 10% = $1,800 + $360 + $80 = <b>$2,240 expected</b>, out of $5,000 open</p></div>
+<p>The percentages are only an example. After 20 or 30 closed deals, replace them with your own: deals won divided by deals that reached that stage. Try it with your numbers:</p>
+<div class="tool" id="crm-demo"><form onsubmit="return false">
+<label>Deal 1 value (USD)<input type="number" inputmode="decimal" value="3000" min="0" data-v></label>
+<label>Stage<select data-s><option value=".1">Lead (10%)</option><option value=".3">Proposal sent (30%)</option><option value=".6" selected>Negotiation (60%)</option><option value=".9">Verbal yes (90%)</option></select></label>
+<label>Deal 2 value (USD)<input type="number" inputmode="decimal" value="1200" min="0" data-v></label>
+<label>Stage<select data-s><option value=".1">Lead (10%)</option><option value=".3" selected>Proposal sent (30%)</option><option value=".6">Negotiation (60%)</option><option value=".9">Verbal yes (90%)</option></select></label>
+<label>Deal 3 value (USD)<input type="number" inputmode="decimal" value="800" min="0" data-v></label>
+<label>Stage<select data-s><option value=".1" selected>Lead (10%)</option><option value=".3">Proposal sent (30%)</option><option value=".6">Negotiation (60%)</option><option value=".9">Verbal yes (90%)</option></select></label>
+</form><div class="out" aria-live="polite"><div class="row"><span>Open pipeline</span><b id="crm-open">$5,000</b></div>
+<div>Expected revenue (weighted)</div><div class="res" id="crm-exp">$2,240</div>
+<p class="note">Each deal counts its value × its chance to close. Example percentages; in the CRM you set your own stages.</p></div></div>
+<h2>6. Keep notes and invoices apart</h2>
+<p>When the notes cell turns into a paragraph, start a second sheet with one row per conversation: date, client, channel and what was agreed. Do the same for invoices: number, client, amount, issued, due and paid. To see what a client still owes you, with the client in column B, the amount in C and the paid date in F:</p>
+<div class="box"><p><code>=SUMIFS(Invoices!C:C,Invoices!B:B,A2,Invoices!F:F,"")</code></p></div>
+<aside class="promo"><img src="/img/gratis-crm.webp" alt="Free client follow-up list" width="1280" height="720" loading="lazy">
+<div><h3>Free client follow-up list</h3><p>A spreadsheet for Excel and Google Sheets that tells you which client to contact today. Up to 25 clients. We ask for your email for the download and to send you Planisheets news. Unsubscribe anytime.</p><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/q/nuevo-quiz-c625?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=planisheets-en&amp;utm_content=guide-how-to-keep-track-of-clients-in-excel-gratis" rel="nofollow noopener" data-gratis="crm">Get the free file <span class="arr">→</span></a></div></aside>
+<h2>The 10-minute weekly routine</h2>
+<ol><li>Every morning: sort by status and clear Overdue and Today.</li><li>After each call: update last contact, next step and next date before you close the file.</li><li>Fridays: fix clients with no date, mark dead deals as Lost and check unpaid invoices.</li></ol>
+<h2>When a spreadsheet stops being enough</h2>
+<p>A spreadsheet is fine while one or two people use it and you have up to a few hundred contacts. Move to a CRM app when several people edit the same clients all day, when you need emails logged automatically, or when you store sensitive data that requires access controls. Whatever you use, collect only the client details you need and don't leave the file on a public link.</p>
+<p><img src="/img/crm-03-follow-ups.webp" alt="Follow-ups tab of Simple CRM for Freelancers with overdue tasks in red, sample data" width="960" height="540" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:16px"></p>
+<p>If you'd rather not build it, <a href="/en/crm-spreadsheet/">Simple CRM for Freelancers</a> has contacts, deals, follow-ups and invoices already connected, plus a dashboard with expected revenue and win rate. If you sell products as well as services, see <a href="/en/guides/how-to-price-etsy-products/">how to price Etsy products</a>.</p>
+<h2>FAQ</h2><div class="faq"><details class="rv"><summary>Can I use Excel as a CRM?</summary><p>Yes, for one or two people and up to a few hundred contacts. You need a stage list, a next follow-up date and a formula that flags what's overdue.</p></details><details class="rv"><summary>What information should I track for each client?</summary><p>Name, best contact, stage, deal value, last contact, next step, next follow-up date and status. Add invoices in a separate sheet.</p></details><details class="rv"><summary>How often should I follow up with a client?</summary><p>Set the date during the conversation itself. If you didn't agree on one, three to five business days after sending a proposal is a reasonable default.</p></details><details class="rv"><summary>Does this work in Google Sheets?</summary><p>Yes. The formulas in this guide are the same in Excel and Google Sheets.</p></details></div>
+<h2>Sources</h2><ul class="src"><li><a href="https://support.google.com/docs/answer/3256550" rel="nofollow noopener" target="_blank">Google Docs Editors Help: COUNTIFS</a></li><li><a href="https://support.google.com/docs/answer/186103" rel="nofollow noopener" target="_blank">Google Docs Editors Help: Create a dropdown list</a></li></ul>
+<aside class="promo"><img src="/img/crm-01-cover.webp" alt="Simple CRM for Freelancers" width="960" height="540" loading="lazy">
+<div><h3>Simple CRM for Freelancers</h3><p>Clients, deals, follow-ups and invoices in one spreadsheet, with a dashboard of expected revenue, win rate and who to follow up today.</p><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/checkout/simple-crm?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=planisheets-en&amp;utm_content=guide-how-to-keep-track-of-clients-in-excel-final" rel="nofollow noopener" data-buy="crm">Buy now · USD 9 <span class="arr">→</span></a> <a href="/en/crm-spreadsheet/" style="margin-left:10px">See details</a></div></aside>
+</article>
+<section class="alt"><div class="wrap"><div class="center"><div class="kicker">Related free tools</div></div><div class="grid two"><a class="card rv d0" href="/en/tools/50-30-20-budget-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>50/30/20 Budget Calculator</h3><p>Free 50/30/20 budget calculator: split your take-home pay into needs, wants and savings, then compare it with what you spend today.</p></a><a class="card rv d1" href="/en/tools/savings-goal-calculator/" style="text-decoration:none;color:inherit"><div class="ico">🧮</div><h3>Savings Goal Calculator</h3><p>Free savings goal calculator: how much to save per month to reach your goal by a date, with optional interest, or how long it takes at a fixed amount.</p></a></div></div></section>
+<section><div class="wrap"><div class="center"><div class="kicker">Guides</div></div><div class="grid two"><a class="card rv d0" href="/en/guides/how-to-price-etsy-products/" style="text-decoration:none;color:inherit"><div class="ico">🏷️</div><h3>How to price Etsy products: the formula, with fees and a worked example</h3><p>The Etsy pricing formula with every fee included: break-even price, target margin, Offsite Ads and digital products, worked out with real numbers.</p></a><a class="card rv d1" href="/en/guides/habit-tracker-ideas/" style="text-decoration:none;color:inherit"><div class="ico">💡</div><h3>39 habit tracker ideas for 2027, each with a tiny version</h3><p>39 habit tracker ideas by area: health, sleep, money, work, home, mind and people. Each has a tiny version for bad days, plus a free printable grid.</p></a></div></div></section></main><div class="sticky"><span>Simple CRM</span><a class="btn" href="https://planillas-agendas-ar.impultienda.ar/checkout/simple-crm?utm_source=sitio&amp;utm_medium=organico&amp;utm_campaign=planisheets-en&amp;utm_content=guide-how-to-keep-track-of-clients-in-excel-sticky" rel="nofollow noopener" data-buy="crm">USD 9 → <span class="arr">→</span></a></div>
+<footer><div class="wrap cols">
+<div><p class="fh">Planisheets</p><p>Excel and Google Sheets templates, printable planners and free tools to organize your money, your time and your business. For any country, in English and Spanish.</p><p>Payments are processed in Impultienda's secure checkout. Etsy and Mercado Libre are trademarks of their respective owners; this site is not affiliated with them. Planning tools only: not financial, accounting or tax advice.</p></div>
+<div><p class="fh">Products</p><a href="/en/etsy-profit-calculator-spreadsheet/">Etsy Profit Calculator</a><a href="/en/goal-tracker-2027/">Goal &amp; Habit Tracker</a><a href="/en/crm-spreadsheet/">Simple CRM</a><a href="/en/small-business-spreadsheet-bundle/">Small Business Bundle</a></div>
+<div><p class="fh">Free tools</p><a href="/en/tools/">Free tools</a><a href="/en/tools/etsy-fee-calculator/">Etsy Fee Calculator</a><a href="/en/tools/mercado-libre-fee-calculator/">Mercado Libre Fee Calculator</a><a href="/en/tools/amazon-fee-calculator/">Amazon Fee Calculator</a><a href="/en/tools/50-30-20-budget-calculator/">50/30/20 Budget Calculator</a><a href="/en/tools/savings-goal-calculator/">Savings Goal Calculator</a><a href="/en/tools/printable-calendar-2027/">Printable Calendar 2027</a><a href="/en/tools/printable-habit-tracker/">Printable Habit Tracker</a></div>
+<div><p class="fh">Guides</p><a href="/en/guides/">All guides</a><a href="/en/guides/how-to-price-etsy-products/">How to price Etsy products</a><a href="/en/guides/how-to-keep-track-of-clients-in-excel/">Keep track of clients in Excel</a><a href="/en/guides/habit-tracker-ideas/">Habit tracker ideas</a></div>
+</div></footer>
+<script src="/assets/app.js?v=42039308" defer></script>
+
+</body></html>
