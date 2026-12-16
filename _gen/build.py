@@ -170,6 +170,7 @@ def head(lang, title, desc, path, og_img, tema="", schemas=(), alt=None, og_type
 <link rel="stylesheet" href="/assets/estilo.css?v={VER}">
 {tcss}<script>document.documentElement.classList.remove("no-js")</script>
 {s}
+<script data-goatcounter="https://planisheets.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body class="{tema}">
 """
