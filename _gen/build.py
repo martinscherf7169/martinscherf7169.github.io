@@ -192,6 +192,26 @@ def header(lang, alt=None, cta_k=None, pagina=""):
 """
 
 
+ML_FORMS = {"es": "207041549238797817", "en": "207041637997610446"}
+
+
+def lead_form(lang):
+    """T35: captura de emails (MailerLite) a cambio de las descargas gratis."""
+    es = lang == "es"
+    h = "Descargas gratis + plantilla 2027 en tu correo" if es else "Free downloads + 2027 template in your inbox"
+    p = "Deja tu correo y te enviamos el planner de enero 2027, la planilla de presupuesto y la calculadora de Mercado Libre." if es else "Enter your email and get the January 2027 habit tracker, the Etsy profit check and the client follow-up list."
+    b, ok, er = ("Quiero las descargas", "¡Listo! Revisa tu correo (y la carpeta de spam).", "No se pudo enviar. Prueba de nuevo.") if es else ("Send me the files", "Done! Check your inbox (and spam folder).", "Could not send. Please try again.")
+    rc = "Marca la casilla «No soy un robot» y vuelve a enviar." if es else "Tick the \u201cI\u2019m not a robot\u201d box and submit again."
+    act = f"https://assets.mailerlite.com/jsonp/2873154/forms/{ML_FORMS[lang]}/subscribe"
+    return f"""<section id="descargas-gratis" class="lead-form" style="padding:32px 0;background:#eef7f2"><div class="wrap center" style="max-width:640px">
+<h2 style="margin:0 0 8px">{h}</h2><p style="margin:0 0 14px">{p}</p>
+<form action="{act}" method="post" data-ok="{ok}" data-er="{er}" data-rc="{rc}" onsubmit="return mlSub(this)" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<input type="email" name="fields[email]" required onfocus="mlRcLoad()" placeholder="{'tu@correo.com' if es else 'you@email.com'}" aria-label="Email" style="flex:1 1 240px;padding:12px;border:1px solid #bbb;border-radius:8px;font-size:16px">
+<input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<div class="lf-rc" style="flex-basis:100%;display:flex;justify-content:center"></div><button class="btn" type="submit">{b}</button></form><p class="lf-msg" role="status" style="margin:10px 0 0;font-weight:600"></p></div></section>
+<script>var ML_SK='6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD';function mlRcLoad(){{if(window.__mlrc)return;window.__mlrc=1;var s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?onload=mlRcOn&render=explicit';s.async=1;document.head.appendChild(s)}}function mlRcOn(){{document.querySelectorAll('.lf-rc').forEach(function(d){{d.dataset.w=grecaptcha.render(d,{{sitekey:ML_SK}})}})}}function mlSub(f){{var m=f.parentNode.querySelector('.lf-msg'),d=f.querySelector('.lf-rc');if(!window.grecaptcha||!grecaptcha.getResponse(+d.dataset.w)){{mlRcLoad();m.textContent=f.dataset.rc;return false}}fetch(f.action,{{method:'POST',body:new FormData(f)}}).then(function(r){{return r.json()}}).then(function(j){{if(j&&j.success){{m.textContent=f.dataset.ok;f.style.display='none';if(window.gtag)gtag('event','generate_lead')}}else{{m.textContent=f.dataset.er;grecaptcha.reset(+d.dataset.w)}}}}).catch(function(){{m.textContent=f.dataset.er}});return false}}</script>"""
+
+
 def footer(lang, extra="", tools_js=False):
     U = I.UI[lang]
     prods = "".join(f'<a href="{ppath(k)}">{E(P[k]["corto"])}</a>' for k in I.ORDEN[lang])
@@ -200,6 +220,7 @@ def footer(lang, extra="", tools_js=False):
     guias = f'<div><p class="fh">{U["foot_guias"]}</p><a href="/guias/">Todas las guías</a>{gu}' + "".join(f'<a href="/guias/{a["slug"]}/">{E(a["menu"])}</a>' for a in C.ARTICULOS) + "</div>" if lang == "es" else f'<div><p class="fh">{U["foot_guias"]}</p><a href="/en/guides/">All guides</a>{gu}</div>'
     tjs = f'<script src="/assets/herramientas.js?v={VER_T}" defer></script>' if tools_js and HAY_TOOLS_ASSETS else ""
     return f"""{extra}
+{lead_form(lang)}
 <footer><div class="wrap cols">
 <div><p class="fh">{MARCA}</p><p>{U['foot_txt']}</p><p>{U['foot_legal']}</p><p id="reembolso"><b>{U['reemb_h']}.</b> {U['reemb_p']}</p></div>
 <div><p class="fh">{U['foot_prod']}</p>{prods}</div>
