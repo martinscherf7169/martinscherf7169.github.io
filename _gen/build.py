@@ -428,6 +428,19 @@ def landing_alt(k):
 
 
 # ------------------------------------------------------------------ home
+def alt2027_items(lang):
+    return [(I.ALT[k]["h1"], "/" + I.ALT[k]["slug"] + "/") for k in I.ALT if I.ALT[k]["lang"] == lang]
+
+
+def alt2027(lang):
+    it = alt2027_items(lang)
+    if not it:
+        return ""
+    h2, sub = ("Plantillas para 2027", "Cada plantilla con su herramienta gratis para probar antes de comprar.") if lang == "es" else ("Templates for 2027", "Each template with a free tool to try before you buy.")
+    links = "".join(f'<a class="btn ghost" style="margin:6px" href="{u}">{E(t)}</a>' for t, u in it)
+    return f'<section id="plantillas-2027"><div class="wrap center"><h2 class="rv">{h2}</h2><p class="sub rv">{sub}</p><p>{links}</p></div></section>'
+
+
 def home(lang):
     H, U = I.HOME[lang], I.UI[lang]
     path = "/" if lang == "es" else "/en/"
@@ -452,6 +465,7 @@ def home(lang):
 {marquee(H['marquee'])}
 <section id="productos"><div class="wrap"><div class="center"><h2 class="rv">{H['prod_h']}</h2><p class="sub rv">{H['prod_sub']}</p></div>
 <div class="grid">{cards}</div></div></section>
+{alt2027(lang)}
 <section class="alt"><div class="wrap"><div class="center"><h2 class="rv">{H['tools_h']}</h2><p class="sub rv">{H['tools_sub']}</p></div>
 <div class="grid">{tool_cards(lang)}</div></div></section>
 {gratis_lista(lang, "home-" + lang)}
