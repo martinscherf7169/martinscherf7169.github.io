@@ -327,8 +327,11 @@ def landing(k):
     schemas = [product_ld(k, L["desc"]), faq_ld(L["faq"]), crumbs_ld([(MARCA, home), (p["corto"], path)])]
     demo, usa_tools = demo_html(k)
     demo = demo.replace("{cta}", f'<div class="cta-in"><p>{E(p["resumen"])}</p>{btn(k, pag + "-demo", None, "btn")}</div>')
-    h = head(lang, L["title"], L["desc"], path, p["og"], p["tema"], schemas, tools_css=usa_tools)
-    h += header(lang, None, k, pag)
+    alt = {lang: path}
+    if k in I.ALT:
+        alt[I.ALT[k]["lang"]] = "/" + I.ALT[k]["slug"] + "/"
+    h = head(lang, L["title"], L["desc"], path, p["og"], p["tema"], schemas, alt=alt, tools_css=usa_tools)
+    h += header(lang, alt, k, pag)
     if "incluye" in p:
         inc = "".join(prod_card(x, i) for i, x in enumerate(p["incluye"]))
         kit_prods = f'<section class="alt"><div class="wrap"><div class="grid two">{inc}</div></div></section>'
@@ -341,11 +344,11 @@ def landing(k):
 <div class="cta-row">{btn(k, pag + '-hero')}<div class="price">{precio_html(k)}<small>{U['pago']}</small><small class="garantia">✓ {U['garantia']}</small></div></div></div>
 <div class="hero-shot"><img src="/img/{p['img']}.webp" alt="{E(L['hero_alt'])}" width="960" height="540" fetchpriority="high"></div>
 </div></section>
+{f'''<section class="alt tool-sec" id="demo"><div class="wrap"><div class="kicker rv">{U['k_demo']}</div><h2 class="rv">{L['demo_h']}</h2><p class="sub rv">{L['demo_sub']}</p>
+<div class="rv">{demo}</div></div></section>''' if demo else ''}
 {marquee(L['marquee'])}
 <section><div class="wrap center"><h2 class="rv">{L['stats_h']}</h2><div class="stats">{stats_html(L['stats'])}</div></div></section>
 {kit_prods}
-{f'''<section class="alt tool-sec" id="demo"><div class="wrap"><div class="kicker rv">{U['k_demo']}</div><h2 class="rv">{L['demo_h']}</h2><p class="sub rv">{L['demo_sub']}</p>
-<div class="rv">{demo}</div></div></section>''' if demo else ''}
 <section><div class="wrap"><div class="kicker rv">{U['k_feat']}</div><h2 class="rv">{L['feat_h']}</h2>
 <div class="grid">{cards_html(L['features'])}</div></div></section>
 <section class="alt"><div class="wrap"><div class="kicker rv">{U['k_gal']}</div><h2 class="rv">{L['gal_h']}</h2>
@@ -363,8 +366,65 @@ def landing(k):
 <section><div class="wrap"><div class="final rv"><span class="blob a"></span><h2>{L['final_h']}</h2><p>{L['final_p']}</p>{btn(k, pag + '-final')}</div></div></section>
 </main>"""
     h += footer(lang, sticky(k, pag, L["sticky"]), tools_js=usa_tools)
-    URLS.append((path, "0.9", {lang: path}))
+    URLS.append((path, "0.9", alt))
     return write(path, h)
+
+
+CRM_DEMO_ES = (CRM_DEMO.replace("Deal 1 value (USD)", "Propuesta 1, valor (USD)").replace("Deal 2 value (USD)", "Propuesta 2, valor (USD)")
+               .replace("Deal 3 value (USD)", "Propuesta 3, valor (USD)").replace(">Stage<", ">Etapa<").replace("Lead (10%)", "Contacto (10%)")
+               .replace("Proposal sent (30%)", "Propuesta enviada (30%)").replace("Negotiation (60%)", "Negociación (60%)").replace("Verbal yes (90%)", "Sí verbal (90%)")
+               .replace("Open pipeline", "Propuestas abiertas").replace("Expected revenue (weighted)", "Ingreso esperado (ponderado)")
+               .replace("Each deal counts its value × its chance to close. Example percentages; in the CRM you set your own stages.",
+                        "Cada propuesta cuenta su valor × su probabilidad de cierre. Porcentajes de ejemplo; en el CRM defines tus etapas."))
+
+
+def landing_alt(k):
+    """T34: página 2027 del producto en el otro idioma: herramienta gratis arriba, botón al mismo checkout."""
+    p, A = P[k], I.ALT[k]
+    lang, U = A["lang"], I.UI[A["lang"]]
+    path, main = "/" + A["slug"] + "/", ppath(k)
+    alt = {p["lang"]: main, lang: path}
+    pag = "lp-" + A["slug"].split("/")[-1]
+    home = "/" if lang == "es" else "/en/"
+    tid = A.get("demo")
+    if tid and tid in TOOLS:
+        demo, usa_tools = TOOLS[tid][lang]["tool_html"], True
+    elif k == "crm":
+        demo, usa_tools = (CRM_DEMO_ES if lang == "es" else CRM_DEMO), False
+    else:
+        demo, usa_tools = "", False
+    comprar = U["buy_price"].format(p=p["precio"])
+    demo = demo.replace("{cta}", f'<div class="cta-in"><p>{E(A["lead"])}</p>{btn(k, pag + "-demo", comprar, "btn")}</div>')
+    ld_p = product_ld(k, A["desc"])
+    ld_p["name"] = A["h1"]
+    ld_p["offers"]["url"] = SITE + path
+    schemas = [ld_p, faq_ld(A["faq"]), crumbs_ld([(MARCA, home), (A["h1"], path)])]
+    demo_sec = ""
+    if demo:
+        demo_sec = (f'<section class="alt tool-sec" id="demo"><div class="wrap"><div class="kicker rv">{U["k_demo"]}</div><h2 class="rv">{E(A["demo_h"])}</h2>'
+                    f'<p class="sub rv">{E(A["demo_sub"])}</p>\n<div class="rv">{demo}</div></div></section>')
+    ver = "Ver la página completa del producto" if lang == "es" else "See the full product page"
+    h = head(lang, A["title"], A["desc"], path, p["og"], p["tema"], schemas, alt=alt, tools_css=usa_tools)
+    h += header(lang, alt, None, pag)
+    h += f"""<main>
+<section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
+<div><div class="pill">{E(p['tag'])} · 2027</div><h1>{E(A['h1'])}</h1><p class="lead">{E(A['lead'])}</p>
+<ul class="chips">{''.join(f'<li>{E(c)}</li>' for c in A['chips'])}</ul>
+<div class="cta-row">{btn(k, pag + '-hero', comprar)}<div class="price">{precio_html(k)}<small>{U['pago']}</small><small class="garantia">✓ {U['garantia']}</small></div></div>
+<p class="meta" style="margin-top:10px">{E(A['nota'])}</p></div>
+<div class="hero-shot"><img src="/img/{p['img']}.webp" alt="{E(A['h1'])}" width="960" height="540" fetchpriority="high"></div>
+</div></section>
+{demo_sec}
+<section><div class="wrap"><div class="kicker rv">{U['k_feat']}</div><div class="grid">{cards_html(A['features'])}</div></div></section>
+<section class="alt"><div class="wrap"><div class="center"><div class="kicker rv">{U['k_faq']}</div><h2 class="rv">{U['faq_h']}</h2></div>
+<div class="faq">{faq_html(A['faq'])}</div></div></section>
+<section><div class="wrap"><div class="final rv"><span class="blob a"></span><h2>{E(A['final_h'])}</h2><p>{E(A['final_p'])}</p>{btn(k, pag + '-final', comprar)}<p style="margin-top:12px"><a href="{main}">{ver}</a></p></div></div></section>
+</main>"""
+    h += footer(lang, sticky(k, pag, A["h1"][:60]), tools_js=usa_tools)
+    URLS.append((path, "0.8", alt))
+    return write(path, h)
+
+
 
 
 # ------------------------------------------------------------------ home
@@ -650,6 +710,9 @@ def enlaces():
     filas = []
     for k in I.ORDEN["es"] + I.ORDEN["en"]:
         filas.append((P[k]["nombre"], ppath(k), I.LANDINGS[k]["kw"], P[k]["lang"]))
+        if k in I.ALT:
+            A = I.ALT[k]
+            filas.append((A["h1"], "/" + A["slug"] + "/", A["title"].split(":")[0].split(" (")[0].lower(), A["lang"]))
     for t in HERRAMIENTAS:
         for lang in ("es", "en"):
             filas.append((t[lang]["h1"], tool_path(t["id"], lang), t[lang].get("kw", ""), lang))
@@ -681,6 +744,9 @@ def main():
     for lang in ("es", "en"):
         for k in I.ORDEN[lang]:
             hechos.append(landing(k))
+    for k in I.ALT:
+        if k != "kit" or "kit" in I.ORDEN["es"]:
+            hechos.append(landing_alt(k))
     if HERRAMIENTAS:
         for lang in ("es", "en"):
             hechos.append(tools_hub(lang))
