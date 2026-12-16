@@ -19,6 +19,7 @@ from datos import CHECKOUTS_JSON, SITE, MARCA, UTM, cargar_checkouts  # noqa: E4
 import intl as I  # noqa: E402
 import guias as G  # noqa: E402  (T29)
 import contenido as C  # noqa: E402  (guías extra de Argentina)
+import t36 as T36  # noqa: E402  (páginas por tema)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
 except ImportError:
@@ -204,6 +205,7 @@ def footer(lang, extra="", tools_js=False):
 <div><p class="fh">{U['foot_prod']}</p>{prods}</div>
 <div><p class="fh">{U['foot_tools']}</p><a href="{U['tools_path']}">{U['tools_name']}</a>{tools}</div>
 {guias}
+{T36.footer_col(lang)}
 </div></footer>
 <script src="/assets/app.js?v={VER}" defer></script>
 {tjs}
@@ -437,7 +439,7 @@ def alt2027(lang):
     if not it:
         return ""
     h2, sub = ("Plantillas para 2027", "Cada plantilla con su herramienta gratis para probar antes de comprar.") if lang == "es" else ("Templates for 2027", "Each template with a free tool to try before you buy.")
-    links = "".join(f'<a class="btn ghost" style="margin:6px" href="{u}">{E(t)}</a>' for t, u in it)
+    links = "".join(f'<a class="btn ghost" style="margin:6px;white-space:normal;max-width:100%" href="{u}">{E(t)}</a>' for t, u in it)
     return f'<section id="plantillas-2027"><div class="wrap center"><h2 class="rv">{h2}</h2><p class="sub rv">{sub}</p><p>{links}</p></div></section>'
 
 
@@ -466,6 +468,7 @@ def home(lang):
 <section id="productos"><div class="wrap"><div class="center"><h2 class="rv">{H['prod_h']}</h2><p class="sub rv">{H['prod_sub']}</p></div>
 <div class="grid">{cards}</div></div></section>
 {alt2027(lang)}
+{T36.hubs_html(lang)}
 <section class="alt"><div class="wrap"><div class="center"><h2 class="rv">{H['tools_h']}</h2><p class="sub rv">{H['tools_sub']}</p></div>
 <div class="grid">{tool_cards(lang)}</div></div></section>
 {gratis_lista(lang, "home-" + lang)}
@@ -772,6 +775,7 @@ def main():
         hechos.append(guia(g))
     for a in C.ARTICULOS:
         hechos.append(articulo(a))
+    hechos += T36.construir(sys.modules[__name__])
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
               "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml")}
