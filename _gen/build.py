@@ -20,6 +20,7 @@ import intl as I  # noqa: E402
 import guias as G  # noqa: E402  (T29)
 import contenido as C  # noqa: E402  (guías extra de Argentina)
 import t36 as T36  # noqa: E402  (páginas por tema)
+import t50 as T50  # noqa: E402  (T50: 2027 planners en inglés)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
 except ImportError:
@@ -797,9 +798,11 @@ def main():
     for a in C.ARTICULOS:
         hechos.append(articulo(a))
     hechos += T36.construir(sys.modules[__name__])
+    hechos += T50.construir(sys.modules[__name__])
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
-              "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml")}
+              "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml"),
+              "/en/planner-2027-pdf/": "/en/2027-planners/printable-planner-2027/"}
     for o, n in viejas.items():
         redirect(o, n)
     sitemap()

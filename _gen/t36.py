@@ -713,7 +713,7 @@ PLAN = {"mensual": ("mensual", "monthly"), "semanal": ("semanal", "weekly"), "do
 
 def plan_page(k, lang):
     s_es, s_en = PLAN[k]
-    prod = "planner" if lang == "es" else "goals"
+    prod = "planner" if lang == "es" else "planner_en"   # T50: el planner en inglés ya existe
     d = dict(grupo="plan", lang=lang, slug=s_es if lang == "es" else s_en, prod=prod, tools_js=False, alt_ok=True, clave=k, fuentes=[])
     total_hab = habiles(dt.date(Y, 1, 1), dt.date(Y, 12, 31))
     cal = "/herramientas/calendario-2027-para-imprimir/" if lang == "es" else "/en/tools/printable-calendar-2027/"
