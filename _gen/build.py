@@ -15,7 +15,7 @@ from datetime import date
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
-from datos import SITE, MARCA, UTM, cargar_checkouts  # noqa: E402
+from datos import CHECKOUTS_JSON, SITE, MARCA, UTM, cargar_checkouts  # noqa: E402
 import intl as I  # noqa: E402
 import contenido as C  # noqa: E402  (guías extra de Argentina)
 try:
@@ -75,6 +75,37 @@ def btn(k, pagina, texto=None, cls="btn big"):
         return f'<a class="{cls} soon" href="{dest}" data-soon="{k}">{U["pronto"]}</a>'
     texto = texto or U["buy_price"].format(p=P[k]["precio"])
     return f'<a class="{cls}" href="{E(url)}" rel="nofollow noopener" data-buy="{k}">{texto} <span class="arr">→</span></a>'
+
+
+GRATIS = {d["key"]: d for d in json.load(open(CHECKOUTS_JSON, encoding="utf-8")) if d.get("gratis")}   # T21: descarga a cambio del email
+GT = {"es": dict(k="Versión gratis", h="Prueba gratis antes de comprar", b="Descargar gratis", n="Te pedimos tu email para la descarga y para enviarte novedades de Planisheets. Puedes darte de baja cuando quieras.",
+                 hh="Plantillas gratis para descargar", hs="Versiones cortas de nuestras plantillas, para empezar hoy."),
+      "en": dict(k="Free version", h="Try it free before you buy", b="Get the free file", n="We ask for your email for the download and to send you Planisheets news. Unsubscribe anytime.",
+                 hh="Free templates to download", hs="Short versions of our templates, so you can start today.")}
+
+
+def gratis_url(k, pagina):
+    return E(GRATIS[k]["checkout_url"] + "?" + UTM.format(lang=GRATIS[k]["idioma"], pagina=pagina + "-gratis"))
+
+
+def gratis_card(k, pagina, i=0):
+    g, t = GRATIS[k], GT[GRATIS[k]["idioma"]]
+    return f'''<a class="card prod {P[k]['tema']} rv d{i % 3}" href="{gratis_url(k, pagina)}" rel="nofollow noopener" data-gratis="{k}"><img src="/img/gratis-{k}.webp" alt="{E(g['nombre'])}" width="1280" height="720" loading="lazy">
+<div class="in"><span class="tag">{t['k']}</span><h3>{E(g['nombre'])}</h3><p>{E(g['descripcion'])}</p><div class="foot"><span class="btn sm">{t['b']} <span class="arr">→</span></span></div></div></a>'''
+
+
+def gratis_block(k, pagina):
+    """Landing: oferta de la versión gratis del mismo producto (los packs muestran la de cada incluido)."""
+    ks = [x for x in P[k].get("incluye", [k]) if x in GRATIS]
+    if not ks:
+        return ""
+    t = GT[P[k]["lang"]]
+    return f'''<section id="gratis"><div class="wrap"><div class="center"><h2 class="rv">{t['h']}</h2><p class="sub rv">{t['n']}</p></div><div class="grid two">{''.join(gratis_card(x, pagina, i) for i, x in enumerate(ks))}</div></div></section>'''
+
+
+def gratis_lista(lang, pagina):
+    t = GT[lang]
+    return f'''<section id="gratis"><div class="wrap"><div class="center"><h2 class="rv">{t['hh']}</h2><p class="sub rv">{t['hs']} {t['n']}</p></div><div class="grid">{''.join(gratis_card(k, pagina, i) for i, k in enumerate(x for x in I.ORDEN[lang] if x in GRATIS))}</div></div></section>'''
 
 
 def ld(obj):
@@ -309,6 +340,7 @@ def landing(k):
 <div class="card rv d1"><h3>{E(p['nombre'])}</h3><p style="margin-bottom:14px">{E(p['resumen'])}</p>
 <p class="price" style="font-size:2rem;color:var(--fg)">USD {p['precio']}</p><p style="margin-bottom:16px">{U['pago_card']}</p>{btn(k, pag + '-incluye')}</div>
 </div></section>
+{gratis_block(k, pag)}
 {kit_block(k, pag)}
 <section class="alt"><div class="wrap"><div class="center"><div class="kicker rv">{U['k_faq']}</div><h2 class="rv">{U['faq_h']}</h2></div>
 <div class="faq">{faq_html(L['faq'])}</div></div></section>
@@ -348,6 +380,7 @@ def home(lang):
 <div class="grid">{cards}</div></div></section>
 <section class="alt"><div class="wrap"><div class="center"><h2 class="rv">{H['tools_h']}</h2><p class="sub rv">{H['tools_sub']}</p></div>
 <div class="grid">{tool_cards(lang)}</div></div></section>
+{gratis_lista(lang, "home-" + lang)}
 <section><div class="wrap center"><h2 class="rv">{H["en_h"]}</h2><p class="sub rv">{H['en_p']}</p><p>{otros}</p></div></section>
 {guias}
 <section class="alt"><div class="wrap"><div class="center"><h2 class="rv">{I.UI[lang]['faq_h']}</h2></div><div class="faq">{faq_html(H['faq'])}</div></div></section>
@@ -384,8 +417,9 @@ def tool_page(t, lang):
     cta_p = U["cta_tool_p"].format(n=p["nombre"], r=p["resumen"])
     if not misma_lengua:
         cta_p += " (" + ("en español" if lang == "en" else "en inglés") + ")"
+    gr = f'<p style="margin-top:16px"><a href="{gratis_url(k, pag + "-" + lang)}" rel="nofollow noopener" data-gratis="{k}" style="color:inherit;text-decoration:underline">{E(GRATIS[k]["nombre"])} →</a></p>' if misma_lengua and k in GRATIS else ""
     cta = f"""<section><div class="wrap"><div class="final rv {p['tema']}"><h2>{U['cta_tool_h']}</h2><p>{E(cta_p)}</p>
-<div class="cta-row" style="justify-content:center">{btn(k, pag + '-' + lang)}<a class="btn ghost" href="{ppath(k)}">{U['cta_tool_btn'].format(n=E(p['corto']))}</a></div></div></div></section>"""
+<div class="cta-row" style="justify-content:center">{btn(k, pag + '-' + lang)}<a class="btn ghost" href="{ppath(k)}">{U['cta_tool_btn'].format(n=E(p['corto']))}</a></div>{gr}</div></div></section>"""
     otras = [o for o in HERRAMIENTAS if o["id"] != t["id"]][:3]
     h += f"""<main>
 <section class="tool-hero"><div class="wrap"><div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{U['tools_path']}">{U['tools_name']}</a></div>
@@ -431,7 +465,7 @@ def tools_hub(lang):
     h = head(lang, t, d, path, P[I.ORDEN[lang][0]]["og"], "", schemas, alt)
     h += header(lang, alt)
     h += f"""<main><section><div class="wrap"><div class="crumbs"><a href="{home}">{U['home_name']}</a> › {U['tools_name']}</div><h1>{h1}</h1>
-<p class="sub">{sub}</p><div class="grid" style="margin-top:30px">{tool_cards(lang)}</div></div></section></main>"""
+<p class="sub">{sub}</p><div class="grid" style="margin-top:30px">{tool_cards(lang)}</div></div></section>{gratis_lista(lang, "tools-" + lang)}</main>"""
     h += footer(lang)
     URLS.append((path, "0.8", alt))
     return write(path, h)
