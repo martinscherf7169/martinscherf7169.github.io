@@ -239,7 +239,7 @@ def prod_card(k, i):
     U = I.UI[p["lang"]]
     return f"""<a class="card prod {p['tema']} rv d{i % 3}" href="{ppath(k)}"><img src="/img/{p['img']}.webp" alt="{E(p['nombre'])}" width="960" height="540" loading="lazy">
 <div class="in"><span class="tag">{E(p['tag'])}</span><h3>{E(p['nombre'])}</h3><p>{E(p['resumen'])}</p>
-<div class="foot"><b>USD {p['precio']}</b><span class="btn sm">{U['ver_mas']} <span class="arr">→</span></span></div></div></a>"""
+<div class="foot"><b>{precio_html(k)}</b><span class="btn sm">{U['ver_mas']} <span class="arr">→</span></span></div></div></a>"""
 
 
 def tool_cards(lang, ids=None):
@@ -293,13 +293,25 @@ def related_tools(k):
     return f"""<section class="alt"><div class="wrap"><div class="center"><div class="kicker rv">{U['k_tools']}</div></div><div class="grid">{tool_cards(lang, ids)}</div></div></section>"""
 
 
+def suma(k):
+    """Precio por separado de lo que incluye un pack: es lo único que se muestra tachado (suma real)."""
+    inc = P[k].get("incluye")
+    return sum(float(P[x]["precio"]) for x in inc) if inc else None
+
+
+def precio_html(k):
+    t = suma(k)
+    return (f'<s class="was" style="opacity:.6;font-size:.65em;font-weight:500">USD {t:g}</s> ' if t and t > float(P[k]["precio"]) else "") + f"USD {P[k]['precio']}"
+
+
 def kit_block(k, pagina):
-    if k not in P["kit"]["incluye"] or not CHECKOUTS["kit"][0]:
-        return ""
-    kit = P["kit"]
-    return f"""<section><div class="wrap"><div class="final rv"><div class="pill">Kit</div>
-<h2>{E(kit['nombre'])}: {' + '.join(E(P[x]['corto']) for x in kit['incluye'])}</h2><p>{E(kit['resumen'])} USD {kit['precio']}.</p>
-<a class="btn big" href="{ppath('kit')}">Ver el kit <span class="arr">→</span></a></div></div></section>"""
+    for n, btxt in (("kit", "Ver el kit"), ("bundle", "See the bundle")):
+        if k in P[n]["incluye"] and CHECKOUTS[n][0]:
+            kit = P[n]
+            return f"""<section><div class="wrap"><div class="final rv"><div class="pill">{'Kit' if n == 'kit' else 'Bundle'}</div>
+<h2>{E(kit['nombre'])}: {' + '.join(E(P[x]['corto']) for x in kit['incluye'])}</h2><p>{E(kit['resumen'])} {precio_html(n)}.</p>
+<a class="btn big" href="{ppath(n)}">{btxt} <span class="arr">→</span></a></div></div></section>"""
+    return ""
 
 
 # ------------------------------------------------------------------ landing
@@ -314,7 +326,7 @@ def landing(k):
     demo = demo.replace("{cta}", f'<div class="cta-in"><p>{E(p["resumen"])}</p>{btn(k, pag + "-demo", None, "btn")}</div>')
     h = head(lang, L["title"], L["desc"], path, p["og"], p["tema"], schemas, tools_css=usa_tools)
     h += header(lang, None, k, pag)
-    if k == "kit":
+    if "incluye" in p:
         inc = "".join(prod_card(x, i) for i, x in enumerate(p["incluye"]))
         kit_prods = f'<section class="alt"><div class="wrap"><div class="grid two">{inc}</div></div></section>'
     else:
@@ -323,7 +335,7 @@ def landing(k):
 <section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
 <div><div class="pill">{L['pill']}</div><h1>{L['h1']}</h1><p class="lead">{L['lead']}</p>
 <ul class="chips">{''.join(f'<li>{E(c)}</li>' for c in L['chips'])}</ul>
-<div class="cta-row">{btn(k, pag + '-hero')}<div class="price">USD {p['precio']}<small>{U['pago']}</small></div></div></div>
+<div class="cta-row">{btn(k, pag + '-hero')}<div class="price">{precio_html(k)}<small>{U['pago']}</small></div></div></div>
 <div class="hero-shot"><img src="/img/{p['img']}.webp" alt="{E(L['hero_alt'])}" width="960" height="540" fetchpriority="high"></div>
 </div></section>
 {marquee(L['marquee'])}
@@ -338,7 +350,7 @@ def landing(k):
 <section><div class="wrap grid two" style="align-items:center">
 <div class="rv"><div class="kicker">{U['k_inc']}</div><h2>{L['inc_h']}</h2><ul class="check">{''.join(f'<li>{x}</li>' for x in L['incluye'])}</ul></div>
 <div class="card rv d1"><h3>{E(p['nombre'])}</h3><p style="margin-bottom:14px">{E(p['resumen'])}</p>
-<p class="price" style="font-size:2rem;color:var(--fg)">USD {p['precio']}</p><p style="margin-bottom:16px">{U['pago_card']}</p>{btn(k, pag + '-incluye')}</div>
+<p class="price" style="font-size:2rem;color:var(--fg)">{precio_html(k)}</p><p style="margin-bottom:16px">{U['pago_card']}</p>{btn(k, pag + '-incluye')}</div>
 </div></section>
 {gratis_block(k, pag)}
 {kit_block(k, pag)}

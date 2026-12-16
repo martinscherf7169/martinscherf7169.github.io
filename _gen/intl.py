@@ -55,11 +55,19 @@ PRODUCTOS = {
         incluye=["presupuesto", "planner"],
         resumen="Presupuesto Personal 2027 + Planner 2027 juntos: el dinero y el tiempo de todo tu año, en un solo pago.",
     ),
+    "bundle": dict(
+        lang="en", ids=["small-business-spreadsheet-bundle"],
+        slug="en/small-business-spreadsheet-bundle", tema="t-kit", precio="19",
+        nombre="Small Business Spreadsheet Bundle", corto="Small Business Bundle", tag="3 spreadsheets",
+        img="crm-02-dashboard", og="og-crm.jpg",
+        incluye=["etsy", "crm", "goals"],
+        resumen="Etsy Profit Calculator + Simple CRM + 2027 Goal & Habit Tracker together: your profit, your clients and your goals, in one payment.",
+    ),
 }
 
-ORDEN = {"es": ["presupuesto", "planner", "ml", "kit"], "en": ["etsy", "goals", "crm"]}
+ORDEN = {"es": ["presupuesto", "planner", "ml", "kit"], "en": ["etsy", "goals", "crm", "bundle"]}
 # Herramienta gratis (id de _gen/herramientas.py) que se usa como demo interactiva en cada landing.
-DEMO = {"presupuesto": "b503020", "planner": "cal", "ml": "ml", "etsy": "etsy", "goals": "savings", "crm": None, "kit": "b503020"}
+DEMO = {"presupuesto": "b503020", "planner": "cal", "ml": "ml", "etsy": "etsy", "goals": "savings", "crm": None, "kit": "b503020", "bundle": "etsy"}
 
 # ------------------------------------------------------------------ textos de interfaz
 UI = {
@@ -225,6 +233,35 @@ LANDINGS = {
              ("¿Cómo lo recibo?", "Al pagar recibes por email el enlace de descarga al instante.")],
         final_h="Organiza tu 2027 completo", final_p="Dinero y tiempo, en un solo pago.",
         sticky="Kit Organiza tu 2027", tools=["b503020", "cal"],
+    ),
+    "bundle": dict(
+        kw="small business spreadsheet bundle",
+        title="Small Business Spreadsheet Bundle: Etsy Profit, CRM & Goals",
+        desc="Three Google Sheets and Excel templates in one bundle: Etsy profit calculator, simple CRM for freelancers and 2027 goal and habit tracker. One payment.",
+        pill="Bundle · 3 spreadsheets",
+        h1="Small business spreadsheet bundle: profit, clients and goals",
+        lead="The Etsy Profit Calculator, the Simple CRM and the 2027 Goal & Habit Tracker together, for less than buying them one by one.",
+        chips=["Google Sheets + Excel", "For any country", "How-to guides included", "Instant download"],
+        hero_alt="Small Business Spreadsheet Bundle with the CRM dashboard",
+        marquee=["Every Etsy fee", "Clients and deals", "Follow-ups", "Invoices", "Yearly goals", "Daily habits"],
+        stats=[("3", "", "full spreadsheets"), ("100", "", "products in the Etsy catalog"), ("12", "", "daily habits"), ("1", "", "payment")],
+        stats_h="What's in the bundle, in numbers",
+        demo_h="Start with your Etsy profit", demo_sub="Type a price and your costs to see what you keep. The bundle includes the full calculator for your whole shop.",
+        feat_h="What each spreadsheet does",
+        features=[("🧮", "Etsy Profit Calculator", "Every Etsy fee line by line, your real profit per sale and the price you should charge."),
+                  ("🤝", "Simple CRM for Freelancers", "Clients, deals, follow-ups and invoices, with a dashboard of expected revenue."),
+                  ("🎯", "2027 Goal & Habit Tracker", "Yearly goals split by quarter and month, plus 12 daily habits with streaks.")],
+        gal_h="What's inside",
+        gal=[("etsy-04-dashboard", "Etsy monthly dashboard"), ("crm-03-follow-ups", "CRM follow-ups"),
+             ("goals-02-goal-cascade", "Yearly goals by quarter and month"), ("goals-03-habit-tracker", "Daily habit tracker")],
+        inc_h="What you get",
+        incluye=["Etsy Seller Profit Calculator", "Simple CRM for Freelancers", "2027 Goal & Habit Tracker: blank and sample versions", "A how-to-use guide in PDF for each one"],
+        faq=[("Is it the same as buying them separately?", "Yes. You get the three full products. Separately they cost USD 9 each, USD 27 in total."),
+             ("I don't sell on Etsy. Is it still worth it?", "Probably not: if you only need the CRM and the goal tracker, buying those two costs less than the bundle."),
+             ("Do I need Excel?", "No. All three work in Google Sheets, which is free, and in Excel for Windows and Mac."),
+             ("How do I get the files?", "After paying you get the three download links right away, also by email.")],
+        final_h="Profit, clients and goals, sorted", final_p="Three spreadsheets, one payment.",
+        sticky="Small Business Bundle", tools=["etsy", "savings"],
     ),
     "etsy": dict(
         kw="etsy profit calculator",
