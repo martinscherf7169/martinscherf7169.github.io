@@ -199,7 +199,7 @@ def footer(lang, extra="", tools_js=False):
     tjs = f'<script src="/assets/herramientas.js?v={VER_T}" defer></script>' if tools_js and HAY_TOOLS_ASSETS else ""
     return f"""{extra}
 <footer><div class="wrap cols">
-<div><p class="fh">{MARCA}</p><p>{U['foot_txt']}</p><p>{U['foot_legal']}</p></div>
+<div><p class="fh">{MARCA}</p><p>{U['foot_txt']}</p><p>{U['foot_legal']}</p><p id="reembolso"><b>{U['reemb_h']}.</b> {U['reemb_p']}</p></div>
 <div><p class="fh">{U['foot_prod']}</p>{prods}</div>
 <div><p class="fh">{U['foot_tools']}</p><a href="{U['tools_path']}">{U['tools_name']}</a>{tools}</div>
 {guias}
@@ -337,7 +337,7 @@ def landing(k):
 <section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap">
 <div><div class="pill">{L['pill']}</div><h1>{L['h1']}</h1><p class="lead">{L['lead']}</p>
 <ul class="chips">{''.join(f'<li>{E(c)}</li>' for c in L['chips'])}</ul>
-<div class="cta-row">{btn(k, pag + '-hero')}<div class="price">{precio_html(k)}<small>{U['pago']}</small></div></div></div>
+<div class="cta-row">{btn(k, pag + '-hero')}<div class="price">{precio_html(k)}<small>{U['pago']}</small><small class="garantia">✓ {U['garantia']}</small></div></div></div>
 <div class="hero-shot"><img src="/img/{p['img']}.webp" alt="{E(L['hero_alt'])}" width="960" height="540" fetchpriority="high"></div>
 </div></section>
 {marquee(L['marquee'])}
@@ -352,7 +352,7 @@ def landing(k):
 <section><div class="wrap grid two" style="align-items:center">
 <div class="rv"><div class="kicker">{U['k_inc']}</div><h2>{L['inc_h']}</h2><ul class="check">{''.join(f'<li>{x}</li>' for x in L['incluye'])}</ul></div>
 <div class="card rv d1"><h3>{E(p['nombre'])}</h3><p style="margin-bottom:14px">{E(p['resumen'])}</p>
-<p class="price" style="font-size:2rem;color:var(--fg)">{precio_html(k)}</p><p style="margin-bottom:16px">{U['pago_card']}</p>{btn(k, pag + '-incluye')}</div>
+<p class="price" style="font-size:2rem;color:var(--fg)">{precio_html(k)}</p><p style="margin-bottom:8px">{U['pago_card']}</p><p style="margin-bottom:16px"><b>✓ {U['garantia']}</b>. <a href="#reembolso">{U['reemb_h']}</a></p>{btn(k, pag + '-incluye')}</div>
 </div></section>
 {gratis_block(k, pag)}
 {kit_block(k, pag)}

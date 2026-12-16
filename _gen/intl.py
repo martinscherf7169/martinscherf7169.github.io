@@ -73,7 +73,8 @@ DEMO = {"presupuesto": "b503020", "planner": "cal", "ml": "ml", "etsy": "etsy", 
 UI = {
     "es": dict(
         html_lang="es", og_locale="es_419", comprar="Comprar", buy_price="Comprar · USD {p}", pronto="Disponible muy pronto",
-        pago="Pago único y seguro · descarga inmediata", nav=[("Presupuesto", "/plantilla-presupuesto-personal/"), ("Planner 2027", "/planner-2027/"),
+        pago="Pago único y seguro · descarga inmediata", garantia="Garantía de 7 días: si no te sirve, te devolvemos el dinero",
+        reemb_h="Política de reembolso", reemb_p="Garantía de 7 días: si la plantilla no te sirve, te devolvemos el dinero. Para pedirlo, responde el email de tu compra dentro de los 7 días posteriores al pago y te reintegramos el importe completo en el mismo medio de pago.", nav=[("Presupuesto", "/plantilla-presupuesto-personal/"), ("Planner 2027", "/planner-2027/"),
         ("Mercado Libre", "/planilla-rentabilidad-mercado-libre/"), ("Herramientas gratis", "/herramientas/"), ("Guías", "/guias/")],
         otro_idioma="English", tools_path="/herramientas/", tools_name="Herramientas gratis", home_name="Inicio",
         k_demo="Pruébalo ahora", k_feat="Qué hace por ti", k_gal="Capturas reales", k_inc="Qué recibes", k_faq="Preguntas frecuentes",
@@ -88,7 +89,8 @@ UI = {
     ),
     "en": dict(
         html_lang="en", og_locale="en_US", comprar="Buy", buy_price="Buy now · USD {p}", pronto="Coming very soon",
-        pago="One-time payment · instant download", nav=[("Etsy calculator", "/en/etsy-profit-calculator-spreadsheet/"), ("Goal tracker", "/en/goal-tracker-2027/"),
+        pago="One-time payment · instant download", garantia="7-day money-back guarantee",
+        reemb_h="Refund policy", reemb_p="7-day money-back guarantee: if the template doesn't work for you, we refund your money. To ask for it, reply to your purchase email within 7 days of payment and we refund the full amount to the same payment method.", nav=[("Etsy calculator", "/en/etsy-profit-calculator-spreadsheet/"), ("Goal tracker", "/en/goal-tracker-2027/"),
         ("CRM", "/en/crm-spreadsheet/"), ("Free tools", "/en/tools/"), ("Guides", "/en/guides/")],
         otro_idioma="Español", tools_path="/en/tools/", tools_name="Free tools", home_name="Home",
         k_demo="Try it now", k_feat="What it does for you", k_gal="Real screenshots", k_inc="What you get", k_faq="FAQ",
