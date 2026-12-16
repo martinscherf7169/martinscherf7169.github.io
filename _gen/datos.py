@@ -3,7 +3,7 @@ Los checkouts se leen de productos/_checkouts.json (lo escribe el hilo T15). Reg
 import json
 import os
 
-SITE = "https://martinscherf7169.github.io"   # raíz (repo martinscherf7169.github.io)
+SITE = "https://tukit.com.ar"   # raíz (repo martinscherf7169.github.io)
 MARCA = "Planisheets"
 UTM = "utm_source=sitio&utm_medium=organico&utm_campaign=planisheets-{lang}&utm_content={pagina}"
 CHECKOUTS_JSON = os.path.normpath(os.path.join(os.path.dirname(__file__), "../../../productos/_checkouts.json"))
