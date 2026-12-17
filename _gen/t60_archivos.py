@@ -43,6 +43,9 @@ td small{display:block;font-size:7pt;color:#0f8a7a;line-height:1.15}
 .lines div{border-bottom:0.3mm solid #c9d0db;height:8mm}.box{border:0.3mm solid #b9c2d0;border-radius:2mm;padding:3mm;margin-bottom:3mm}
 .wk{display:grid;grid-template-columns:1fr 1fr;gap:3mm;flex:1}.wk .box{display:flex;flex-direction:column;margin:0}.wk .box b{font-size:10pt}
 .wk .box .lines{flex:1}.list{font-size:9pt;columns:2;margin:2mm 0 0;padding-left:5mm}
+td.wn{color:#0f8a7a;font-size:8pt;font-weight:700;text-align:center;background:#f2f9f8}
+.svg{display:grid;grid-template-columns:repeat(13,1fr);gap:1.5mm;flex:1}.sv{border:0.3mm solid #b9c2d0;border-radius:1.5mm;padding:1mm;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.sv small{font-size:6.5pt;color:#667}.sv b{font-size:11pt}.hm th{font-size:6.5pt;line-height:1.1}.hm th.we,.hm td.we{background:#f2f4f7}table.hab.px td{height:4.5mm}table.hab.px td:first-child{width:8mm;text-align:center}table.hab.hm td:first-child{width:40mm}
 .hab{width:100%%;border-collapse:collapse;font-size:7pt}.hab td,.hab th{border:0.3mm solid #c9d0db;height:7mm;text-align:center}.hab td:first-child{width:45mm;text-align:left}
 """
 
@@ -51,12 +54,12 @@ def iso(d):
     return d.isoformat()
 
 
-def mes_tabla(m, lang, fer, domingo=False):
+def mes_tabla(m, lang, fer, domingo=False, wk=False):
     cal = calendar.Calendar(6 if domingo else 0)
-    cab = "".join(f"<th>{d}</th>" for d in (DIAS_US if domingo else DIAS[lang]))
+    cab = ("<th style=\"width:9mm\">" + ("Sem" if lang == "es" else "Wk") + "</th>" if wk else "") + "".join(f"<th>{d}</th>" for d in (DIAS_US if domingo else DIAS[lang]))
     filas = ""
     for sem in cal.monthdatescalendar(Y, m):
-        filas += "<tr>"
+        filas += "<tr>" + (f'<td class="wn">{sem[0].isocalendar()[1]}</td>' if wk else "")
         for d in sem:
             cls, nota = [], ""
             if d.month != m:
@@ -71,12 +74,12 @@ def mes_tabla(m, lang, fer, domingo=False):
     return f'<table class="m"><thead><tr>{cab}</tr></thead><tbody>{filas}</tbody></table>'
 
 
-def mini(m, lang, fer, domingo=False):
+def mini(m, lang, fer, domingo=False, wk=False):
     cal = calendar.Calendar(6 if domingo else 0)
-    cab = "".join(f"<th>{d[0]}</th>" for d in (DIAS_US if domingo else DIAS[lang]))
+    cab = ("<th>#</th>" if wk else "") + "".join(f"<th>{d[0]}</th>" for d in (DIAS_US if domingo else DIAS[lang]))
     b = ""
     for sem in cal.monthdatescalendar(Y, m):
-        b += "<tr>" + "".join(f'<td class="{"h" if iso(d) in fer and d.month == m else ""}">{d.day if d.month == m else ""}</td>' for d in sem) + "</tr>"
+        b += "<tr>" + (f'<td class="wn">{sem[0].isocalendar()[1]}</td>' if wk else "") + "".join(f'<td class="{"h" if iso(d) in fer and d.month == m else ""}">{d.day if d.month == m else ""}</td>' for d in sem) + "</tr>"
     return f'<div class="mini"><h3>{MES[lang][m-1]}</h3><table><tr>{cab}</tr>{b}</table></div>'
 
 
@@ -84,19 +87,19 @@ def pie(lang):
     return f'<div class="foot"><span>{"Gratis para uso personal" if lang == "es" else "Free for personal use"}</span><span>tukit.com.ar</span></div>'
 
 
-def anual(lang, fer, titulo, domingo=False):
+def anual(lang, fer, titulo, domingo=False, wk=False):
     lista = "".join(f"<li>{dt.date.fromisoformat(k).day} {MES[lang][int(k[5:7])-1][:3]}: {E(v)}</li>" for k, v in sorted(fer.items()))
     extra = f'<ul class="list">{lista}</ul>' if fer else ""
-    return f'<div class="pg"><h1>{titulo}</h1><div class="yr">{"".join(mini(m, lang, fer, domingo) for m in range(1, 13))}</div>{extra}{pie(lang)}</div>'
+    return f'<div class="pg"><h1>{titulo}</h1><div class="yr">{"".join(mini(m, lang, fer, domingo, wk) for m in range(1, 13))}</div>{extra}{pie(lang)}</div>'
 
 
-def mensuales(lang, fer, domingo=False, notas=True):
+def mensuales(lang, fer, domingo=False, notas=True, wk=False):
     out = ""
     for m in range(1, 13):
         n = ""
         if notas:
             n = f'<div class="box" style="margin-top:3mm"><b>{"Notas y objetivos del mes" if lang == "es" else "Notes & goals"}</b><div class="lines"><div></div><div></div></div></div>'
-        out += f'<div class="pg"><h2>{MES[lang][m-1]} <span class="k">{Y}</span></h2>{mes_tabla(m, lang, fer, domingo)}{n}{pie(lang)}</div>'
+        out += f'<div class="pg"><h2>{MES[lang][m-1]} <span class="k">{Y}</span></h2>{mes_tabla(m, lang, fer, domingo, wk)}{n}{pie(lang)}</div>'
     return out
 
 
@@ -268,6 +271,62 @@ def gastos_mensuales():
     return [("Movimientos", mov, [13, 34, 16, 14, 20]), ("Resumen", res, [30, 14, 14, 14, 12])]
 
 
+def fer_iso(d):
+    return {k.isoformat(): v for k, v in d.items()}
+
+
+INI = {"es": "LMXJVSD", "en": "MTWTFSS"}
+
+
+def habit_pixels(lang):
+    es = lang == "es"
+    cab = "<th></th>" + "".join(f"<th>{MES[lang][m][:3]}</th>" for m in range(12))
+    filas = ""
+    for d in range(1, 32):
+        filas += f"<tr><td>{d}</td>" + "".join("<td></td>" if d <= calendar.monthrange(Y, m + 1)[1] else '<td style="background:#eef0f3"></td>' for m in range(12)) + "</tr>"
+    t = ("Año en píxeles <span class='k'>2027</span>" if es else "<span class='k'>2027</span> year in pixels")
+    ley = "Leyenda: ______ genial · ______ bien · ______ normal · ______ difícil" if es else "Key: ______ great · ______ good · ______ okay · ______ hard"
+    return f'<div class="pg"><h2>{t}</h2><table class="hab px"><tr>{cab}</tr>{filas}</table><p style="font-size:9pt;margin:2mm 0 0">{ley}</p>{pie(lang)}</div>'
+
+
+def habit_mes(lang, m):
+    es = lang == "es"
+    n = calendar.monthrange(Y, m)[1]
+    ds = [dt.date(Y, m, d) for d in range(1, n + 1)]
+    cab = f"<th>{'Hábito' if es else 'Habit'}</th>" + "".join(f'<th class="{"we" if d.weekday() >= 5 else ""}">{INI[lang][d.weekday()]}<br>{d.day}</th>' for d in ds) + "<th>Tot</th>"
+    filas = "".join("<tr><td></td>" + "".join(f'<td class="{"we" if d.weekday() >= 5 else ""}"></td>' for d in ds) + "<td></td></tr>" for _ in range(10))
+    rev = (f'<div class="wk" style="grid-template-columns:1fr 1fr;flex:0 0 32mm;margin-top:3mm"><div class="box"><b>{"Qué funcionó" if es else "What worked"}</b>{lineas(2)}</div>'
+           f'<div class="box"><b>{"Qué cambio el mes que viene" if es else "What to change next month"}</b>{lineas(2)}</div></div>')
+    return f'<div class="pg"><h2>{MES[lang][m-1]} <span class="k">{Y}</span></h2><table class="hab hm"><tr>{cab}</tr>{filas}</table>{rev}{pie(lang)}</div>'
+
+
+def ahorro_pagina(base, inverso=False):
+    vie = [dt.date(Y, 1, 1) + dt.timedelta(weeks=i) for i in range(52)]
+    celdas = ""
+    for i, d in enumerate(vie):
+        n = 52 - i if inverso else i + 1
+        celdas += f'<div class="sv"><small>Wk {i+1} · {MES["en"][d.month-1][:3]} {d.day}</small><b>${n*base:,}</b></div>'
+    tot = 1378 * base
+    t = f"<span class='k'>2027</span> savings challenge · ${base} {'reverse' if inverso else 'base'}"
+    return f'<div class="pg"><h2>{t} <span style="font-size:12pt;color:#556">Goal: ${tot:,}</span></h2><div class="svg">{celdas}</div><p style="font-size:9pt;margin:2mm 0 0">Color in each box when you make that Friday\'s deposit. Saved so far: $__________</p>{pie("en")}</div>'
+
+
+def reto_xlsx():
+    filas = [[("b", "Monto base (cámbialo):"), ("m", 1000), "", ("b", "Reto de ahorro de 52 semanas 2027 · deposita cada viernes y marca una x en Hecho")],
+             [("h", "Semana"), ("h", "Fecha (viernes)"), ("h", "Aporte"), ("h", "Acumulado"), ("h", "Hecho (x)"), ("h", "Aporte inverso"), ("h", "Acumulado inverso")]]
+    for i in range(52):
+        r = i + 3
+        fecha = "=DATE(2027,1,1)" if i == 0 else f"=B{r-1}+7"
+        filas.append([i + 1, fecha, ("m", f"=A{r}*$B$1"), ("m", f"=SUM($C$3:C{r})"), "", ("m", f"=(53-A{r})*$B$1"), ("m", f"=SUM($F$3:F{r})")])
+    filas.append([("b", "Total"), "", ("mb", "=SUM(C3:C54)"), "", f'=COUNTIF(E3:E54,"x")&" de 52"', ("mb", "=SUM(F3:F54)"), ""])
+    filas.append([("b", "Ya ahorrado (semanas con x)"), "", ("mb", '=SUMIF(E3:E54,"x",C3:C54)')])
+    guia = [[("b", "Cómo usar")], ["1. Escribe tu monto base en la celda B1 de la hoja 'Reto 52 semanas'. Todo se recalcula."],
+            ["2. Cada viernes deposita el 'Aporte' de esa semana (o el 'Aporte inverso' si haces el reto al revés) y escribe una x en 'Hecho'."],
+            ["3. Total del año = 1.378 veces la base. Con 1.000 son 1.378.000."], ["4. La columna Fecha es formato fecha: si ves números, aplica formato de fecha a la columna B."],
+            ["Más plantillas gratis: tukit.com.ar/plantillas-2027-gratis/ · Presupuesto completo: tukit.com.ar/plantilla-presupuesto-personal/"]]
+    return [("Reto 52 semanas", filas, [10, 16, 14, 16, 12, 16, 18]), ("Cómo usar", guia, [110])]
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     A4L, A4H = "A4 landscape", "190mm"
@@ -283,7 +342,28 @@ def main():
     xlsx("presupuesto-2027.xlsx", presupuesto_anual("es"))
     xlsx("2027-budget-template.xlsx", presupuesto_anual("en"))
     xlsx("plantilla-gastos-mensuales.xlsx", gastos_mensuales())
+    tanda2()
+
+
+def tanda2():
+    import sys
+    sys.path.insert(0, os.path.dirname(__file__))
+    import t60b as B2
+    F = {k: fer_iso(v) for k, v in B2.FERIADOS.items()}
+    LL, A4L, H = "letter landscape", "A4 landscape", "190mm"
+    for nom, key, tam, titulo in [("calendario-2027-mexico-festivos.pdf", "mx", LL, "México"), ("calendario-2027-espana-festivos.pdf", "es", A4L, "España"),
+                                  ("calendario-2027-colombia-festivos.pdf", "co", LL, "Colombia"), ("calendario-2027-chile-feriados.pdf", "cl", LL, "Chile")]:
+        pdf(nom, anual("es", F[key], f"Calendario <span class='k'>2027</span> · {titulo}") + mensuales("es", F[key]), tam, H, f"Calendario 2027 {titulo}")
+    pdf("calendario-2027-semanas-numeradas.pdf", anual("es", {}, "Calendario <span class='k'>2027</span> · semanas numeradas", wk=True) + mensuales("es", {}, wk=True), A4L, H, "Calendario 2027 con semanas numeradas")
+    pdf("2027-calendar-week-numbers.pdf", anual("en", {}, "<span class='k'>2027</span> Calendar · ISO week numbers", wk=True) + mensuales("en", {}, wk=True), LL, H, "2027 calendar with week numbers")
+    pdf("uk-2027-calendar-bank-holidays.pdf", anual("en", F["uk"], "UK <span class='k'>2027</span> Calendar · bank holidays", wk=True) + mensuales("en", F["uk"], wk=True), A4L, H, "UK 2027 calendar with bank holidays")
+    pdf("canada-2027-calendar-holidays.pdf", anual("en", F["ca"], "Canada <span class='k'>2027</span> Calendar · holidays", True) + mensuales("en", F["ca"], True), LL, H, "Canada 2027 calendar with holidays")
+    pdf("habit-tracker-2027.pdf", habit_pixels("es") + "".join(habit_mes("es", m) for m in range(1, 13)), A4L, H, "Habit tracker 2027")
+    pdf("2027-habit-tracker.pdf", habit_pixels("en") + "".join(habit_mes("en", m) for m in range(1, 13)), LL, H, "2027 habit tracker")
+    pdf("2027-savings-challenge.pdf", ahorro_pagina(1) + ahorro_pagina(5) + ahorro_pagina(10) + ahorro_pagina(1, True), LL, H, "2027 savings challenge")
+    xlsx("reto-ahorro-52-semanas-2027.xlsx", reto_xlsx())
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    tanda2() if "--tanda2" in sys.argv else main()

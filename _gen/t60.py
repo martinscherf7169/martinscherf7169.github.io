@@ -249,7 +249,7 @@ def paginas(B):
              faq=[Q("Does it work in Google Sheets?", "Yes. In Google Drive choose New › File upload, then open it with Google Sheets. All formulas work."),
                   Q("Which currency does it use?", "None is fixed: amounts are plain numbers, so it works in any currency."),
                   Q("What does the paid version add?", "<a href=\"/en/money-reset-2027/\">Money Reset 2027</a> adds daily expense tracking, savings goals, a debt plan and charts.")]),
-    ]
+    ] + __import__("t60b").paginas()  # tanda 2
 
 
 def construir(B):
@@ -283,7 +283,9 @@ def construir(B):
         h += B.header(lang, alt, None, pag)
         dl = "Descargar gratis" if es else "Download free"
         boton = f'<a class="btn big" href="{furl}" download data-dl="{p["key"]}">{dl} <span class="arr">↓</span></a>'
-        rel = [x for x in pags if x["lang"] == lang and x is not p]
+        mismos = [x for x in pags if x["lang"] == lang]
+        i0 = mismos.index(p)
+        rel = [mismos[(i0 + k) % len(mismos)] for k in range(1, len(mismos))]
         relc = "".join(f'<a class="card rv d{i % 3}" href="{x["_path"]}" style="text-decoration:none;color:inherit"><h3>{E(x["h1"])}</h3><p>{E(x["desc"][:140])}…</p></a>' for i, x in enumerate(rel[:3]))
         fu = "".join(f'<li><a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(t)}</a></li>' for t, u in p.get("fuentes", []))
         pasos = "".join(f"<li>{E(t)}</li>" for t in p["pasos"])
@@ -318,8 +320,8 @@ def construir(B):
         U = B.I.UI[lang]
         mis = [p for p in pags if p["lang"] == lang]
         title = "Plantillas 2027 gratis: calendario, planner y presupuesto" if es else "Free 2027 Printables: Calendar, Planner & Budget Template"
-        desc = ("Descargas gratis para 2027: calendario para imprimir, calendario con feriados de Argentina, planner, agenda semanal, presupuesto anual y planilla de gastos en Excel. Sin registro." if es
-                else "Free 2027 downloads: printable calendar with US holidays, one-page calendar, 2027 planner PDF and a 2027 budget template for Excel and Google Sheets. No sign-up.")
+        desc = ("Descargas gratis para 2027: calendario para imprimir, calendario con feriados de Argentina, planner, agenda semanal, calendarios con feriados de México, España, Colombia y Chile, semanas numeradas, reto de ahorro 52 semanas, habit tracker, presupuesto anual y planilla de gastos en Excel. Sin registro." if es
+                else "Free 2027 downloads: printable calendar with US holidays, one-page calendar, UK and Canada 2027 calendars, week numbers, a 2027 planner PDF, habit tracker, 52-week savings challenge and a 2027 budget template. No sign-up.")
         faq = ([("¿Son gratis de verdad?", "<p>Sí. Todos los archivos de esta página se descargan directo, sin email ni registro.</p>"),
                 ("¿Puedo compartirlos?", "<p>Comparte el enlace a esta página. Los archivos son para uso personal; no los revendas.</p>")] if es else
                [("Are these really free?", "<p>Yes. Every file on this page downloads directly, no email or sign-up.</p>"),
@@ -345,9 +347,9 @@ def bloque_home(lang):
     es = lang == "es"
     links = ([("Calendario 2027 PDF", "/calendario-2027-para-imprimir-pdf/"), ("Calendario 2027 con feriados", "/calendario-2027-feriados-argentina-pdf/"),
               ("Planner 2027 gratis", "/planner-2027-para-imprimir-gratis/"), ("Agenda 2027 semanal", "/agenda-2027-semanal-para-imprimir/"),
-              ("Presupuesto 2027 Excel", "/presupuesto-2027-excel/"), ("Gastos mensuales Excel", "/plantilla-gastos-mensuales-excel-gratis/")] if es else
+              ("Presupuesto 2027 Excel", "/presupuesto-2027-excel/"), ("Gastos mensuales Excel", "/plantilla-gastos-mensuales-excel-gratis/"), ("Calendario 2027 México", "/calendario-2027-mexico-dias-festivos/"), ("Calendario 2027 España", "/calendario-2027-espana-festivos/"), ("Calendario 2027 Colombia", "/calendario-2027-colombia-festivos/"), ("Reto 52 semanas 2027", "/reto-ahorro-52-semanas-2027/"), ("Habit tracker 2027", "/habit-tracker-2027-para-imprimir/")] if es else
              [("Printable 2027 calendar", "/en/printable-2027-calendar/"), ("2027 calendar one page", "/en/2027-calendar-one-page/"),
-              ("Free 2027 planner PDF", "/en/2027-planner-pdf-free/"), ("2027 budget template", "/en/2027-budget-template/")])
+              ("Free 2027 planner PDF", "/en/2027-planner-pdf-free/"), ("2027 budget template", "/en/2027-budget-template/"), ("UK 2027 calendar", "/en/uk-2027-calendar-bank-holidays/"), ("Canada 2027 calendar", "/en/canada-2027-calendar-holidays/"), ("2027 savings challenge", "/en/2027-savings-challenge-printable/"), ("2027 habit tracker", "/en/2027-habit-tracker/")])
     li = " · ".join(f'<a href="{u}">{E(t)}</a>' for t, u in links)
     h = "Descargas 2027 gratis (sin registro)" if es else "Free 2027 downloads (no sign-up)"
     return f'<section class="alt"><div class="wrap center"><h2 class="rv">{h}</h2><p>{li}</p><p><a class="btn" href="{HUB[lang]}">{"Ver todas" if es else "See all"} →</a></p></div></section>'
