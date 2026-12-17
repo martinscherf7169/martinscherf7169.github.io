@@ -228,7 +228,7 @@ def footer(lang, extra="", tools_js=False):
 <div><p class="fh">{U['foot_tools']}</p><a href="{U['tools_path']}">{U['tools_name']}</a>{tools}</div>
 {guias}
 {T36.footer_col(lang)}
-</div></footer>
+</div><div class="wrap" style="text-align:center;padding:12px 0"><a href="https://startupbase.io/products/planisheets?utm_source=startupbase&utm_medium=badge&utm_campaign=launch-badge-light" target="_blank" rel="noopener noreferrer"><img src="https://statics.startupbase.io/site/badges/launched-on-sb.svg" alt="Launched on StartupBase" height="55" style="height:55px;width:auto;" loading="lazy" /></a></div></footer>
 <script src="/assets/app.js?v={VER}" defer></script>
 {tjs}
 </body></html>
