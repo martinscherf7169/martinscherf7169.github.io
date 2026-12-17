@@ -22,6 +22,7 @@ import contenido as C  # noqa: E402  (guías extra de Argentina)
 import t36 as T36  # noqa: E402  (páginas por tema)
 import t50 as T50  # noqa: E402  (T50: 2027 planners en inglés)
 import t60 as T60  # noqa: E402  (T60: descargas gratis 2027)
+import t62 as T62  # noqa: E402  (T62: finanzas en pareja)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
 except ImportError:
@@ -802,6 +803,7 @@ def main():
     hechos += T36.construir(sys.modules[__name__])
     hechos += T50.construir(sys.modules[__name__])
     hechos += T60.construir(sys.modules[__name__])
+    hechos += T62.construir(sys.modules[__name__])
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
               "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml"),
