@@ -385,3 +385,8 @@ GUIAS = [
               ("How long does it take to build a habit?", "In a University College London study of 96 people, 66 days on average, with wide differences between people and habits.")],
          fuentes=[UCL, LALLY, ("World Health Organization: Physical activity", "https://www.who.int/news-room/fact-sheets/detail/physical-activity")]),
 ]
+
+
+# T61: paquete SEO long tail de deudas
+from t61_guias import GUIAS_T61  # noqa: E402
+GUIAS += GUIAS_T61

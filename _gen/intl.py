@@ -87,7 +87,7 @@ PRODUCTOS = {
     ),
     "deudas": dict(
         lang="es", ids=["plan-para-salir-de-deudas-2027"],
-        slug="plan-para-salir-de-deudas-2027", tema="t-fin", precio="5",
+        slug="plan-para-salir-de-deudas-2027", tema="t-fin", precio="7",
         nombre="Plan para salir de deudas 2027", corto="Salir de deudas 2027", tag="Excel + Google Sheets",
         img="deudas-02-resumen", og="og-deudas.jpg",
         resumen="Tu fecha libre de deudas, bola de nieve vs. avalancha para hasta 10 deudas y cuánto pagar de cada una cada mes.",
@@ -617,13 +617,13 @@ LANDINGS["moneyreset"] = dict(
 LANDINGS["deudas"] = dict(
     kw="plan para salir de deudas",
     title="Plan para salir de deudas 2027: planilla bola de nieve vs. avalancha (Excel y Google Sheets)",
-    desc="Planilla para salir de deudas 2027 en Excel y Google Sheets: bola de nieve vs. avalancha para hasta 10 deudas, tu fecha libre de deudas y cuánto pagar cada mes. USD 5.",
+    desc="Planilla para salir de deudas 2027 en Excel y Google Sheets: bola de nieve vs. avalancha para hasta 10 deudas, tu fecha libre de deudas y cuánto pagar cada mes. USD 7.",
     pill="Excel + Google Sheets · cualquier moneda",
     h1="Plan para salir de deudas 2027: bola de nieve vs. avalancha",
     lead="Carga tus deudas una vez. La planilla te dice en qué mes terminas de pagar, cuánto interés cuesta cada método y cuánto pagar de cada deuda cada mes.",
     chips=["Hasta 10 deudas", "Bola de nieve vs. avalancha", "Tu fecha libre de deudas", "Plan mes a mes"],
     hero_alt="Planilla para salir de deudas comparando bola de nieve, avalancha y pagos mínimos",
-    marquee=["Fecha libre de deudas", "Interés ahorrado", "Bola de nieve vs. avalancha", "Gráfico de tu deuda", "Marca ✓ cada mes", "Pago único USD 5"],
+    marquee=["Fecha libre de deudas", "Interés ahorrado", "Bola de nieve vs. avalancha", "Gráfico de tu deuda", "Marca ✓ cada mes", "Pago único USD 7"],
     stats=[("10", "", "deudas"), ("3", "", "estrategias comparadas"), ("360", "", "meses simulados"), ("1", "", "pago único")],
     stats_h="Tu salida de las deudas, en una sola planilla",
     demo_h="", demo_sub="",
@@ -639,7 +639,7 @@ LANDINGS["deudas"] = dict(
          ("deudas-04-plan", "Plan de pagos mes a mes"), ("deudas-01-portada", "Plan para salir de deudas 2027")],
     inc_h="Lo que recibes al comprar",
     incluye=["La planilla vacía, lista para tus deudas", "La misma planilla con 6 deudas de ejemplo", "Hoja de instrucciones + LEEME", "Funciona en Google Sheets, Excel 2010+ y LibreOffice"],
-    faq=[('¿Bola de nieve o avalancha: cuál conviene?', 'Avalancha (primero la tasa más alta) casi siempre paga menos interés. Bola de nieve (primero el saldo más chico) cierra deudas antes y ayuda a mantener la motivación. La planilla muestra las dos con tus números para que elijas.'), ('¿Funciona en Google Sheets?', 'Sí. Importa el .xlsx en Google Sheets (Archivo → Importar) o ábrelo en Excel 2010+ o LibreOffice. Sin macros ni complementos.'), ('¿Sirve en mi país y mi moneda?', 'Sí. Los montos van sin símbolo: usa pesos, soles, euros o dólares. Solo cargas saldo, tasa anual y pago mínimo.'), ('¿Cuántas deudas puedo cargar?', 'Hasta 10: tarjetas de crédito, préstamos personales, de auto o estudiantiles, compras a plazos o dinero que le debes a la familia.'), ('¿Hay una versión gratis?', 'Sí: la <a href="https://drive.google.com/uc?export=download&id=1YcnTcbTdVEmt25DYqsvPgC8aVhESIiJk" rel="nofollow">calculadora gratis de fecha libre de deudas</a> (1 hoja, hasta 5 deudas, método bola de nieve).'), ('¿Es una suscripción?', 'No. Pago único de USD 5, descarga inmediata y garantía de 7 días.'), ('¿Es asesoría financiera?', 'No. Es una herramienta que hace las cuentas; las decisiones son tuyas.')],
+    faq=[('¿Bola de nieve o avalancha: cuál conviene?', 'Avalancha (primero la tasa más alta) casi siempre paga menos interés. Bola de nieve (primero el saldo más chico) cierra deudas antes y ayuda a mantener la motivación. La planilla muestra las dos con tus números para que elijas.'), ('¿Funciona en Google Sheets?', 'Sí. Importa el .xlsx en Google Sheets (Archivo → Importar) o ábrelo en Excel 2010+ o LibreOffice. Sin macros ni complementos.'), ('¿Sirve en mi país y mi moneda?', 'Sí. Los montos van sin símbolo: usa pesos, soles, euros o dólares. Solo cargas saldo, tasa anual y pago mínimo.'), ('¿Cuántas deudas puedo cargar?', 'Hasta 10: tarjetas de crédito, préstamos personales, de auto o estudiantiles, compras a plazos o dinero que le debes a la familia.'), ('¿Hay una versión gratis?', 'Sí: la <a href="https://drive.google.com/uc?export=download&id=1YcnTcbTdVEmt25DYqsvPgC8aVhESIiJk" rel="nofollow">calculadora gratis de fecha libre de deudas</a> (1 hoja, hasta 5 deudas, método bola de nieve).'), ('¿Es una suscripción?', 'No. Pago único de USD 7, descarga inmediata y garantía de 7 días.'), ('¿Es asesoría financiera?', 'No. Es una herramienta que hace las cuentas; las decisiones son tuyas.')],
     final_h="Que 2027 sea tu año sin deudas", final_p="Cinco minutos para cargarla. El plan hace el resto.",
     sticky="Plan para salir de deudas 2027", tools=["b503020"],
 )
