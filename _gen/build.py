@@ -21,6 +21,7 @@ import guias as G  # noqa: E402  (T29)
 import contenido as C  # noqa: E402  (guías extra de Argentina)
 import t36 as T36  # noqa: E402  (páginas por tema)
 import t50 as T50  # noqa: E402  (T50: 2027 planners en inglés)
+import t60 as T60  # noqa: E402  (T60: descargas gratis 2027)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
 except ImportError:
@@ -490,6 +491,7 @@ def home(lang):
 <section id="productos"><div class="wrap"><div class="center"><h2 class="rv">{H['prod_h']}</h2><p class="sub rv">{H['prod_sub']}</p></div>
 <div class="grid">{cards}</div></div></section>
 {alt2027(lang)}
+{T60.bloque_home(lang)}
 {T36.hubs_html(lang)}
 <section class="alt"><div class="wrap"><div class="center"><h2 class="rv">{H['tools_h']}</h2><p class="sub rv">{H['tools_sub']}</p></div>
 <div class="grid">{tool_cards(lang)}</div></div></section>
@@ -799,10 +801,12 @@ def main():
         hechos.append(articulo(a))
     hechos += T36.construir(sys.modules[__name__])
     hechos += T50.construir(sys.modules[__name__])
+    hechos += T60.construir(sys.modules[__name__])
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
               "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml"),
-              "/en/planner-2027-pdf/": "/en/2027-planners/printable-planner-2027/"}
+              "/en/planner-2027-pdf/": "/en/2027-planners/printable-planner-2027/",
+              "/finanzas-2027/": "/presupuesto-2027-excel/", "/agenda-2027/": "/agenda-2027-semanal-para-imprimir/"}
     for o, n in viejas.items():
         redirect(o, n)
     sitemap()
