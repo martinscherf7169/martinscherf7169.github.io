@@ -320,6 +320,8 @@ def pres_page(k, lang):
                       (L(lang, "¿Cómo se calcula el reparto proporcional?", "How do you calculate a proportional split?"), L(lang, "<p>Ingreso de cada uno ÷ suma de ingresos. Con 2.400 y 1.600: 2.400 ÷ 4.000 = 60 % y 40 %. Cada uno aporta ese % del gasto común.</p>", "<p>Each income ÷ combined income. With 2,400 and 1,600: 2,400 ÷ 4,000 = 60% and 40%. Each pays that share of joint costs.</p>")),
                       (L(lang, "¿Conviene juntar todo el dinero?", "Should we pool all our money?"), L(lang, "<p>Funciona bien con metas comunes grandes (casa, hijos) y mucha confianza. Aun así, conviene un monto personal fijo para cada uno.</p>", "<p>It works with big shared goals (home, kids) and lots of trust. Even so, give each person a fixed personal allowance.</p>"))],
                  rel=["familia", "503020", "viaje"])
+        import t62b as T62B  # T62: calculadora, guía y long tail de finanzas en pareja
+        d["cuerpo"] += T62B.relacionados(lang, "sit")
     elif k == "freelance":
         ingresos = [2100, 3400, 1800, 2900, 2600, 3200]
         prom = sum(ingresos) / 6

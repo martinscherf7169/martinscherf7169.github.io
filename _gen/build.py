@@ -278,7 +278,7 @@ def tool_cards(lang, ids=None):
             continue
         x = t[lang]
         out += f'<a class="card rv d{i % 3}" href="{tool_path(t["id"], lang)}" style="text-decoration:none;color:inherit"><div class="ico">{x.get("ico", t.get("ico", "🧮"))}</div><h3>{E(x["h1"])}</h3><p>{E(x["desc"])}</p></a>'
-    return out
+    return out + (T62.card(lang) if not ids else "")  # T62: calculadora de gastos en pareja
 
 
 def demo_html(k):

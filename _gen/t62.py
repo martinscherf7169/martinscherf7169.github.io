@@ -142,7 +142,15 @@ def producto_box(lang, pag):
 <div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PRECIO}</b></div></div></div>"""
 
 
+def card(lang):
+    """Tarjeta de la calculadora para los hubs de herramientas y la home (build.tool_cards)."""
+    x = TXT[lang]
+    return (f'<a class="card rv d0" href="{TOOL[lang]}" style="text-decoration:none;color:inherit"><div class="ico">💑</div>'
+            f'<h3>{E(x["t_h1"])}</h3><p>{E(x["t_desc"])}</p></a>')
+
+
 def construir(B):
+    import t62b as T62B
     hechos = []
     for lang in ("es", "en"):
         x, es = TXT[lang], lang == "es"
@@ -160,7 +168,7 @@ def construir(B):
 <h1>{x['t_h1']}</h1><p class="lead">{x['t_lead']}</p></div></section>
 <section class="tool-sec"><div class="wrap">{tool_html(lang)}</div></section>
 <section><div class="wrap">{producto_box(lang, 'tool-pareja-medio')}</div></section>
-<section><div class="wrap"><article class="art" style="padding-top:0">{x['t_body']}<h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(x['faq'])}</div></article></div></section></main>"""
+<section><div class="wrap"><article class="art" style="padding-top:0">{x['t_body']}<h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(x['faq'])}</div>{T62B.relacionados(lang, 'tool')}</article></div></section></main>"""
         h += B.footer(lang) + '<script src="/assets/pareja.js?v=1" defer></script>'
         B.URLS.append((path, "0.9", dict(TOOL)))
         hechos.append(B.write(path, h))
@@ -179,8 +187,8 @@ def construir(B):
 <section class="tool-sec" id="calc"><div class="wrap"><h2 class="center">{x['cta_tool']}</h2>{tool_html(lang)}</div></section>
 <section><div class="wrap"><div class="center"><div class="kicker">{x['rel']}</div><h2>{x['buy_h']}</h2><p>{x['buy_p']}</p></div>{producto_box(lang, 'lp-pareja-medio')}</div></section>
 <section class="alt"><div class="wrap"><h2 class="center">{U['k_faq']}</h2><div class="faq">{B.faq_html(lf)}</div>
-<p class="center" style="margin-top:20px"><a class="btn ghost" href="{TOOL[lang]}">{x['cta_tool']} →</a></p></div></section></main>"""
+<p class="center" style="margin-top:20px"><a class="btn ghost" href="{TOOL[lang]}">{x['cta_tool']} →</a></p><article class="art">{T62B.relacionados(lang, 'land')}</article></div></section></main>"""
         h += B.footer(lang) + '<script src="/assets/pareja.js?v=1" defer></script>'
         B.URLS.append((path, "0.9", dict(LAND)))
         hechos.append(B.write(path, h))
-    return hechos
+    return hechos + T62B.construir(B)
