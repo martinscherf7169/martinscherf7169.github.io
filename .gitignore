@@ -4,3 +4,5 @@
 *.pdf
 _capturas/
 __pycache__/
+!descargas/*.pdf
+!descargas/*.xlsx
