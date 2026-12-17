@@ -71,3 +71,14 @@
 }
 .tool label [data-cur]{display:contents}
 .tool label{align-content:start}
+
+/* debt payoff calculator */
+[data-tool="debt"] .debt-row{display:grid;gap:8px;grid-template-columns:1.4fr 1fr .8fr 1fr auto;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
+[data-tool="debt"] .debt-row label{font-size:.8rem}
+[data-tool="debt"] .debt-row button{border:0;background:none;font-size:1.3rem;color:var(--muted);cursor:pointer;padding:8px}
+@media(max-width:620px){[data-tool="debt"] .debt-row{grid-template-columns:1fr 1fr}[data-tool="debt"] .debt-row .dn{grid-column:1/-1}}
+[data-tool="debt"] .dmsg{color:#b42318;font-weight:600;min-height:1em}
+[data-tool="debt"] .dchart svg{width:100%;height:160px;display:block;background:var(--soft);border-radius:10px}
+[data-tool="debt"] .ln-s{stroke:var(--p)}[data-tool="debt"] .ln-a{stroke:#16a34a}[data-tool="debt"] .ln-m{stroke:#9ca3af}
+[data-tool="debt"] .legend .ls{background:var(--p)}[data-tool="debt"] .legend .la{background:#16a34a}[data-tool="debt"] .legend .lm{background:#9ca3af}
+[data-tool="debt"] .dorder{margin:6px 0 0;padding-left:1.3em}

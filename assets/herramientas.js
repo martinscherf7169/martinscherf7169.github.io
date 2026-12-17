@@ -178,10 +178,40 @@
   }
   function isoDate(y, m, d) { return y + "-" + (m < 9 ? "0" : "") + (m + 1) + "-" + (d < 10 ? "0" : "") + d; }
 
+  // ---- debt payoff. debts = [{name, bal, apr (% a year), min}], budget = total paid per month toward all debts.
+  // method "snowball" (smallest balance first), "avalanche" (highest rate first) or "min" (minimums only).
+  // Each month: interest accrues (apr/12), minimums are paid, and everything left over (budget minus the
+  // minimums still due, including those freed by paid-off debts) goes to the target debt. Max 600 months.
+  function debtPlan(debts, budget, method) {
+    var d = debts.filter(function (x) { return pos(x.bal) > 0; }).map(function (x, i) {
+      return { i: i, name: x.name, bal: pos(x.bal), r: pos(x.apr) / 1200, min: pos(x.min), paid: 0, interest: 0, month: 0 };
+    });
+    var res = { months: 0, interest: 0, paid: 0, order: [], ok: true, short: false, minTotal: 0, series: [] };
+    if (!d.length) return res;
+    res.minTotal = d.reduce(function (a, x) { return a + x.min; }, 0);
+    var pay = method === "min" ? res.minTotal : pos(budget);
+    if (method !== "min" && pay < res.minTotal - 1e-9) { res.short = true; }
+    var rank = d.slice().sort(method === "avalanche" ? function (a, b) { return b.r - a.r || a.bal - b.bal; }
+                                                    : function (a, b) { return a.bal - b.bal || b.r - a.r; });
+    for (var m = 1; m <= 600; m++) {
+      var left = pay;
+      d.forEach(function (x) { if (x.bal > 0) { var it = x.bal * x.r; x.bal += it; x.interest += it; res.interest += it; } });
+      d.forEach(function (x) { if (x.bal > 0) { var p = Math.min(x.min, x.bal, Math.max(0, left)); x.bal -= p; x.paid += p; left -= p; } });
+      if (method !== "min") rank.forEach(function (x) { if (x.bal > 0 && left > 0) { var p = Math.min(left, x.bal); x.bal -= p; x.paid += p; left -= p; } });
+      var tot = 0;
+      d.forEach(function (x) { if (x.bal < 0.005 && !x.month) { x.bal = 0; x.month = m; res.order.push(x); } tot += x.bal; });
+      res.series.push(tot);
+      if (tot < 0.005) { res.months = m; break; }
+    }
+    if (!res.months) { res.ok = false; res.months = null; }
+    res.paid = d.reduce(function (a, x) { return a + x.paid; }, 0);
+    return res;
+  }
+
   var api = { etsyFees: etsyFees, etsyPriceFor: etsyPriceFor, mlFees: mlFees, arUnitFee: arUnitFee, AR_UNIT: AR_UNIT,
     mxRetention: mxRetention, mlBreakeven: mlBreakeven, amazonReferral: amazonReferral, amazonFees: amazonFees,
     budget503020: budget503020, monthlyNeeded: monthlyNeeded, monthsToGoal: monthsToGoal, futureValue: futureValue,
-    monthsBetween: monthsBetween, daysInMonth: daysInMonth, monthOffset: monthOffset, monthMatrix: monthMatrix, isoDate: isoDate };
+    monthsBetween: monthsBetween, daysInMonth: daysInMonth, monthOffset: monthOffset, monthMatrix: monthMatrix, isoDate: isoDate, debtPlan: debtPlan };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   if (typeof document === "undefined") return;
 
@@ -469,6 +499,70 @@
     form.addEventListener("submit", function (e) { e.preventDefault(); window.print(); });
     form.addEventListener("input", draw); form.addEventListener("change", draw);
     draw();
+  };
+
+  TOOLS.debt = function (box) {
+    var form = $("form", box), list = $(".debts", box), tpl = $("template", box), m = money(null);
+    var dfmt = new Intl.DateTimeFormat(LOC, { month: "long", year: "numeric" });
+    var D = LANG === "en" ? { snow: "Snowball", ava: "Avalanche", min: "Minimums only", never: "Never (payments don't cover interest)",
+        short: "Your monthly amount is lower than the sum of the minimums (", fill: "Add at least one debt with a balance.",
+        best: function (a, n) { return a + " saves you " + n + " in interest"; }, same: "Both methods cost the same here.",
+        vsMin: function (n, mo) { return "vs. paying only minimums you save " + n + " and " + mo + "."; }, mo: function (n) { return n === 1 ? "1 month" : n + " months"; },
+        debt: "Debt" }
+      : { snow: "Bola de nieve", ava: "Avalancha", min: "Solo mínimos", never: "Nunca (los pagos no cubren el interés)",
+        short: "Tu pago mensual es menor que la suma de los mínimos (", fill: "Carga al menos una deuda con saldo.",
+        best: function (a, n) { return a + " te ahorra " + n + " de intereses"; }, same: "Los dos métodos cuestan lo mismo en este caso.",
+        vsMin: function (n, mo) { return "Frente a pagar solo mínimos ahorras " + n + " y " + mo + "."; }, mo: function (n) { return n === 1 ? "1 mes" : n + " meses"; },
+        debt: "Deuda" };
+    var addRow = function () {
+      if ($$(".debt-row", list).length >= 10) return;
+      list.appendChild(tpl.content.cloneNode(true)); run();
+    };
+    $("[data-add]", box).addEventListener("click", addRow);
+    list.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-del]") : null;
+      if (b) { b.closest(".debt-row").remove(); run(); }
+    });
+    var when = function (n) { var t = new Date(); return dfmt.format(new Date(t.getFullYear(), t.getMonth() + n, 1)); };
+    var chart = function (series) {
+      var el = $(".dchart", box); if (!el) return;
+      var w = 600, h = 160, max = 0, len = 0;
+      series.forEach(function (s) { len = Math.max(len, s[1].length); s[1].forEach(function (v) { max = Math.max(max, v); }); });
+      if (!max || !len) { el.innerHTML = ""; return; }
+      el.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none" role="img">' + series.map(function (s) {
+        var pts = [[0, h]].concat(s[1].map(function (v, i) { return [(i + 1) / len * w, h - v / max * (h - 6)]; }));
+        return '<polyline fill="none" stroke-width="3" vector-effect="non-scaling-stroke" class="' + s[0] + '" points="' + pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
+      }).join("") + "</svg>";
+    };
+    var run = function () {
+      var debts = $$(".debt-row", list).map(function (r, i) {
+        var g = function (k) { var v = parseFloat(String($('[name="' + k + '"]', r).value).replace(",", ".")); return isNaN(v) ? 0 : v; };
+        return { name: $('[name="dname"]', r).value.trim() || D.debt + " " + (i + 1), bal: g("dbal"), apr: g("dapr"), min: g("dmin") };
+      });
+      $("[data-add]", box).disabled = debts.length >= 10;
+      var budget = num(form, "budget"), msg = $(".dmsg", box);
+      var s = debtPlan(debts, budget, "snowball"), a = debtPlan(debts, budget, "avalanche"), mi = debtPlan(debts, budget, "min");
+      var res = $(".dres", box);
+      if (!s.minTotal && !debts.some(function (x) { return x.bal > 0; })) { msg.textContent = D.fill; res.hidden = true; return; }
+      if (s.short) { msg.textContent = D.short + m(s.minTotal) + ")."; res.hidden = true; return; }
+      msg.textContent = ""; res.hidden = false;
+      var best = a.ok && s.ok && a.interest < s.interest - 0.5 ? a : s, bestN = best === a ? D.ava : D.snow;
+      put(box, "big", best.ok ? when(best.months) : D.never);
+      put(box, "detail", best.ok ? bestN + " · " + D.mo(best.months) : "");
+      [["s", s], ["a", a], ["m", mi]].forEach(function (p) {
+        put(box, p[0] + "-date", p[1].ok ? when(p[1].months) : D.never);
+        put(box, p[0] + "-int", p[1].ok ? m(p[1].interest) : "–");
+      });
+      var diff = s.interest - a.interest;
+      put(box, "save", s.ok && a.ok ? (Math.abs(diff) < 0.5 ? D.same : D.best(diff > 0 ? D.ava : D.snow, m(Math.abs(diff)))) : "");
+      put(box, "vsmin", best.ok ? (mi.ok ? D.vsMin(m(mi.interest - best.interest), D.mo(mi.months - best.months)) : "") : "");
+      var ol = $(".dorder", box);
+      ol.innerHTML = best.order.map(function (x) { return "<li><b>" + esc(x.name) + "</b> · " + when(x.month) + "</li>"; }).join("");
+      chart([["ln-m", mi.ok ? mi.series : mi.series.slice(0, 600)], ["ln-s", s.series], ["ln-a", a.series]]);
+    };
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    form.addEventListener("input", run); form.addEventListener("change", run);
+    run();
   };
 
   $$("[data-tool]").forEach(function (box) {

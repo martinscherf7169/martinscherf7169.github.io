@@ -644,6 +644,9 @@ class Ayudas:
         n = TOOLS[tid][self.lang]["h1"]
         return f'<a href="{tool_path(tid, self.lang)}">{E(n if tid == "etsy" else n.lower() if self.lang == "en" else n[0].lower() + n[1:])}</a>'
 
+    def comprar(self, pos="medio"):
+        return f'<p style="text-align:center">{btn(self.k, self.pag + "-" + pos, None, "btn")}</p>'
+
     def img(self, f, alt):
         return f'<p><img src="/img/{f}.webp" alt="{E(alt)}" width="960" height="540" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:16px"></p>'
 

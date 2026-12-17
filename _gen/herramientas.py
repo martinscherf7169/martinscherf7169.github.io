@@ -1039,6 +1039,113 @@ def _h(lang):
                 tool_html=_h_tool("en"), cuerpo_html=cuerpo, faq=faq, fuentes=[], revisado=REVISADO)
 
 
+# =========================================================================== g) DEBT PAYOFF (T61)
+def _d_row(L, name="", bal="", apr="", mn=""):
+    v = lambda x: f' value="{x}"' if x != "" else ""
+    return f"""<div class="debt-row">
+<label class="dn">{L("Deuda", "Debt")}<input name="dname" type="text" maxlength="40" placeholder="{L("Tarjeta Visa", "Visa card")}"{v(name)}></label>
+<label>{L("Saldo", "Balance")}<input name="dbal" type="number" inputmode="decimal" min="0" step="any"{v(bal)}></label>
+<label>{L("Tasa anual %", "APR %")}<input name="dapr" type="number" inputmode="decimal" min="0" step="any"{v(apr)}></label>
+<label>{L("Pago mínimo", "Min. payment")}<input name="dmin" type="number" inputmode="decimal" min="0" step="any"{v(mn)}></label>
+<button type="button" data-del aria-label="{L("Quitar deuda", "Remove debt")}">×</button></div>"""
+
+
+def _d_tool(lang):
+    es = lang == "es"
+    L = (lambda a, b: a if es else b)
+    ej = [(L("Tarjeta de crédito", "Credit card"), 3000, 60, 90), (L("Préstamo personal", "Personal loan"), 5000, 35, 180), (L("Celular en cuotas", "Phone plan"), 600, 0, 50)]
+    return f"""<div class="tool" data-tool="debt">
+<form autocomplete="off">
+<fieldset><legend>{L("Tus deudas (hasta 10)", "Your debts (up to 10)")}</legend>
+<div class="debts">{"".join(_d_row(L, *x) for x in ej)}</div>
+<template>{_d_row(L)}</template>
+<div class="actions"><button type="button" class="btn ghost" data-add>+ {L("Agregar deuda", "Add a debt")}</button></div>
+</fieldset>
+<label>{L("Cuánto puedes pagar por mes en total", "Total you can pay each month")}<input name="budget" type="number" inputmode="decimal" min="0" step="any" value="500"><small>{L("Incluye los mínimos. Lo que sobra va a la deuda objetivo.", "Includes the minimums. The rest goes to the target debt.")}</small></label>
+</form>
+<div class="out" aria-live="polite">
+<p class="dmsg"></p>
+<div class="dres">
+<div>{L("Fecha libre de deudas", "Debt-free date")}</div>
+<div class="res" data-o="big"></div><div class="sub" data-o="detail"></div>
+<table class="tbl"><thead><tr><th></th><th class="n">{L("Libre en", "Debt-free")}</th><th class="n">{L("Intereses", "Interest")}</th></tr></thead><tbody>
+<tr><td>{L("Bola de nieve", "Snowball")}</td><td class="n" data-o="s-date"></td><td class="n" data-o="s-int"></td></tr>
+<tr><td>{L("Avalancha", "Avalanche")}</td><td class="n" data-o="a-date"></td><td class="n" data-o="a-int"></td></tr>
+<tr><td>{L("Solo mínimos", "Minimums only")}</td><td class="n" data-o="m-date"></td><td class="n" data-o="m-int"></td></tr>
+</tbody></table>
+<p class="row hl" data-o="save"></p><p class="sub" data-o="vsmin"></p>
+<div class="dchart"></div>
+<div class="legend"><span><b class="ls"></b>{L("Bola de nieve", "Snowball")}</span><span><b class="la"></b>{L("Avalancha", "Avalanche")}</span><span><b class="lm"></b>{L("Solo mínimos", "Minimums only")}</span></div>
+<div><b>{L("Orden de pago (método más barato)", "Payoff order (cheapest method)")}</b><ol class="dorder"></ol></div>
+</div>
+<p class="note">{L("Interés mensual = tasa anual ÷ 12, pagos al final de cada mes, tasas fijas. Cálculo en tu navegador: no se guarda nada.", "Monthly interest = APR ÷ 12, payments at the end of each month, fixed rates. Calculated in your browser: nothing is saved.")}</p>
+</div></div>"""
+
+
+def _d(lang):
+    if lang == "es":
+        cuerpo = """<h2>Bola de nieve o avalancha: cuál conviene</h2>
+<p>Los dos métodos pagan el mínimo de todas tus deudas y ponen todo lo que sobra en una sola, la <b>deuda objetivo</b>. Cuando la terminas, lo que pagabas en ella pasa a la siguiente: el pago crece como una bola de nieve. Cambia solo el orden.</p>
+<ul>
+<li><b>Bola de nieve:</b> primero la deuda con el saldo más chico. Cierras deudas rápido y eso motiva a seguir.</li>
+<li><b>Avalancha:</b> primero la deuda con la tasa más alta. Matemáticamente pagas menos intereses y casi siempre terminas antes.</li>
+</ul>
+<p>La calculadora simula los dos métodos mes a mes y te muestra cuál te sale más barato con tus números. Si la diferencia es chica, elige bola de nieve: terminar es más importante que ahorrar unos pesos.</p>
+<h2>Cómo salir de deudas en 2027, paso a paso</h2>
+<ol>
+<li>Haz la lista completa: tarjetas, préstamos, cuotas, lo que le debes a la familia. Saldo, tasa anual y pago mínimo de cada una.</li>
+<li>Define un monto mensual fijo para deudas, mayor que la suma de los mínimos, y págalo el día que cobras.</li>
+<li>Deja de usar la tarjeta que estás pagando. Si no, la bola de nieve nunca baja.</li>
+<li>Arma un fondo chico de emergencia para no volver a endeudarte con el primer imprevisto.</li>
+<li>Todo ingreso extra (aguinaldo, bono, devolución) va a la deuda objetivo.</li>
+</ol>
+<h2>Ejemplo</h2>
+<p>Tarjeta de 3.000 al 60 % anual (mínimo 90), préstamo de 5.000 al 35 % (mínimo 180) y celular en cuotas de 600 sin interés (50 por mes), pagando 500 por mes en total. Con avalancha quedas libre en 26 meses y pagas unos 4.370 de intereses; con bola de nieve, 27 meses y unos 4.690. Pagando solo los mínimos la tarjeta nunca baja: su interés (150 por mes) es mayor que el mínimo.</p>"""
+        faq = [
+            ("¿Qué tasa pongo para la tarjeta de crédito?", "<p>La tasa nominal anual (TNA) que figura en tu resumen. Si solo tienes la tasa mensual, multiplícala por 12.</p>"),
+            ("¿Qué pasa si mi pago no alcanza para los mínimos?", "<p>La calculadora te avisa. Primero hay que llegar a cubrir todos los mínimos; si no se puede, conviene hablar con el banco para refinanciar.</p>"),
+            ("¿Sirve para cualquier moneda?", "<p>Sí. Escribe los montos en tu moneda; el cálculo es el mismo.</p>"),
+            ("¿Incluye la inflación?", "<p>No. Usa tasas fijas. Con inflación alta, una deuda en pesos a tasa fija pesa menos con el tiempo; las deudas a tasa variable conviene recalcularlas cada mes.</p>"),
+            ("¿Se guardan mis datos?", "<p>No. Todo se calcula en tu navegador.</p>"),
+        ]
+        return dict(slug="calculadora-salir-de-deudas", kw="calculadora para salir de deudas",
+                    title="Calculadora para salir de deudas: bola de nieve vs avalancha",
+                    desc="Calculadora gratis para salir de deudas: carga tus deudas, tasas y pago mensual y ve tu fecha libre de deudas, intereses ahorrados y orden de pago.",
+                    h1="Calculadora para salir de deudas (bola de nieve vs. avalancha)",
+                    lead="Carga tus deudas, la tasa y cuánto puedes pagar por mes: ves en qué mes quedas libre, cuántos intereses ahorras y qué deuda pagar primero.",
+                    tool_html=_d_tool("es"), cuerpo_html=cuerpo, faq=faq, fuentes=[], revisado="2026-12-17")
+    cuerpo = """<h2>Snowball vs. avalanche: which is better?</h2>
+<p>Both methods pay the minimum on every debt and put everything left over into one <b>target debt</b>. When it's gone, what you were paying on it rolls into the next one, so the payment grows like a snowball. Only the order changes.</p>
+<ul>
+<li><b>Debt snowball:</b> smallest balance first. You close debts fast, which keeps you motivated.</li>
+<li><b>Debt avalanche:</b> highest interest rate first. Mathematically you pay less interest and usually finish sooner.</li>
+</ul>
+<p>The calculator simulates both month by month and shows which one is cheaper with your numbers. If the gap is small, pick the snowball: finishing matters more than saving a few dollars.</p>
+<h2>How to get out of debt in 2027, step by step</h2>
+<ol>
+<li>List every debt: cards, loans, buy-now-pay-later, money owed to family. Balance, APR and minimum payment for each.</li>
+<li>Pick a fixed monthly amount for debt, higher than the sum of the minimums, and pay it on payday.</li>
+<li>Stop using the card you're paying off, or the snowball never shrinks.</li>
+<li>Build a small emergency fund so the next surprise doesn't go on a card.</li>
+<li>Send every windfall (tax refund, bonus) to the target debt.</li>
+</ol>
+<h2>Example</h2>
+<p>A $3,000 credit card at 60% APR (minimum $90), a $5,000 loan at 35% (minimum $180) and a $600 0% phone plan ($50 a month), paying $500 a month in total. Avalanche makes you debt-free in 26 months with about $4,370 of interest; snowball takes 27 months and about $4,690. Paying only minimums the card never goes down: its interest ($150 a month) is more than the minimum.</p>"""
+    faq = [
+        ("What APR should I enter?", "<p>The annual percentage rate on your statement. If you only have a monthly rate, multiply it by 12.</p>"),
+        ("What if my payment doesn't cover the minimums?", "<p>The calculator tells you. You need to cover every minimum first; if you can't, ask your lender about a hardship plan or consolidation.</p>"),
+        ("Does it work in any currency?", "<p>Yes. Type amounts in your currency; the math is the same.</p>"),
+        ("Is the debt avalanche always cheaper?", "<p>It never costs more interest than the snowball, but the gap is often small. When rates are similar, the snowball's quick wins can be worth it.</p>"),
+        ("Is my data saved?", "<p>No. Everything is calculated in your browser.</p>"),
+    ]
+    return dict(slug="debt-payoff-calculator", kw="debt payoff calculator snowball vs avalanche",
+                title="Debt Payoff Calculator: Snowball vs Avalanche (Free)",
+                desc="Free debt payoff calculator, snowball vs avalanche: enter your debts, APRs and monthly payment to see your debt-free date, interest saved and payoff order.",
+                h1="Debt Payoff Calculator: Snowball vs Avalanche",
+                lead="Enter your debts, APRs and what you can pay each month to see your debt-free date, the interest you save and which debt to pay first.",
+                tool_html=_d_tool("en"), cuerpo_html=cuerpo, faq=faq, fuentes=[], revisado="2026-12-17")
+
+
 # =========================================================================== list
 def _tool(id_, producto, fn):
     return dict(id=id_, producto=producto, es=fn("es"), en=fn("en"))
@@ -1049,6 +1156,7 @@ HERRAMIENTAS = [
     _tool("ml", {"es": "ml", "en": "ml"}, _ml),
     _tool("amazon", {"es": "ml", "en": "etsy"}, _amazon),
     _tool("b503020", {"es": "presupuesto", "en": "goals"}, _b),
+    _tool("debt", {"es": "deudas", "en": "debt"}, _d),
     _tool("savings", {"es": "presupuesto", "en": "goals"}, _s),
     _tool("cal", {"es": "planner", "en": "planner"}, _cal),
     _tool("habits", {"es": "goals", "en": "goals"}, _h),

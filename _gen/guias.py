@@ -285,7 +285,44 @@ def g_ideas(h):
 UCL = ("University College London: Busting the 21 days habit formation myth", "https://blogs.ucl.ac.uk/bsh/2012/06/29/busting-the-21-days-habit-formation-myth/")
 LALLY = ("Lally et al. (2010), European Journal of Social Psychology: How are habits formed", "https://doi.org/10.1002/ejsp.674")
 
+# ====================================================================== ES 4 (T61): cómo salir de deudas 2027
+def g_deudas(h):
+    return f"""<p>Para <b>salir de deudas en 2027</b> necesitas tres cosas: la lista completa de lo que debes, un monto fijo por mes para pagar y un orden. El orden lo eliges entre dos métodos probados, <b>bola de nieve</b> y <b>avalancha</b>, y una plantilla te muestra cada mes cuánto pagar de cada deuda y cuándo terminas.</p>
+<h2>1. Haz la lista completa de tus deudas</h2>
+<p>Tarjetas, préstamos, cuotas sin interés, adelantos, lo que le debes a un familiar. De cada una anota tres datos: <b>saldo</b>, <b>tasa anual</b> (la TNA del resumen; si tienes la mensual, multiplícala por 12) y <b>pago mínimo</b>. Las deudas sin interés también van: ocupan parte de tu pago mensual.</p>
+<h2>2. Define cuánto pagas por mes, en total</h2>
+<p>Suma los mínimos. Tu monto mensual para deudas tiene que ser mayor: la diferencia es lo que acelera todo. Págalo el mismo día que cobras, antes de gastar en otra cosa. Si un mes recibes un extra (aguinaldo, bono, una venta), va completo a la deuda objetivo.</p>
+<h2>3. Elige el orden: bola de nieve o avalancha</h2>
+{_tabla(["", "Bola de nieve", "Avalancha"], [("Primero pagas", "La deuda con menor saldo", "La deuda con mayor tasa"), ("Ventaja", "Cierras deudas rápido y te motiva", "Pagas menos intereses"), ("Conviene si", "Necesitas ver avances pronto", "Tienes una tarjeta con tasa muy alta")])}
+<p>En los dos pagas el mínimo de todo y el resto va a una sola deuda. Cuando la terminas, su pago pasa a la siguiente. Prueba tus números gratis en la {h.tool("debt")}: te dice tu fecha libre de deudas con cada método y cuánto interés te ahorras.</p>
+<h2>4. Ejemplo con números</h2>
+<p>Tarjeta de 3.000 al 60 % anual (mínimo 90), préstamo de 5.000 al 35 % (mínimo 180) y celular en 12 cuotas de 50 sin interés. Pagando 500 por mes en total:</p>
+{_tabla(["Método", "Libre de deudas en", "Intereses"], [("Avalancha", "26 meses", "≈ 4.370"), ("Bola de nieve", "27 meses", "≈ 4.690"), ("Solo mínimos", "Nunca: el interés de la tarjeta (150) supera su mínimo (90)", "–")], (1, 2))}
+<p>La lección: con tarjetas de tasa alta, pagar solo el mínimo no es un plan. Subir el pago mensual, aunque sea un poco, cambia la fecha final en años.</p>
+<h2>5. Pon el plan en una plantilla y márcalo cada mes</h2>
+<p>Un plan que no ves se abandona en marzo. Lo que funciona es una planilla con un <b>tablero</b> que muestre tu fecha libre de deudas y cuánto llevas pagado, un <b>calendario de pagos</b> mes a mes con cuánto pagar de cada deuda, un <b>gráfico de progreso</b> de la deuda total y un <b>tracker imprimible</b> para pintar un casillero cada vez que pagas.</p>
+{h.img("deudas-02-resumen", "Tablero de la plantilla Plan para salir de deudas 2027 con fecha libre de deudas y comparación de métodos")}
+<p>La plantilla <a href="{h.prod}">Plan para salir de deudas 2027</a> trae todo eso para Excel y Google Sheets: hasta 10 deudas, bola de nieve vs. avalancha, calendario mes a mes, gráfico y tracker en PDF para imprimir. Pago único.</p>
+{h.comprar()}
+<h2>6. Evita volver a endeudarte</h2>
+<ul>
+<li>Deja de usar la tarjeta que estás pagando: guárdala o bájale el límite.</li>
+<li>Arma un fondo de emergencia chico (aunque sea un mes de gastos fijos) en paralelo.</li>
+<li>Compra en cuotas solo lo que ya entra en tu presupuesto de este mes. La {h.tool("b503020")} te ayuda a ver cuánto te queda.</li>
+<li>Revisa el plan una vez por mes: marca los pagos y actualiza los saldos.</li>
+</ul>"""
+
+
 GUIAS = [
+    dict(lang="es", slug="como-salir-de-deudas-2027", prod="deudas", tools=["debt", "b503020"], ico="❄️", menu="Salir de deudas en 2027", min=6, cuerpo=g_deudas,
+         kw="como salir de deudas 2027 plantilla",
+         title="Cómo salir de deudas en 2027: método y plantilla",
+         h1="Cómo salir de deudas en 2027: método paso a paso y plantilla",
+         desc="Cómo salir de deudas en 2027: lista tus deudas, fija un pago mensual y elige bola de nieve o avalancha. Ejemplo con números, calculadora gratis y plantilla.",
+         faq=[("¿Qué deuda pago primero?", "Con bola de nieve, la de menor saldo; con avalancha, la de mayor tasa. Avalancha cuesta menos intereses; bola de nieve da victorias rápidas. Las dos pagan el mínimo de todas."),
+              ("¿Cuánto tardo en salir de deudas?", "Depende del saldo, las tasas y cuánto pagas por mes. Carga tus datos en la calculadora gratis y ves tu fecha exacta con cada método."),
+              ("¿Conviene refinanciar o consolidar?", "Solo si la nueva tasa es menor y no vuelves a usar la tarjeta. Carga la deuda nueva en la calculadora y compara la fecha y los intereses."),
+              ("¿La plantilla sirve en Google Sheets?", "Sí. Funciona en Excel y en Google Sheets (Archivo > Importar), y el tracker viene en PDF para imprimir.")]),
     dict(lang="es", slug="como-organizar-gastos-mensuales", prod="presupuesto", tools=["b503020", "savings"], ico="🗂️", menu="Organizar gastos mensuales", min=6, cuerpo=g_gastos,
          kw="cómo organizar gastos mensuales",
          title="Cómo organizar gastos mensuales en 7 pasos (con ejemplo)",
