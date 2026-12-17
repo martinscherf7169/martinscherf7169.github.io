@@ -23,6 +23,7 @@ import t36 as T36  # noqa: E402  (páginas por tema)
 import t50 as T50  # noqa: E402  (T50: 2027 planners en inglés)
 import t60 as T60  # noqa: E402  (T60: descargas gratis 2027)
 import t62 as T62  # noqa: E402  (T62: finanzas en pareja)
+import t64 as T64  # noqa: E402  (T64: planificador de comidas)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
 except ImportError:
@@ -278,7 +279,7 @@ def tool_cards(lang, ids=None):
             continue
         x = t[lang]
         out += f'<a class="card rv d{i % 3}" href="{tool_path(t["id"], lang)}" style="text-decoration:none;color:inherit"><div class="ico">{x.get("ico", t.get("ico", "🧮"))}</div><h3>{E(x["h1"])}</h3><p>{E(x["desc"])}</p></a>'
-    return out + (T62.card(lang) if not ids else "")  # T62: calculadora de gastos en pareja
+    return out + (T62.card(lang) + T64.card(lang) if not ids else "")  # T62: calculadora de gastos en pareja
 
 
 def demo_html(k):
@@ -807,6 +808,7 @@ def main():
     hechos += T50.construir(sys.modules[__name__])
     hechos += T60.construir(sys.modules[__name__])
     hechos += T62.construir(sys.modules[__name__])
+    hechos += T64.construir(sys.modules[__name__])
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
               "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml"),
