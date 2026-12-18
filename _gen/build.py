@@ -176,6 +176,7 @@ def head(lang, title, desc, path, og_img, tema="", schemas=(), alt=None, og_type
 {tcss}<script>document.documentElement.classList.remove("no-js")</script>
 {s}
 <script data-goatcounter="https://planisheets.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>/* T67: evento GoatCounter al clic hacia Impultienda (checkout/quiz) */document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest('a[href*="impultienda.ar/"]');if(!a||!window.goatcounter||!goatcounter.count)return;try{{var u=new URL(a.href),s=u.pathname.split("/").filter(Boolean).pop()||"",c=u.searchParams.get("utm_content")||"";goatcounter.count({{path:"click-checkout/"+s+"/"+c,title:location.pathname,event:true}})}}catch(x){{}}}},true)</script>
 </head>
 <body class="{tema}">
 """
