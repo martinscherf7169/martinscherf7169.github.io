@@ -16,6 +16,8 @@ PAGINAS = ["presupuesto-2027-excel", "en/2027-budget-template",
            "en/tools/50-30-20-budget-calculator", "en/tools/savings-goal-calculator",
            "en/tools/debt-payoff-calculator", "en/tools/split-expenses-couple-calculator"]
 _D = {d["slug"]: d for d in json.load(open(CHECKOUTS_JSON, encoding="utf-8")) if not d.get("gratis")}
+# Sin producto de pareja en inglés: la calculadora EN ofrece el producto EN más afín (no el ES que enlaza la página).
+FORZAR = {"en/tools/split-expenses-couple-calculator": "debt-payoff-planner-2027"}
 TX = {"es": ("Versión completa", "Ver la planilla"), "en": ("Full version", "Get the spreadsheet")}
 
 
@@ -40,12 +42,13 @@ def aplicar(root):
             continue
         m = re.search(r'impultienda\.ar/checkout/([a-z0-9-]+)', s)
         lang = "en" if p.startswith("en/") else "es"
-        if not m or m.group(1) not in _D:
+        slug = FORZAR.get(p) or (m.group(1) if m else None)
+        if slug not in _D:
             print("T77 AVISO sin checkout:", p); continue
         h1 = s.index("</h1>")
         lead = re.compile(r'<p class="lead">.*?</p>', re.S).search(s, h1)
         pos = lead.end() if lead and lead.start() - h1 < 400 else h1 + 5
-        s = s[:pos] + linea(m.group(1), lang) + s[pos:]
+        s = s[:pos] + linea(slug, lang) + s[pos:]
         open(f, "w", encoding="utf-8").write(s)
         hechos.append(p)
     print("T77 línea top en", len(hechos), "páginas")
