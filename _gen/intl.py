@@ -2,6 +2,8 @@
 Regla: nada enfocado a un país. Español neutro con "tú" (sin voseo). Un país solo aparece como opción entre varias.
 Los checkouts se leen de productos/_checkouts.json (ver datos.py: cargar_checkouts)."""
 
+import precios as PR  # noqa: E402  (T73)
+
 # ------------------------------------------------------------------ productos
 # key -> datos fijos. 'ids' = nombres con que T15 puede identificarlo en _checkouts.json.
 PRODUCTOS = {
@@ -287,7 +289,7 @@ LANDINGS = {
              ("goals-02-goal-cascade", "Yearly goals by quarter and month"), ("goals-03-habit-tracker", "Daily habit tracker")],
         inc_h="What you get",
         incluye=["Etsy Seller Profit Calculator", "Simple CRM for Freelancers", "2027 Goal & Habit Tracker: blank and sample versions", "A how-to-use guide in PDF for each one"],
-        faq=[("Is it the same as buying them separately?", "Yes. You get the three full products. Separately they cost USD 9 each, USD 27 in total."),
+        faq=[("Is it the same as buying them separately?", f"Yes. You get the three full products. Bought separately they cost USD {float(PR.precio('etsy-profit-calculator'))+float(PR.precio('simple-crm'))+float(PR.precio('goal-tracker-2027')):g} in total at launch prices."),
              ("I don't sell on Etsy. Is it still worth it?", "Probably not: if you only need the CRM and the goal tracker, buying those two costs less than the bundle."),
              ("Do I need Excel?", "No. All three work in Google Sheets, which is free, and in Excel for Windows and Mac."),
              ("How do I get the files?", "After paying you get the three download links right away, also by email.")],
@@ -363,13 +365,13 @@ LANDINGS = {
     "crm": dict(
         kw="crm spreadsheet",
         title="Simple CRM Spreadsheet 2027 for Freelancers (Google Sheets + Excel)",
-        desc="CRM spreadsheet template for freelancers and small businesses: clients, deals, follow-ups and invoices, with a dashboard. Google Sheets and Excel, one-time USD 9.",
+        desc=f"CRM spreadsheet template for freelancers and small businesses: clients, deals, follow-ups and invoices, with a dashboard. Google Sheets and Excel, one-time {PR.usd('simple-crm')}.",
         pill="Google Sheets + Excel · no subscription",
         h1="Simple CRM spreadsheet 2027 for freelancers",
         lead="Keep every client, deal, follow-up and invoice in one spreadsheet. The dashboard tells you your expected revenue, your win rate and who to follow up with today.",
         chips=["Pipeline with weighted revenue", "Follow-up reminders", "Invoice tracking", "Lead source report"],
         hero_alt="Simple CRM spreadsheet dashboard for freelancers",
-        marquee=["Contacts & deals", "Follow-ups: overdue, today, soon", "Invoices: paid, due, overdue", "Win rate", "Works on your phone", "One-time USD 9"],
+        marquee=["Contacts & deals", "Follow-ups: overdue, today, soon", "Invoices: paid, due, overdue", "Win rate", "Works on your phone", f"One-time {PR.usd('simple-crm')}"],
         stats=[("7", "", "tabs"), ("500", "", "rows per list"), ("12", "", "months of revenue"), ("1", "", "one-time payment")],
         stats_h="Your whole client pipeline, without a monthly fee",
         demo_h="Estimate your weighted pipeline", demo_sub="Type your open deals and their stage. The CRM does this automatically for every deal and shows it on the dashboard.",
@@ -386,7 +388,7 @@ LANDINGS = {
         inc_h="What you get",
         incluye=["Simple-CRM-for-Freelancers.xlsx with sample data", "2-page how-to PDF", "Your own stages, win percentages, lead sources and task types", "Works in Google Sheets, Excel 2019/365 and LibreOffice"],
         faq=[("Do I need Excel?", "No. It works in free Google Sheets, Excel 2019/365 and LibreOffice."),
-             ("Is there a subscription?", "No. You pay once (USD 9) and it's yours."),
+             ("Is there a subscription?", f"No. You pay once ({PR.usd('simple-crm')}) and it's yours."),
              ("Can I use another currency?", "Yes: select the money columns and change the currency format."),
              ("Does it work on my phone?", "Yes, in the free Google Sheets app."),
              ("Who is it for?", "Freelance designers, developers, writers, marketers, photographers, consultants, coaches, virtual assistants and small agencies.")],
@@ -562,13 +564,13 @@ ALT = {
 LANDINGS["debt"] = dict(
     kw="debt payoff planner",
     title="Debt Payoff Planner 2027: Snowball vs Avalanche Spreadsheet",
-    desc="Debt payoff planner spreadsheet for Google Sheets and Excel: snowball vs avalanche for up to 10 debts, your debt-free date, interest saved and a month-by-month plan. USD 9.",
+    desc=f"Debt payoff planner spreadsheet for Google Sheets and Excel: snowball vs avalanche for up to 10 debts, your debt-free date, interest saved and a month-by-month plan. {PR.usd('debt-payoff-planner-2027')}.",
     pill="Google Sheets + Excel · no subscription",
     h1="Debt Payoff Planner 2027: snowball vs. avalanche spreadsheet",
     lead="List your debts once. The spreadsheet tells you the month you'll be debt-free, how much interest each method costs and exactly what to pay on each debt every month.",
     chips=["Up to 10 debts", "Snowball vs. avalanche", "Your debt-free date", "Month-by-month plan"],
     hero_alt="Debt payoff planner comparing snowball, avalanche and minimum payments",
-    marquee=["Debt-free date", "Interest saved", "Snowball vs. avalanche", "Chart of your total debt", "Mark ✓ each month", "One-time USD 9"],
+    marquee=["Debt-free date", "Interest saved", "Snowball vs. avalanche", "Chart of your total debt", "Mark ✓ each month", f"One-time {PR.usd('debt-payoff-planner-2027')}"],
     stats=[("10", "", "debts"), ("3", "", "strategies compared"), ("360", "", "months simulated"), ("1", "", "one-time payment")],
     stats_h="Your whole way out of debt, in one spreadsheet",
     demo_h="", demo_sub="",
@@ -584,20 +586,20 @@ LANDINGS["debt"] = dict(
          ("debt-04-plan", "Month-by-month payoff plan"), ("debt-01-cover", "Debt Payoff Planner 2027")],
     inc_h="What you get",
     incluye=["Debt-Payoff-Planner-2027.xlsx, blank and ready for your debts", "The same planner with 6 sample debts", "Instructions sheet + README", "Works in Google Sheets, Excel 2010+ and LibreOffice"],
-    faq=[('Snowball or avalanche: which is better?', 'Avalanche (highest interest rate first) usually costs less interest. Snowball (smallest balance first) closes debts sooner, which keeps many people motivated. The planner shows both with your numbers so you can pick.'), ('Does it work in Google Sheets?', 'Yes. Import the .xlsx in Google Sheets (File → Import) or open it in Excel 2010+ or LibreOffice. No macros, no add-ons.'), ('How many debts can I add?', 'Up to 10: credit cards, car loan, student loans, personal loans, medical bills, buy now pay later or money owed to family.'), ('How is interest calculated?', 'Monthly, as APR ÷ 12 on the balance, the usual estimate. Your lender may use daily interest, so update your balances every few months and the plan recalculates.'), ('Is there a free version?', 'Yes: the <a href="https://drive.google.com/uc?export=download&id=1vDcRazndl_ipKuXhKhzDDVhql0uU5bsH" rel="nofollow">free Debt-Free Date Calculator</a> (1 sheet, up to 5 debts, snowball only).'), ('Is it a subscription?', 'No. One payment of USD 9, instant download and a 7-day money-back guarantee.'), ('Is this financial advice?', "No. It's a planning tool that does the math; decisions are yours.")],
+    faq=[('Snowball or avalanche: which is better?', 'Avalanche (highest interest rate first) usually costs less interest. Snowball (smallest balance first) closes debts sooner, which keeps many people motivated. The planner shows both with your numbers so you can pick.'), ('Does it work in Google Sheets?', 'Yes. Import the .xlsx in Google Sheets (File → Import) or open it in Excel 2010+ or LibreOffice. No macros, no add-ons.'), ('How many debts can I add?', 'Up to 10: credit cards, car loan, student loans, personal loans, medical bills, buy now pay later or money owed to family.'), ('How is interest calculated?', 'Monthly, as APR ÷ 12 on the balance, the usual estimate. Your lender may use daily interest, so update your balances every few months and the plan recalculates.'), ('Is there a free version?', 'Yes: the <a href="https://drive.google.com/uc?export=download&id=1vDcRazndl_ipKuXhKhzDDVhql0uU5bsH" rel="nofollow">free Debt-Free Date Calculator</a> (1 sheet, up to 5 debts, snowball only).'), ('Is it a subscription?', f'No. One payment of {PR.usd('debt-payoff-planner-2027')}, instant download and a 7-day money-back guarantee.'), ('Is this financial advice?', "No. It's a planning tool that does the math; decisions are yours.")],
     final_h="Make 2027 your debt-free year", final_p="Five minutes to set up. The plan does the rest.",
     sticky="Debt Payoff Planner 2027", tools=["savings"],
 )
 LANDINGS["moneyreset"] = dict(
     kw="debt payoff and budget bundle",
     title="Money Reset 2027 Bundle: Debt Payoff Planner + Budget Spreadsheet",
-    desc="Money Reset 2027: Debt Payoff Planner (snowball vs avalanche) + its Spanish edition + Personal Budget 2027 spreadsheet, for Google Sheets and Excel. USD 19.",
+    desc=f"Money Reset 2027: Debt Payoff Planner (snowball vs avalanche) + its Spanish edition + Personal Budget 2027 spreadsheet, for Google Sheets and Excel. {PR.usd('money-reset-2027')}.",
     pill="3 spreadsheets · one payment",
     h1="Money Reset 2027: pay off debt and run your budget",
     lead="The Debt Payoff Planner 2027 plus a full personal budget for 2027, so the money you free up each month actually goes to your debt. Includes the Spanish edition of the planner.",
     chips=["Debt Payoff Planner (EN)", "Plan para salir de deudas (ES)", "Personal Budget 2027 (ES)", "Google Sheets + Excel"],
     hero_alt="Money Reset 2027 bundle: debt payoff planner and budget",
-    marquee=["Debt-free date", "Snowball vs. avalanche", "Monthly budget", "Savings goals", "One-time USD 19"],
+    marquee=["Debt-free date", "Snowball vs. avalanche", "Monthly budget", "Savings goals", f"One-time {PR.usd('money-reset-2027')}"],
     stats=[("3", "", "spreadsheets"), ("10", "", "debts"), ("12", "", "months of budget"), ("1", "", "one-time payment")],
     stats_h="Debt plan + budget, together",
     demo_h="", demo_sub="",
@@ -609,7 +611,7 @@ LANDINGS["moneyreset"] = dict(
     inc_h="What you get",
     incluye=["Debt Payoff Planner 2027 (blank + example)", "Plan para salir de deudas 2027 (Spanish, blank + example)", "Presupuesto Personal 2027 (Spanish budget, blank + example + guide)", "Three download links by email right after payment"],
     faq=[("Which files are in English?", "The Debt Payoff Planner. The budget and the second debt planner are in Spanish."),
-         ("Is it a subscription?", "No. One payment of USD 19, instant download and a 7-day money-back guarantee."),
+         ("Is it a subscription?", f"No. One payment of {PR.usd('money-reset-2027')}, instant download and a 7-day money-back guarantee."),
          ("Does it work in Google Sheets?", "Yes, all three. Also Excel and LibreOffice.")],
     final_h="Reset your money for 2027", final_p="One payment, three spreadsheets.",
     sticky="Money Reset 2027", tools=["savings"],
@@ -617,13 +619,13 @@ LANDINGS["moneyreset"] = dict(
 LANDINGS["deudas"] = dict(
     kw="plan para salir de deudas",
     title="Plan para salir de deudas 2027: planilla bola de nieve (Excel)",
-    desc="Planilla para salir de deudas 2027 en Excel y Google Sheets: bola de nieve vs. avalancha para hasta 10 deudas, tu fecha libre de deudas y cuánto pagar cada mes. USD 7.",
+    desc=f"Planilla para salir de deudas 2027 en Excel y Google Sheets: bola de nieve vs. avalancha para hasta 10 deudas, tu fecha libre de deudas y cuánto pagar cada mes. {PR.usd('plan-para-salir-de-deudas-2027')}.",
     pill="Excel + Google Sheets · cualquier moneda",
     h1="Plan para salir de deudas 2027: bola de nieve vs. avalancha",
     lead="Carga tus deudas una vez. La planilla te dice en qué mes terminas de pagar, cuánto interés cuesta cada método y cuánto pagar de cada deuda cada mes.",
     chips=["Hasta 10 deudas", "Bola de nieve vs. avalancha", "Tu fecha libre de deudas", "Plan mes a mes"],
     hero_alt="Planilla para salir de deudas comparando bola de nieve, avalancha y pagos mínimos",
-    marquee=["Fecha libre de deudas", "Interés ahorrado", "Bola de nieve vs. avalancha", "Gráfico de tu deuda", "Marca ✓ cada mes", "Pago único USD 7"],
+    marquee=["Fecha libre de deudas", "Interés ahorrado", "Bola de nieve vs. avalancha", "Gráfico de tu deuda", "Marca ✓ cada mes", f"Pago único {PR.usd('plan-para-salir-de-deudas-2027')}"],
     stats=[("10", "", "deudas"), ("3", "", "estrategias comparadas"), ("360", "", "meses simulados"), ("1", "", "pago único")],
     stats_h="Tu salida de las deudas, en una sola planilla",
     demo_h="", demo_sub="",
@@ -639,7 +641,7 @@ LANDINGS["deudas"] = dict(
          ("deudas-04-plan", "Plan de pagos mes a mes"), ("deudas-01-portada", "Plan para salir de deudas 2027")],
     inc_h="Lo que recibes al comprar",
     incluye=["La planilla vacía, lista para tus deudas", "La misma planilla con 6 deudas de ejemplo", "Hoja de instrucciones + LEEME", "Funciona en Google Sheets, Excel 2010+ y LibreOffice"],
-    faq=[('¿Bola de nieve o avalancha: cuál conviene?', 'Avalancha (primero la tasa más alta) casi siempre paga menos interés. Bola de nieve (primero el saldo más chico) cierra deudas antes y ayuda a mantener la motivación. La planilla muestra las dos con tus números para que elijas.'), ('¿Funciona en Google Sheets?', 'Sí. Importa el .xlsx en Google Sheets (Archivo → Importar) o ábrelo en Excel 2010+ o LibreOffice. Sin macros ni complementos.'), ('¿Sirve en mi país y mi moneda?', 'Sí. Los montos van sin símbolo: usa pesos, soles, euros o dólares. Solo cargas saldo, tasa anual y pago mínimo.'), ('¿Cuántas deudas puedo cargar?', 'Hasta 10: tarjetas de crédito, préstamos personales, de auto o estudiantiles, compras a plazos o dinero que le debes a la familia.'), ('¿Hay una versión gratis?', 'Sí: la <a href="https://drive.google.com/uc?export=download&id=1YcnTcbTdVEmt25DYqsvPgC8aVhESIiJk" rel="nofollow">calculadora gratis de fecha libre de deudas</a> (1 hoja, hasta 5 deudas, método bola de nieve).'), ('¿Es una suscripción?', 'No. Pago único de USD 7, descarga inmediata y garantía de 7 días.'), ('¿Es asesoría financiera?', 'No. Es una herramienta que hace las cuentas; las decisiones son tuyas.')],
+    faq=[('¿Bola de nieve o avalancha: cuál conviene?', 'Avalancha (primero la tasa más alta) casi siempre paga menos interés. Bola de nieve (primero el saldo más chico) cierra deudas antes y ayuda a mantener la motivación. La planilla muestra las dos con tus números para que elijas.'), ('¿Funciona en Google Sheets?', 'Sí. Importa el .xlsx en Google Sheets (Archivo → Importar) o ábrelo en Excel 2010+ o LibreOffice. Sin macros ni complementos.'), ('¿Sirve en mi país y mi moneda?', 'Sí. Los montos van sin símbolo: usa pesos, soles, euros o dólares. Solo cargas saldo, tasa anual y pago mínimo.'), ('¿Cuántas deudas puedo cargar?', 'Hasta 10: tarjetas de crédito, préstamos personales, de auto o estudiantiles, compras a plazos o dinero que le debes a la familia.'), ('¿Hay una versión gratis?', 'Sí: la <a href="https://drive.google.com/uc?export=download&id=1YcnTcbTdVEmt25DYqsvPgC8aVhESIiJk" rel="nofollow">calculadora gratis de fecha libre de deudas</a> (1 hoja, hasta 5 deudas, método bola de nieve).'), ('¿Es una suscripción?', f'No. Pago único de {PR.usd('plan-para-salir-de-deudas-2027')}, descarga inmediata y garantía de 7 días.'), ('¿Es asesoría financiera?', 'No. Es una herramienta que hace las cuentas; las decisiones son tuyas.')],
     final_h="Que 2027 sea tu año sin deudas", final_p="Cinco minutos para cargarla. El plan hace el resto.",
     sticky="Plan para salir de deudas 2027", tools=["b503020"],
 )

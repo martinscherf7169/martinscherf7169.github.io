@@ -8,12 +8,12 @@
   if (W.TukitPro) return;
   var SHOP = "https://planillas-agendas-ar.impultienda.ar/checkout/";
   var P = {
-    deudas: { es: ["plan-para-salir-de-deudas-2027", "USD 7", "Plan para salir de deudas 2027"],
-              en: ["debt-payoff-planner-2027", "USD 9", "Debt Payoff Planner 2027"] },
-    pareja: { es: ["finanzas-en-pareja-2027", "USD 6", "Finanzas en pareja 2027"],
-              en: ["finanzas-en-pareja-2027", "USD 6", "Couple finances 2027 (Spanish spreadsheet)"] },
-    comidas: { es: ["planificador-de-comidas-2027", "USD 6", "Planificador de comidas 2027"],
-               en: ["planificador-de-comidas-2027", "USD 6", "Meal planner 2027 (Spanish spreadsheet)"] }
+    deudas: { es: ["plan-para-salir-de-deudas-2027", "USD 4", "Plan para salir de deudas 2027"],
+              en: ["debt-payoff-planner-2027", "USD 4", "Debt Payoff Planner 2027"] },
+    pareja: { es: ["finanzas-en-pareja-2027", "USD 5", "Finanzas en pareja 2027"],
+              en: ["finanzas-en-pareja-2027", "USD 5", "Couple finances 2027 (Spanish spreadsheet)"] },
+    comidas: { es: ["planificador-de-comidas-2027", "USD 4", "Planificador de comidas 2027"],
+               en: ["planificador-de-comidas-2027", "USD 4", "Meal planner 2027 (Spanish spreadsheet)"] }
   };
   var T = {
     es: { title: "Esto es parte de la versión Pro", close: "Seguir con la versión gratis",

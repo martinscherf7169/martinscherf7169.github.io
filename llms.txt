@@ -1,6 +1,6 @@
 # Tukit (Planisheets)
 
-> Free calculators and printables plus low-cost Google Sheets / Excel templates for personal finance (budget, debt payoff, couples' shared expenses), meal planning, 2027 planners, and seller profit (Etsy, Amazon, Mercado Libre). Spanish (neutral, Latin America/Spain) at https://tukit.com.ar/ and English at https://tukit.com.ar/en/. Free tools need no signup; paid templates are one-time payments (USD 6–19) with a 7-day money-back guarantee.
+> Free calculators and printables plus low-cost Google Sheets / Excel templates for personal finance (budget, debt payoff, couples' shared expenses), meal planning, 2027 planners, and seller profit (Etsy, Amazon, Mercado Libre). Spanish (neutral, Latin America/Spain) at https://tukit.com.ar/ and English at https://tukit.com.ar/en/. Free tools need no signup; paid templates are one-time payments (launch prices USD 4–12 until Jan 15, 2027; regular USD 7–24) with a 7-day money-back guarantee.
 
 ## Free tools (English)
 - [Debt Payoff Calculator: Snowball vs Avalanche](https://tukit.com.ar/en/tools/debt-payoff-calculator/): debt-free date and interest saved for each method.
@@ -20,16 +20,16 @@
 - [Calendario 2027 para imprimir con feriados por país](https://tukit.com.ar/herramientas/calendario-2027-para-imprimir/)
 
 ## Templates (paid)
-- [Money Reset 2027 bundle](https://tukit.com.ar/en/money-reset-2027/): Debt Payoff Planner + budget spreadsheet, USD 19.
-- [Debt Payoff Planner 2027](https://tukit.com.ar/en/debt-payoff-planner-2027/): snowball vs avalanche spreadsheet for up to 10 debts, USD 9.
-- [Meal Planner 2027](https://tukit.com.ar/en/meal-planner-2027/): weekly menu with automatic grocery list (Spanish labels), USD 6.
+- [Money Reset 2027 bundle](https://tukit.com.ar/en/money-reset-2027/): Debt Payoff Planner + budget spreadsheet, USD 9 launch price (regular USD 18) until Jan 15, 2027.
+- [Debt Payoff Planner 2027](https://tukit.com.ar/en/debt-payoff-planner-2027/): snowball vs avalanche spreadsheet for up to 10 debts, USD 4 launch price (regular USD 8).
+- [Meal Planner 2027](https://tukit.com.ar/en/meal-planner-2027/): weekly menu with automatic grocery list (Spanish labels), USD 4 launch price (regular USD 7).
 - [2027 Printable Planner PDF](https://tukit.com.ar/en/2027-planners/printable-planner-2027/): A4 and US Letter, yearly/monthly/weekly.
-- [Plantilla de presupuesto personal 2027](https://tukit.com.ar/plantilla-presupuesto-personal/): Excel y Google Sheets, USD 7.
-- [Plan para salir de deudas 2027](https://tukit.com.ar/plan-para-salir-de-deudas-2027/): planilla bola de nieve, USD 7.
-- [Finanzas en pareja 2027](https://tukit.com.ar/plantilla-presupuesto-de-pareja-excel/): presupuesto de pareja, USD 6.
-- [Planificador de comidas 2027](https://tukit.com.ar/planificador-de-comidas-2027/): menú semanal y lista de compras, USD 6.
-- [Planner 2027 PDF en español](https://tukit.com.ar/planner-2027/): para imprimir y digital, USD 6.
-- [Calculadora de rentabilidad Mercado Libre México 2027](https://tukit.com.ar/planilla-rentabilidad-mercado-libre/): Excel, USD 9.
+- [Plantilla de presupuesto personal 2027](https://tukit.com.ar/plantilla-presupuesto-personal/): Excel y Google Sheets, USD 4 precio de lanzamiento (regular USD 8) hasta el 15/01/2027.
+- [Plan para salir de deudas 2027](https://tukit.com.ar/plan-para-salir-de-deudas-2027/): planilla bola de nieve, USD 4 lanzamiento (regular USD 8).
+- [Finanzas en pareja 2027](https://tukit.com.ar/plantilla-presupuesto-de-pareja-excel/): presupuesto de pareja, USD 5 lanzamiento (regular USD 10).
+- [Planificador de comidas 2027](https://tukit.com.ar/planificador-de-comidas-2027/): menú semanal y lista de compras, USD 4 lanzamiento (regular USD 7).
+- [Planner 2027 PDF en español](https://tukit.com.ar/planner-2027/): para imprimir y digital, USD 4 lanzamiento (regular USD 8).
+- [Calculadora de rentabilidad Mercado Libre México 2027](https://tukit.com.ar/planilla-rentabilidad-mercado-libre/): Excel, USD 4 lanzamiento (regular USD 8).
 
 ## Optional
 - [All English tools](https://tukit.com.ar/en/tools/), [Herramientas en español](https://tukit.com.ar/herramientas/), [Sitemap](https://tukit.com.ar/sitemap.xml)

@@ -53,17 +53,18 @@ INCLUYE = {
                 "English and Spanish versions · Excel and Google Sheets"]),
     },
 }
+import precios as PR  # noqa: E402  (T73)
 CHK = {"pareja": "finanzas-en-pareja-2027", "comidas": "planificador-de-comidas-2027"}
 PAGINAS = {"pareja": {"es": "/como-dividir-gastos-en-pareja/", "en": "/en/how-to-split-finances-as-a-couple/"},
            "comidas": {"es": "/planificador-de-comidas-2027/", "en": "/en/meal-planner-2027/"}}
 TX = {"es": dict(k1="Por dentro", h1="Así se ve por dentro", p1="Capturas reales de la planilla de ejemplo (abierta en LibreOffice). Toca una imagen para verla grande.",
                  k2="Qué reciben", h2="Lo que reciben al comprar", pago="Pago único en el checkout seguro de Impultienda. El enlace de descarga llega por email al instante.",
                  gar="✓ Garantía de 7 días: si no les sirve, se devuelve el dinero respondiendo el email de compra.", gratis="Antes, prueben gratis la calculadora →",
-                 comprar="Comprar · USD 6"),
+                 comprar="Comprar · {p}"),
       "en": dict(k1="Inside", h1="See what is inside", p1="Real screenshots of the example spreadsheet (opened in LibreOffice). Tap an image to enlarge it.",
                  k2="What you get", h2="What you get", pago="One-time payment on the secure Impultienda checkout. The download link arrives by email right away.",
                  gar="✓ 7-day guarantee: if it does not work for you, reply to your purchase email for a refund.", gratis="Try the free calculator first →",
-                 comprar="Buy · USD 6")}
+                 comprar="Buy · {p}")}
 MARCA = "<!--t9-->"
 
 
@@ -83,9 +84,9 @@ def incluye(prod, lang):
            f"&amp;utm_campaign=planisheets-{lang}&amp;utm_content={utm}")
     li = "".join(f"<li>{i}</li>" for i in items)
     return (f'<section id="que-incluye"><div class="wrap grid two" style="align-items:center"><div class="rv"><div class="kicker">{t["k2"]}</div><h2>{t["h2"]}</h2>'
-            f'<ul class="check">{li}</ul></div><div class="card rv d1"><h3>{nombre}</h3><p class="price" style="font-size:2rem;color:var(--fg)">USD 6</p>'
+            f'<ul class="check">{li}</ul></div><div class="card rv d1"><h3>{nombre}</h3><p class="price" style="font-size:2rem;color:var(--fg)">{PR.html(CHK[prod], lang)}</p>'
             f'<p style="margin-bottom:8px">{t["pago"]}</p><p style="margin-bottom:16px"><b>{t["gar"]}</b></p>'
-            f'<a class="btn big" href="{url}" rel="nofollow noopener" data-buy="{prod}">{t["comprar"]} <span class="arr">→</span></a>'
+            f'<a class="btn big" href="{url}" rel="nofollow noopener" data-buy="{prod}">{t["comprar"].format(p=PR.usd(CHK[prod]))} <span class="arr">→</span></a>'
             f'<p style="margin-top:12px"><a href="{tool}">{t["gratis"]}</a></p></div></div></section>')
 
 

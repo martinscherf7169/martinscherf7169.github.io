@@ -1,4 +1,5 @@
 """Textos del sitio. Datos verificados: ver comentarios y la sección Fuentes de cada guía."""
+import precios as PR  # noqa: E402  (T73)
 
 # ====================================================================== herramientas interactivas
 
@@ -141,7 +142,7 @@ LANDINGS = {
              ("¿Tengo que saber Excel?", "No. Cargas los datos en las celdas amarillas y todo lo demás se calcula solo. Además trae una versión de ejemplo completa."),
              ("¿Sirve para cuotas que empecé a pagar en 2026?", "Sí. Puedes cargar las compras de 2026 que siguen teniendo cuotas en 2027 y caen en el mes que corresponde."),
              ("¿Cómo la recibo?", "Después de pagar en el checkout de Impultienda te llega por email inmediatamente."),
-             ("¿Cómo pago?", "Con tarjeta de débito o crédito, en un único pago de USD 6. No es una suscripción."),
+             ("¿Cómo pago?", "Con tarjeta de débito o crédito, en un único pago de " + PR.usd("finanzas-personales-2027") + ". No es una suscripción."),
              ("¿Es asesoramiento financiero?", "No. Es una herramienta de organización personal.")],
         final_h="Empieza el 2027 sabiendo a dónde va tu dinero",
         final_p="Planilla de gastos mensuales para Argentina, con cuotas, aguinaldo y dólares. Excel y Google Sheets.",
@@ -182,7 +183,7 @@ LANDINGS = {
              ("¿Sirve para la tablet?", "Sí. La versión digital tiene pestañas de meses, índice y links de cada mes a sus semanas, para usar en apps que abren PDF."),
              ("¿Qué trae la agenda docente?", "Ciclo lectivo orientativo por provincia, efemérides escolares, horario semanal, mis cursos, planificación anual, mensual y de clase, registro de asistencia (marzo a diciembre) y de calificaciones."),
              ("¿Cómo la recibo?", "Después de pagar en el checkout de Impultienda te llega por email inmediatamente."),
-             ("¿Cómo pago?", "Con tarjeta de débito o crédito, en un único pago de USD 5.")],
+             ("¿Cómo pago?", "Con tarjeta de débito o crédito, en un único pago de " + PR.usd("agenda-2027-argentina") + ".")],
         final_h="Tu 2027 organizado desde el 1 de enero",
         final_p="Agenda imprimible con los feriados de Argentina, en A4, A5 y tablet. Con la agenda docente de regalo.",
         sticky="Agenda 2027 PDF",

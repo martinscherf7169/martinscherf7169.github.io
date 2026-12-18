@@ -18,6 +18,7 @@ sys.path.insert(0, AQUI)
 from datos import CHECKOUTS_JSON, SITE, MARCA, UTM, cargar_checkouts  # noqa: E402
 import intl as I  # noqa: E402
 import guias as G  # noqa: E402  (T29)
+import precios as PR  # noqa: E402  (T73)
 import contenido as C  # noqa: E402  (guías extra de Argentina)
 import t36 as T36  # noqa: E402  (páginas por tema)
 import t50 as T50  # noqa: E402  (T50: 2027 planners en inglés)
@@ -135,7 +136,7 @@ def crumbs_ld(items):
 def product_ld(k, desc):
     p = P[k]
     o = {"@type": "Offer", "price": p["precio"], "priceCurrency": "USD", "availability": "https://schema.org/InStock" if CHECKOUTS[k][0] else "https://schema.org/PreOrder",
-         "url": SITE + ppath(k), "seller": {"@type": "Organization", "name": MARCA}}
+         "url": SITE + ppath(k), "seller": {"@type": "Organization", "name": MARCA}, **(PR.offer_extra(ck(k)) if ck(k) else {})}
     return {"@context": "https://schema.org", "@type": "Product", "name": p["nombre"], "description": desc,
             "image": [f"{SITE}/img/{p['og']}"], "brand": {"@type": "Brand", "name": MARCA}, "sku": p["slug"].split("/")[-1],
             "inLanguage": p["lang"], "offers": o}
@@ -330,7 +331,14 @@ def suma(k):
     return sum(float(P[x]["precio"]) for x in inc) if inc else None
 
 
+def ck(k):
+    u = CHECKOUTS.get(k, (None,))[0]
+    return u.split("/checkout/")[1].split("?")[0] if u and "/checkout/" in u else None
+
+
 def precio_html(k):
+    if ck(k) and PR.regular(ck(k)):   # T73: precio regular tachado + precio de lanzamiento (fecha real)
+        return PR.html(ck(k), P[k]["lang"])
     t = suma(k)
     return (f'<s class="was" style="opacity:.6;font-size:.65em;font-weight:500">USD {t:g}</s> ' if t and t > float(P[k]["precio"]) else "") + f"USD {P[k]['precio']}"
 

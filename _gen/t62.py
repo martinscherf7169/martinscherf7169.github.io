@@ -7,7 +7,9 @@ import t1conv as T1
 
 E = html.escape
 CHECKOUT = "https://planillas-agendas-ar.impultienda.ar/checkout/finanzas-en-pareja-2027"
-PRECIO = "USD 6"
+import precios as PR  # noqa: E402  (T73)
+SLUG = "finanzas-en-pareja-2027"
+PRECIO = PR.usd(SLUG)
 TOOL = {"es": "/herramientas/calculadora-gastos-en-pareja/", "en": "/en/tools/split-expenses-couple-calculator/"}
 LAND = {"es": "/como-dividir-gastos-en-pareja/", "en": "/en/how-to-split-finances-as-a-couple/"}
 PROD = {"es": "Finanzas en pareja 2027", "en": "Couple Finances 2027"}
@@ -143,7 +145,7 @@ def producto_box(lang, pag):
     x = TXT[lang]
     li = "".join(f"<li>{i}</li>" for i in x["p_items"])
     return f"""<div class="final rv t-fin" style="text-align:left"><h2>{x['p_nombre']}</h2><p>{x['p_sub']}</p><ul>{li}</ul>
-<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PRECIO}</b></div></div>{T1.confianza(lang)}</div>"""
+<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PR.html(SLUG, lang)}</b></div></div>{T1.confianza(lang)}</div>"""
 
 
 def card(lang):
@@ -179,7 +181,7 @@ def construir(B):
         # ---- landing SEO
         path = LAND[lang]
         sch = [{"@context": "https://schema.org", "@type": "Product", "name": x["p_nombre"], "description": x["buy_p"], "image": B.SITE + "/img/og-presupuesto.jpg",
-                "brand": {"@type": "Brand", "name": B.MARCA}, "offers": {"@type": "Offer", "price": "6.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": B.SITE + path}},
+                "brand": {"@type": "Brand", "name": B.MARCA}, "offers": {"@type": "Offer", "price": PR.precio(SLUG), "priceCurrency": "USD", **PR.offer_extra(SLUG), "availability": "https://schema.org/InStock", "url": B.SITE + path}},
                B.crumbs_ld([(B.MARCA, home), (x["l_h1"], path)])]
         h = B.head(lang, x["l_title"], x["l_desc"], path, "og-presupuesto.jpg", "t-fin", sch, dict(LAND), tools_css=True) + CSS
         h += B.header(lang, dict(LAND))

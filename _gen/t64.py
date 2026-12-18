@@ -10,7 +10,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(AQUI, "t64_datos.json")))
 FECHA = "2026-12-17"
 CHECKOUT = "https://planillas-agendas-ar.impultienda.ar/checkout/planificador-de-comidas-2027"
-PRECIO = "USD 6"
+import precios as PR  # noqa: E402  (T73)
+SLUG = "planificador-de-comidas-2027"
+PRECIO = PR.usd(SLUG)
 TOOL = {"es": "/herramientas/lista-de-compras-desde-menu/", "en": "/en/tools/grocery-list-from-meal-plan/"}
 LAND = {"es": "/planificador-de-comidas-2027/", "en": "/en/meal-planner-2027/"}
 FREE = {"es": "/planificador-cena-de-navidad-y-ano-nuevo/", "en": "/en/christmas-dinner-planner-printable/"}
@@ -83,7 +85,7 @@ def producto_box(lang, pag):
     x = PROD[lang]
     li = "".join(f"<li>{i}</li>" for i in x["items"])
     return f"""<div class="final rv t-fin" style="text-align:left"><h2>{x['nombre']}</h2><p>{x['sub']}</p><ul>{li}</ul>
-<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PRECIO}</b></div></div>{T1.confianza(lang)}</div>"""
+<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PR.html(SLUG, lang)}</b></div></div>{T1.confianza(lang)}</div>"""
 
 
 def card(lang):
@@ -250,7 +252,7 @@ def construir(B):
         B.URLS.append((TOOL[lang], "0.9", dict(TOOL)))
         # ---- landing producto
         prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": PROD[lang]["nombre"], "description": PROD[lang]["buy_p"], "image": B.SITE + "/img/" + OG,
-                   "brand": {"@type": "Brand", "name": B.MARCA}, "offers": {"@type": "Offer", "price": "6.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": B.SITE + LAND[lang]}}
+                   "brand": {"@type": "Brand", "name": B.MARCA}, "offers": {"@type": "Offer", "price": PR.precio(SLUG), "priceCurrency": "USD", **PR.offer_extra(SLUG), "availability": "https://schema.org/InStock", "url": B.SITE + LAND[lang]}}
         lfaq = [(L(lang, "¿Funciona en Google Sheets?", "Does it work in Google Sheets?"), L(lang, "Sí: Excel, Google Sheets y LibreOffice, sin macros.", "Yes: Excel, Google Sheets and LibreOffice, no macros.")),
                 (L(lang, "¿Sirve para dieta o para bajar de peso?", "Is it a diet plan?"), L(lang, "Es una herramienta de organización: tú eliges las comidas. Trae un seguimiento de peso, agua y hábitos, pero no es un plan nutricional.", "It's an organizing tool: you choose the meals. It includes a weight, water and habit tracker, but it isn't a nutrition plan.")),
 ] + T1.faq_compra(lang, PRECIO, "Planilla .xlsx + PDF imprimible, en español e inglés. Funciona en Excel 2010 o posterior, Google Sheets y LibreOffice, sin macros; la lista de compras se puede abrir en el celular.",
@@ -260,7 +262,7 @@ def construir(B):
                    """<h2>What it solves</h2><p>Planning a menu is easy; the tiring part is turning it into a grocery list, scaling amounts for the whole household and guessing what you'll spend. The planner does it for you: pick each day's meals from a dropdown and the <b>Grocery list</b> sheet adds up the week's ingredients, sorts them by aisle and works out the cost.</p>
 <h2>How it works</h2><ol><li>Set your household size and your prices (reference prices included).</li><li>Pick meals for weeks 1 to 4.</li><li>Choose the week and print the grocery list or open it on your phone.</li><li>Log what you spent and compare with your budget.</li></ol>""")
         hechos.append(_page(B, lang, dict(LAND), LAND[lang], L(lang, "Planificador de comidas 2027: menú semanal y lista de compras", "Meal Planner 2027: Weekly Menu + Auto Grocery List (Excel)"),
-                            L(lang, "Planificador de comidas 2027 en Excel y Google Sheets: menú de 4 semanas, lista de compras automática, presupuesto del súper y 40 comidas. USD 6.",
+                            L(lang, "Planificador de comidas 2027 en Excel y Google Sheets: menú de 4 semanas, lista de compras automática, presupuesto del súper y 40 comidas. " + PR.usd(SLUG) + ".",
                               "Meal Planner 2027 for Excel and Google Sheets: 4-week menu, automatic grocery list by aisle, grocery budget, habit tracker and 40 meals. Printable PDF included."),
                             L(lang, "Planificador de comidas 2027", "Meal Planner 2027"),
                             L(lang, "Menú semanal, lista de compras que se arma sola y presupuesto del súper, en una planilla para Excel y Google Sheets + PDF para la heladera.", "Weekly menu, a grocery list that builds itself and a grocery budget, in one spreadsheet for Excel and Google Sheets + a PDF for the fridge."),
