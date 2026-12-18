@@ -538,12 +538,16 @@ def tool_page(t, lang):
     gr = f'<p style="margin-top:16px"><a href="{gratis_url(k, pag + "-" + lang)}" rel="nofollow noopener" data-gratis="{k}" style="color:inherit;text-decoration:underline">{E(GRATIS[k]["nombre"])} →</a></p>' if misma_lengua and k in GRATIS else ""
     cta = f"""<section><div class="wrap"><div class="final rv {p['tema']}"><h2>{U['cta_tool_h']}</h2><p>{E(cta_p)}</p>
 <div class="cta-row" style="justify-content:center">{btn(k, pag + '-' + lang)}<a class="btn ghost" href="{ppath(k)}">{U['cta_tool_btn'].format(n=E(p['corto']))}</a></div>{gr}</div></div></section>"""
+    calc_cta = ""
+    if t["id"] == "etsy" and lang == "en" and CHECKOUTS[k][0]:   # T68: botón directo al checkout (Show HN)
+        u = CHECKOUTS[k][0] + "?utm_source=calculadora&utm_medium=tool&utm_campaign=etsy-fee-calculator&utm_content=tool-etsy-en"
+        calc_cta = f'<section><div class="wrap" style="text-align:center"><a class="btn big" href="{E(u)}" rel="nofollow noopener" data-buy="calc-{k}">Get the full spreadsheet (USD {E(P[k]["precio"])}) <span class="arr">→</span></a><p class="meta" style="margin-top:8px">{E(p["resumen"])} 7-day money-back guarantee.</p></div></section>\n'
     otras = [o for o in HERRAMIENTAS if o["id"] != t["id"]][:3]
     h += f"""<main>
 <section class="tool-hero"><div class="wrap"><div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{U['tools_path']}">{U['tools_name']}</a></div>
 <h1>{x['h1']}</h1><p class="lead">{x['lead']}</p><p class="meta">{rev_txt}</p></div></section>
 <section class="tool-sec"><div class="wrap">{x['tool_html']}</div></section>
-{cta}
+{calc_cta}{cta}
 <section><div class="wrap"><article class="art" style="padding-top:0">{x['cuerpo_html']}
 {f'<h2>{U["k_faq"]}</h2><div class="faq">{faq_html(x["faq"])}</div>' if x.get('faq') else ''}
 {f'<h2>{U["fuentes"]}</h2><ul class="src">{fuentes}</ul><p class="meta">{rev_txt}</p>' if fuentes else ''}

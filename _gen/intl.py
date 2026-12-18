@@ -28,7 +28,7 @@ PRODUCTOS = {
     ),
     "etsy": dict(
         lang="en", ids=["etsy-profit-calculator", "etsy"],
-        slug="en/etsy-profit-calculator-spreadsheet", tema="t-etsy", precio="9",
+        slug="en/etsy-profit-calculator-spreadsheet", tema="t-etsy", precio="12",
         nombre="Etsy Seller Profit Calculator", corto="Etsy Profit Calculator", tag="Google Sheets + Excel",
         img="etsy-01-cover", og="og-etsy.jpg",
         resumen="Every Etsy fee line by line, your real profit per sale and the price you should charge, for every product and every month.",
