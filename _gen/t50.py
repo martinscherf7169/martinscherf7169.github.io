@@ -359,7 +359,7 @@ def construir(B):
     ld_p = B.product_ld(K, desc)
     schemas = [ld_p, B.faq_ld(faq), B.crumbs_ld([(B.MARCA, "/en/"), ("2027 planners", HUB)]),
                {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": B.SITE + p["_path"], "name": p["h1"]} for i, p in enumerate(pags)]}]
-    h = B.head("en", "2027 Planners (Printable & Digital PDF) · Weekly, Monthly, Teacher, Student, Budget", desc, HUB, Pk["og"], Pk["tema"], schemas, alt, og_type="product")
+    h = B.head("en", "2027 Planners: Printable & Digital PDF (Weekly, Monthly)", desc, HUB, Pk["og"], Pk["tema"], schemas, alt, og_type="product")
     h += B.header("en", alt, None, "t50-hub")
     cards = "".join(f'<a class="card rv d{i % 3}" href="{p["_path"]}" style="text-decoration:none;color:inherit"><div class="ico">🗓️</div><h3>{E(p["h1"][:1].upper() + p["h1"][1:])}</h3><p>{E(p["desc"])}</p></a>' for i, p in enumerate(pags))
     h += f"""<main>

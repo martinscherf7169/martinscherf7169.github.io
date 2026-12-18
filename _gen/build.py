@@ -569,7 +569,7 @@ def tools_hub(lang):
     alt = {"es": "/herramientas/", "en": "/en/tools/"}
     home = "/" if lang == "es" else "/en/"
     if lang == "es":
-        t, d, h1, sub = ("Herramientas gratis: calculadoras de comisiones, presupuesto y calendario 2027",
+        t, d, h1, sub = ("Calculadoras gratis: comisiones, presupuesto y gastos 2027",
                          "Calculadoras gratis de comisiones de Etsy y Mercado Libre, presupuesto 50/30/20, ahorro, calendario 2027 con festivos y habit tracker para imprimir.",
                          "Herramientas gratis", "Calculadoras y plantillas para imprimir que funcionan en el navegador, sin registrarte. Con fuentes oficiales y fecha de revisión.")
     else:

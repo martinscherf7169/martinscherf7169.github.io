@@ -17,12 +17,12 @@ def presupuesto(lang):
     A, Bn = ("Sofi", "Martín") if es else ("Emma", "Jake")
     ia, ib = (1400000, 900000) if es else (5200, 3400)
     h = (lambda a, b: a if es else b)
-    filas = [[("b", h("Presupuesto de pareja 2027 · cambiá nombres, ingresos y montos (celdas sin fórmula)", "Couples budget 2027 · edit names, income and amounts (cells without formulas)"))],
+    filas = [[("b", h("Presupuesto de pareja 2027 · cambia nombres, ingresos y montos (celdas sin fórmula)", "Couples budget 2027 · edit names, income and amounts (cells without formulas)"))],
              [("h", h("Dato", "Item")), ("h", h("Persona 1", "Partner 1")), ("h", h("Persona 2", "Partner 2")), ("h", "Total")],
              [h("Nombre", "Name"), A, Bn, ""],
              [h("Ingreso mensual neto", "Monthly take-home pay"), ("m", ia), ("m", ib), ("mb", "=B4+C4")],
              [h("% que pone cada uno (proporcional)", "Share each pays (proportional)"), "=ROUND(B4/D4*100,1)", "=ROUND(C4/D4*100,1)", 100],
-             [h("Modo: escribí P (proporcional) o M (mitad y mitad)", "Mode: type P (proportional) or H (half and half)"), "P", "", ""],
+             [h("Modo: escribe P (proporcional) o M (mitad y mitad)", "Mode: type P (proportional) or H (half and half)"), "P", "", ""],
              [],
              [("h", h("Gasto común", "Shared expense")), ("h", h("Presupuesto", "Budget")), ("h", h("Pone persona 1", "Partner 1 pays")), ("h", h("Pone persona 2", "Partner 2 pays")), ("h", h("Gastado real", "Actual spent")), ("h", h("Diferencia", "Difference"))]]
     ini = len(filas) + 1
@@ -45,7 +45,7 @@ def registro(lang):
     A, Bn = ("Sofi", "Martín") if es else ("Emma", "Jake")
     ej = ([("02/01", "Supermercado", 85000, A, 60), ("03/01", "Alquiler", 650000, Bn, 60), ("05/01", "Luz", 32000, A, 60), ("08/01", "Cena", 46000, Bn, 50)] if es
           else [("01/02", "Groceries", 142, A, 60), ("01/03", "Rent", 1900, Bn, 60), ("01/05", "Power bill", 96, A, 60), ("01/08", "Dinner out", 84, Bn, 50)])
-    filas = [[("b", h("Gastos en pareja: quién pagó y quién le debe a quién · cargá una fila por gasto", "Shared expenses: who paid and who owes whom · one row per expense"))],
+    filas = [[("b", h("Gastos en pareja: quién pagó y quién le debe a quién · carga una fila por gasto", "Shared expenses: who paid and who owes whom · one row per expense"))],
              [("h", h("Fecha", "Date")), ("h", h("Gasto", "Expense")), ("h", h("Monto", "Amount")), ("h", h("Pagó (nombre exacto)", "Paid by (exact name)")),
               ("h", h("% que le toca a persona 1", "% owed by partner 1")), ("h", h("Le toca a persona 1", "Partner 1 share")), ("h", h("Le toca a persona 2", "Partner 2 share"))]]
     ini = len(filas) + 1

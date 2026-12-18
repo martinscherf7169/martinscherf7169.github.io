@@ -27,7 +27,7 @@ document.querySelectorAll("[data-pareja]").forEach(function(root){
     o("rb").textContent=(es?"Le queda a ":"Left for ")+nb; o("yb").textContent=m(ib-B);
     var gap=ia&&ib?Math.abs(A/ia-B/ib):0, nota="";
     if(ia+ib>0&&tot>ia+ib)nota=es?"⚠ Los gastos comunes superan el ingreso conjunto.":"⚠ Shared expenses are higher than your combined income.";
-    else if(modo!=="prop"&&gap>.1)nota=es?"Con este modo uno usa una parte bastante mayor de su sueldo. Probá \"proporcional al ingreso\".":"With this split one partner uses a much bigger share of their pay. Try \"proportional to income\".";
+    else if(modo!=="prop"&&gap>.1)nota=es?"Con este modo uno usa una parte bastante mayor de su sueldo. Prueba \"proporcional al ingreso\".":"With this split one partner uses a much bigger share of their pay. Try \"proportional to income\".";
     o("nota").textContent=nota;
     var ml={prop:es?"proporcional al ingreso":"proportional to income",mitad:"50/50",pers:es?"personalizado":"custom"}[modo];
     var lines=g.filter(function(x){return num(x[1])}).map(function(x){return "• "+(x[0]||"—")+": "+m(num(x[1]))});

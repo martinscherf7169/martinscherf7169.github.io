@@ -29,7 +29,7 @@
       h += '<h3 class="cm-cat">' + cat + '</h3><ul class="cm-ul">' + items.map(function (x) { return '<li><label><input type="checkbox"> <span>' + x[0] + '</span> <b>' + x[1] + '</b></label></li>'; }).join('') + '</ul>';
       t += '\n' + cat.toUpperCase() + '\n' + items.map(function (x) { return '☐ ' + x[0] + ' — ' + x[1]; }).join('\n') + '\n';
     });
-    out.innerHTML = h || '<p class="sub">' + (es ? 'Elegí al menos una comida.' : 'Pick at least one meal.') + '</p>';
+    out.innerHTML = h || '<p class="sub">' + (es ? 'Elige al menos una comida.' : 'Pick at least one meal.') + '</p>';
     tot.textContent = n ? mon.format(costo) : '—';
     txt.value = t; box.querySelector('[data-wa]').href = 'https://wa.me/?text=' + encodeURIComponent(t);
   }

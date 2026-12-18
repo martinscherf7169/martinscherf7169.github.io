@@ -267,7 +267,7 @@ LANDINGS = {
     ),
     "bundle": dict(
         kw="small business spreadsheet bundle",
-        title="Small Business Spreadsheet Bundle 2027: Etsy Profit, CRM & Goals",
+        title="Small Business Spreadsheet Bundle 2027: Etsy, CRM, Goals",
         desc="Three Google Sheets and Excel templates in one bundle: Etsy profit calculator, simple CRM for freelancers and 2027 goal and habit tracker. One payment.",
         pill="Bundle · 3 spreadsheets",
         h1="Small business spreadsheet bundle 2027: profit, clients and goals",
@@ -296,7 +296,7 @@ LANDINGS = {
     ),
     "etsy": dict(
         kw="etsy profit calculator",
-        title="Etsy Fees Calculator 2027: Profit Spreadsheet for Google Sheets + Excel",
+        title="Etsy Fees Calculator 2027: Profit Spreadsheet (Sheets + Excel)",
         desc="Etsy profit calculator spreadsheet: every Etsy fee line by line, Offsite Ads, break-even and suggested price, 100-product catalog and monthly dashboard.",
         pill="Google Sheets + Excel · 14 countries",
         h1="Etsy fees calculator 2027 that counts every fee",
@@ -398,7 +398,7 @@ LANDINGS = {
 # ------------------------------------------------------------------ home
 HOME = {
     "es": dict(
-        title="Plantillas de Excel, planners 2027 y herramientas gratis | Planisheets",
+        title="Plantillas de Excel, planners 2027 y calculadoras gratis",
         desc="Plantillas de presupuesto en Excel y Google Sheets, planner 2027 para imprimir y calculadoras gratis. En español, para cualquier país. Descarga inmediata.",
         pill="Plantillas · planners · herramientas gratis",
         h1="Organiza tu dinero, tu tiempo y tu negocio en 2027",
@@ -491,7 +491,7 @@ ALT = {
     ),
     "etsy": dict(
         lang="es", slug="calculadora-ganancias-etsy-2027", demo="etsy",
-        title="Calculadora de comisiones de Etsy 2027: plantilla de ganancias en Google Sheets y Excel",
+        title="Calculadora de comisiones de Etsy 2027 (Excel y Sheets)",
         desc="Calculadora de comisiones de Etsy 2027: cada comisión línea por línea, tu ganancia real por venta y el precio que conviene cobrar. Google Sheets y Excel.",
         h1="Calculadora de comisiones de Etsy 2027: tu ganancia real por venta",
         lead="Comisión de publicación, de transacción, de pago y Offsite Ads, línea por línea. Ves cuánto te queda de cada pedido y qué precio cobrar.",
@@ -561,7 +561,7 @@ ALT = {
 
 LANDINGS["debt"] = dict(
     kw="debt payoff planner",
-    title="Debt Payoff Planner 2027: Snowball vs Avalanche Spreadsheet (Google Sheets + Excel)",
+    title="Debt Payoff Planner 2027: Snowball vs Avalanche Spreadsheet",
     desc="Debt payoff planner spreadsheet for Google Sheets and Excel: snowball vs avalanche for up to 10 debts, your debt-free date, interest saved and a month-by-month plan. USD 9.",
     pill="Google Sheets + Excel · no subscription",
     h1="Debt Payoff Planner 2027: snowball vs. avalanche spreadsheet",
@@ -616,7 +616,7 @@ LANDINGS["moneyreset"] = dict(
 )
 LANDINGS["deudas"] = dict(
     kw="plan para salir de deudas",
-    title="Plan para salir de deudas 2027: planilla bola de nieve vs. avalancha (Excel y Google Sheets)",
+    title="Plan para salir de deudas 2027: planilla bola de nieve (Excel)",
     desc="Planilla para salir de deudas 2027 en Excel y Google Sheets: bola de nieve vs. avalancha para hasta 10 deudas, tu fecha libre de deudas y cuánto pagar cada mes. USD 7.",
     pill="Excel + Google Sheets · cualquier moneda",
     h1="Plan para salir de deudas 2027: bola de nieve vs. avalancha",

@@ -61,8 +61,8 @@ TXT = {
     "es": dict(
         t_title="Calculadora de gastos en pareja: cuánto pone cada uno (gratis)",
         t_desc="Calculadora gratis para dividir gastos en pareja: proporcional al ingreso, 50/50 o personalizado. Ves cuánto pone cada uno, cuánto le queda y un resumen para compartir por WhatsApp.",
-        t_h1="Calculadora de gastos en pareja", t_lead="Cargá los ingresos de cada uno y los gastos comunes. Elegí 50/50, proporcional al ingreso o un porcentaje propio y mirá al instante cuánto pone cada uno y cuánto le queda.",
-        t_body="""<h2>Cómo usar la calculadora</h2><ol><li>Escribí el nombre y el <b>ingreso mensual neto</b> de cada uno (lo que cobran en mano).</li><li>Elegí el modo: <b>proporcional</b>, <b>50/50</b> o <b>personalizado</b>.</li><li>Cargá los gastos comunes del mes: alquiler, súper, servicios, salidas. Podés agregar o quitar filas.</li><li>Copiá el resumen o mandalo por WhatsApp para que los dos estén de acuerdo.</li></ol>
+        t_h1="Calculadora de gastos en pareja", t_lead="Carga los ingresos de cada uno y los gastos comunes. Elige 50/50, proporcional al ingreso o un porcentaje propio y mira al instante cuánto pone cada uno y cuánto le queda.",
+        t_body="""<h2>Cómo usar la calculadora</h2><ol><li>Escribe el nombre y el <b>ingreso mensual neto</b> de cada uno (lo que cobran en mano).</li><li>Elige el modo: <b>proporcional</b>, <b>50/50</b> o <b>personalizado</b>.</li><li>Carga los gastos comunes del mes: alquiler, súper, servicios, salidas. Puedes agregar o quitar filas.</li><li>Copia el resumen o mandalo por WhatsApp para que los dos estén de acuerdo.</li></ol>
 <h2>¿50/50 o proporcional al ingreso?</h2><p>Con <b>50/50</b> cada uno pone la mitad. Es simple, pero si uno gana bastante menos, termina usando una parte mucho mayor de su sueldo. Con el modo <b>proporcional</b> cada uno pone el mismo porcentaje de su ingreso: si entre los dos ganan $2.300.000 y Sofi gana $1.400.000, ella pone el 61 % de los gastos comunes y Martín el 39 %. A los dos les queda la misma proporción de su sueldo libre.</p>
 <p>El modo <b>personalizado</b> sirve cuando acuerdan otra cosa, por ejemplo 70/30 porque uno además paga la cuota del auto.</p>
 <p>La guía completa con pros, contras y ejemplos está en <a href="/como-dividir-gastos-en-pareja/">cómo dividir gastos en pareja</a>.</p>""",
@@ -91,8 +91,8 @@ TXT = {
              ("¿Qué pasa si uno no tiene ingresos?", "Con el método proporcional, quien no tiene ingresos aporta 0 % en dinero. Muchas parejas lo compensan con tareas de la casa o cuidado; lo importante es hablarlo y escribirlo."),
              ("¿La planilla sirve en Google Sheets?", "Sí. Funciona en Excel, Google Sheets y LibreOffice, sin macros. En Google Sheets la pueden compartir y cargar gastos los dos desde el celular."),
              ("¿Cómo recibo la planilla?", "Después del pago te llega el enlace de descarga al email. Incluye la planilla vacía, una de ejemplo y el PDF del acuerdo, en español e inglés."),
-             ("¿Tiene reembolso?", "Sí, 7 días. Respondé el email de tu compra.")],
-        cta_tool="Probá la calculadora gratis", rel="Llevar el registro todo el año", buy_h="¿Quieren que las cuentas se hagan solas?",
+             ("¿Tiene reembolso?", "Sí, 7 días. Responde el email de tu compra.")],
+        cta_tool="Prueba la calculadora gratis", rel="Llevar el registro todo el año", buy_h="¿Quieren que las cuentas se hagan solas?",
         buy_p="La calculadora te dice cuánto pone cada uno. La planilla además registra quién pagó qué, calcula quién le debe a quién y les arma el tablero del mes.",
         home="Inicio", tools="Herramientas", guias="Guías"),
     "en": dict(

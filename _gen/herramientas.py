@@ -1166,9 +1166,9 @@ HERRAMIENTAS = [
 # =========================================================================== self-check
 def _check():
     errs = []
-    voseo = _re.compile(r"\b(calculá|elegí|podés|tenés|querés|sabés|vos|cargá|mirá|fijate|probá|escribí|tocá|usá|"
-                        r"anotá|marcá|imprimí|guardá|empezá|hacé|poné|pagás|cobrás|vendés|ganás|gastás|ofrecés|"
-                        r"necesitás|llegás|recibís|elegís|sos)\b", _re.I)
+    voseo = _re.compile(r"\b(calcula|elige|puedes|tienes|quieres|sabes|vos|carga|mira|fíjate|prueba|escribe|toca|usa|"
+                        r"anota|marca|imprime|guarda|empieza|haz|pon|pagas|cobras|vendes|ganas|gastas|ofreces|"
+                        r"necesitas|llegas|recibes|eliges|sos)\b", _re.I)
     for t in HERRAMIENTAS:
         for lang in ("es", "en"):
             d = t[lang]

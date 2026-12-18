@@ -98,11 +98,11 @@
       set("o-des", ing ? pct(varb / ing) + " (ideal ≤ 30 %)" : "–");
       set("o-aho", ing ? pct(Math.max(libre, 0) / ing) + " (ideal ≥ 20 %)" : "–");
       var msg = "";
-      if (!ing) msg = "Cargá tu ingreso para ver el resultado.";
-      else if (libre < 0) msg = "Este mes gastás más de lo que entra. La planilla te muestra en qué categoría se va y qué cuotas siguen los meses que vienen.";
+      if (!ing) msg = "Carga tu ingreso para ver el resultado.";
+      else if (libre < 0) msg = "Este mes gastas más de lo que entra. La planilla te muestra en qué categoría se va y qué cuotas siguen los meses que vienen.";
       else if (nec / ing > 0.5) msg = "Tus gastos fijos y cuotas pasan el 50 %. Con la planilla ves mes a mes cuándo terminan las cuotas y cuánto se libera.";
       else if (libre / ing < 0.2) msg = "Te queda menos del 20 % para ahorrar. Con el presupuesto por categoría ves dónde recortar.";
-      else msg = "¡Bien! Estás dentro de la regla 50/30/20. Registrá tu ahorro en dólares para seguir cuánto vale hoy en pesos.";
+      else msg = "¡Bien! Estás dentro de la regla 50/30/20. Registra tu ahorro en dólares para seguir cuánto vale hoy en pesos.";
       set("o-msg", msg);
       var bar = $("#o-bar2"), t = Math.max(ing, nec + varb, 1);
       if (bar) bar.innerHTML = '<i style="background:#12833f;width:' + nec / t * 100 + '%"></i><i style="background:#f5b400;width:' + varb / t * 100 + '%"></i><i style="background:#22c55e;width:' + Math.max(libre, 0) / t * 100 + '%"></i>';

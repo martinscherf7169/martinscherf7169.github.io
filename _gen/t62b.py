@@ -31,7 +31,7 @@ P = [
 <h2>Señales de que tienen que cambiar de sistema</h2><ul><li>Uno de los dos termina el mes sin plata para sí mismo y el otro ahorra mucho.</li><li>Discuten seguido por compras chicas.</li><li>Cambió algo grande: un sueldo, un hijo, una mudanza, una deuda.</li></ul>""",
         faq=[("¿Es mejor tener cuenta conjunta o separada en pareja?", "Para la mayoría de las parejas, lo mejor es combinar: una cuenta común para los gastos compartidos y una cuenta personal para cada uno. Así se cubre lo común sin perder autonomía."),
              ("¿Cuánto tiene que poner cada uno en la cuenta común?", "Mitad y mitad si ganan parecido; si no, proporcional al ingreso: el ingreso de cada uno dividido el total de los dos es el porcentaje que pone. La calculadora de esta página lo hace por ustedes."),
-             ("¿Qué pasa con la cuenta conjunta si nos separamos?", "En general el saldo se considera de ambos por partes iguales. Por eso conviene dejar en la cuenta común sólo lo necesario para los gastos del mes. Para casos concretos, consultá a un abogado o a tu banco.")]),
+             ("¿Qué pasa con la cuenta conjunta si nos separamos?", "En general el saldo se considera de ambos por partes iguales. Por eso conviene dejar en la cuenta común sólo lo necesario para los gastos del mes. Para casos concretos, consulta a un abogado o a tu banco.")]),
         en=dict(
         slug="joint-or-separate-bank-accounts-couples",
         title="Joint or Separate Bank Accounts as a Couple? Pros, Cons and the Hybrid Setup",
@@ -105,11 +105,11 @@ P = [
     dict(key="plantilla", rec="pres", es=dict(
         slug="plantilla-presupuesto-de-pareja-excel",
         title="Plantilla de presupuesto de pareja en Excel gratis (2027)",
-        desc="Descargá gratis una plantilla de presupuesto de pareja en Excel: ingresos de los dos, reparto proporcional o mitad y mitad, presupuesto vs gastado y cuánto le queda a cada uno.",
+        desc="Descarga gratis una plantilla de presupuesto de pareja en Excel: ingresos de los dos, reparto proporcional o mitad y mitad, presupuesto vs gastado y cuánto le queda a cada uno.",
         h1="Plantilla de presupuesto de pareja en Excel (gratis)",
         lead="Una planilla simple para armar el presupuesto mensual de los dos: cargan ingresos y gastos comunes y calcula sola cuánto pone cada uno y cuánto le queda. Funciona en Excel, Google Sheets y LibreOffice.",
         cuerpo="""<h2>Qué trae la plantilla gratis</h2><ul><li><b>Ingresos de los dos</b> y el porcentaje que pone cada uno, calculado solo.</li>
-<li><b>Modo P o M:</b> escribís P para dividir proporcional al ingreso o M para mitad y mitad, y todas las filas se recalculan.</li>
+<li><b>Modo P o M:</b> escribes P para dividir proporcional al ingreso o M para mitad y mitad, y todas las filas se recalculan.</li>
 <li><b>10 categorías de gastos comunes</b> con lo que pone cada uno, para editar a gusto.</li>
 <li><b>Presupuesto vs gastado real</b> con la diferencia por categoría.</li>
 <li><b>Cuánto le queda a cada uno</b> para gastos personales, en plata y en % de su sueldo.</li></ul>
@@ -119,9 +119,9 @@ P = [
 <li><b>Fin de mes:</b> completen la columna "Gastado real" y miren dónde se pasaron. Ajusten el presupuesto del mes siguiente.</li></ol>
 <h2>Cuánto destinar a cada categoría</h2><p>Una referencia útil es la regla 50/30/20 aplicada a los ingresos de los dos: hasta 50 % a necesidades (vivienda, súper, servicios), 30 % a gustos y 20 % a ahorro o deudas. Pueden probarla con la <a href="/herramientas/calculadora-regla-50-30-20/">calculadora 50/30/20</a>. Si la vivienda sola pasa el 40 %, el ajuste viene por ahí y no por los gastos chicos.</p>
 <h2>Gratis vs completa</h2><p>La plantilla gratis es el presupuesto de un mes. La versión completa, Finanzas en pareja 2027, suma el registro de cada gasto con quién lo pagó, el cálculo automático de quién le debe a quién, los 12 meses, metas de ahorro juntos, un tablero con gráfico y el PDF del acuerdo de pareja.</p>""",
-        faq=[("¿La plantilla de presupuesto de pareja es gratis de verdad?", "Sí. Se descarga directo, sin registrarte ni dejar tu email. Es un archivo .xlsx que podés usar y modificar."),
-             ("¿Sirve para Google Sheets?", "Sí. Subila a Google Drive y abrila con Google Sheets: las fórmulas funcionan igual. Así la pueden editar los dos desde el celular."),
-             ("¿Sirve en cualquier moneda?", "Sí. Los montos son números sin símbolo de moneda; cargá pesos, dólares, euros o la que usen.")]),
+        faq=[("¿La plantilla de presupuesto de pareja es gratis de verdad?", "Sí. Se descarga directo, sin registrarte ni dejar tu email. Es un archivo .xlsx que puedes usar y modificar."),
+             ("¿Sirve para Google Sheets?", "Sí. Subila a Google Drive y ábrela con Google Sheets: las fórmulas funcionan igual. Así la pueden editar los dos desde el celular."),
+             ("¿Sirve en cualquier moneda?", "Sí. Los montos son números sin símbolo de moneda; carga pesos, dólares, euros o la que usen.")]),
         en=dict(
         slug="couples-budget-template-free",
         title="Free Couples Budget Template (Excel & Google Sheets) 2027",
@@ -147,7 +147,7 @@ P = [
     dict(key="registro", rec="reg", es=dict(
         slug="dividir-gastos-en-pareja-excel",
         title="Dividir gastos en pareja en Excel: planilla gratis de quién pagó y quién debe",
-        desc="Planilla de Excel gratis para dividir gastos en pareja: anotás cada gasto y quién lo pagó, y calcula sola quién le debe a quién y cuánto transferir para quedar a mano.",
+        desc="Planilla de Excel gratis para dividir gastos en pareja: anotas cada gasto y quién lo pagó, y calcula sola quién le debe a quién y cuánto transferir para quedar a mano.",
         h1="Dividir gastos en pareja en Excel: quién pagó y quién debe",
         lead="El problema no es acordar el porcentaje: es que en el mes uno paga el súper, el otro la luz, alguien paga una cena… Esta planilla gratis registra cada gasto y les dice quién le transfiere cuánto a quién para quedar a mano.",
         cuerpo="""<h2>Cómo funciona la planilla</h2><ol><li>Cada vez que alguien paga un gasto común, carga una fila: fecha, gasto, monto y <b>quién pagó</b>.</li>
@@ -195,7 +195,7 @@ P = [
 <li><b>Avisen el tema:</b> "¿El domingo nos sentamos a ver cómo organizamos la plata?" evita que el otro se sienta emboscado.</li>
 <li><b>Traigan números:</b> sueldo neto, gastos fijos, deudas y ahorros de cada uno. Sin números la charla es de sensaciones.</li></ul>
 <h2>10 preguntas para hacerse</h2><ol><li>¿Cuánto gana cada uno y qué tan estable es ese ingreso?</li><li>¿Qué deudas tiene cada uno (tarjetas, préstamos, cuotas)?</li><li>¿Qué gastos son de los dos y cuáles de cada uno?</li><li>¿Mitad y mitad o proporcional al ingreso?</li><li>¿Cuenta común, cuentas separadas o las dos?</li><li>¿A partir de qué monto consultamos antes de comprar algo?</li><li>¿Cuánto queremos ahorrar por mes y para qué?</li><li>¿Cómo ayudamos a nuestras familias, si lo hacemos?</li><li>¿Qué pasa si uno se queda sin trabajo?</li><li>¿Cada cuánto revisamos todo esto?</li></ol>
-<h2>Cómo hablar para que no termine en pelea</h2><ul><li>Hablen de <b>objetivos</b> ("quiero que podamos irnos de vacaciones en julio") antes que de culpas ("gastás mucho en delivery").</li>
+<h2>Cómo hablar para que no termine en pelea</h2><ul><li>Hablen de <b>objetivos</b> ("quiero que podamos irnos de vacaciones en julio") antes que de culpas ("gastas mucho en delivery").</li>
 <li>Pregunten qué significaba la plata en la casa de cada uno: el que creció con escasez suele necesitar más colchón.</li>
 <li>Prueben juntos los números en la calculadora de abajo: el debate deja de ser "vos contra mí" y pasa a ser "nosotros contra la planilla".</li>
 <li>No intenten resolver todo en una charla. Acuerden lo básico y pongan fecha para la próxima.</li></ul>
