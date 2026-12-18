@@ -44,7 +44,12 @@ CA = {D(2027, 1, 1): "New Year's Day", D(2027, 2, 15): "Family Day (AB, BC, NB, 
       D(2027, 9, 6): "Labour Day", D(2027, 9, 30): "Truth and Reconciliation Day (federal + some provinces)", D(2027, 10, 11): "Thanksgiving (not NS, NB, PE, NL)",
       D(2027, 11, 11): "Remembrance Day (not ON, QC, MB, NS)", D(2027, 12, 27): "Christmas Day (observed)", D(2027, 12, 28): "Boxing Day (observed; ON + federal)"}
 
-FERIADOS = {"mx": MX, "es": ESP, "co": CO, "cl": CL, "uk": UK, "ca": CA}
+PE = {D(2027, 1, 1): "Año Nuevo", D(2027, 3, 25): "Jueves Santo", D(2027, 3, 26): "Viernes Santo", D(2027, 5, 1): "Día del Trabajo",
+      D(2027, 6, 7): "Batalla de Arica y Día de la Bandera", D(2027, 6, 29): "San Pedro y San Pablo", D(2027, 7, 23): "Día de la Fuerza Aérea del Perú",
+      D(2027, 7, 28): "Fiestas Patrias", D(2027, 7, 29): "Fiestas Patrias", D(2027, 8, 6): "Batalla de Junín", D(2027, 8, 30): "Santa Rosa de Lima",
+      D(2027, 10, 8): "Combate de Angamos", D(2027, 11, 1): "Todos los Santos", D(2027, 12, 8): "Inmaculada Concepción",
+      D(2027, 12, 9): "Batalla de Ayacucho", D(2027, 12, 25): "Navidad"}
+FERIADOS = {"pe": PE, "mx": MX, "es": ESP, "co": CO, "cl": CL, "uk": UK, "ca": CA}
 
 
 def paginas():
@@ -117,6 +122,12 @@ def paginas():
              "Colombia tiene 18 festivos. Por la Ley Emiliani, muchos se trasladan al lunes siguiente, por eso 2027 tiene tantos puentes. Los que no se mueven son Año Nuevo, Jueves y Viernes Santo, 1 de mayo, 20 de julio, 7 de agosto, 8 y 25 de diciembre.",
              [Q("¿Cuántos puentes festivos hay en Colombia en 2027?", f"{len(finde_largos(CO))} fines de semana largos, casi todos de lunes festivo. La tabla de arriba los lista uno por uno."),
               Q("¿Por qué el Día de la Raza es el 18 de octubre?", "El 12 de octubre de 2027 cae martes y la Ley Emiliani lo traslada al lunes siguiente, el 18.")]),
+        pais("calendario-2027-peru-feriados", "cal_pe", "calendario 2027 con feriados perú para imprimir", "Perú", PE,
+             "calendario-2027-peru-feriados.pdf", "A4 horizontal", "feriado",
+             ("Feriados nacionales (gob.pe)", "https://www.gob.pe/feriados"),
+             "Feriados nacionales del Decreto Legislativo 713 y sus modificatorias (las leyes de 2022 y 2023 sumaron el 7 de junio, el 23 de julio, el 6 de agosto y el 9 de diciembre). En Perú los feriados no se trasladan: si caen en fin de semana, se pierden. Los «días no laborables» que el Ejecutivo decreta durante el año para el sector público no se incluyen porque se anuncian sobre la marcha.",
+             [Q("¿Fiestas Patrias 2027 dan fin de semana largo?", "Sí: el 28 y 29 de julio caen miércoles y jueves. Si el Gobierno declara no laborable el viernes 30, como hizo otros años, el feriado se estira hasta el domingo 1 de agosto."),
+              Q("¿Los días no laborables son obligatorios para privados?", "No. En el sector privado se aplican solo si el empleador lo acuerda, y las horas se suelen compensar.")]),
         pais("calendario-2027-chile-feriados", "cal_cl", "calendario 2027 chile con feriados para imprimir", "Chile", CL,
              "calendario-2027-chile-feriados.pdf", "Carta horizontal", "feriado",
              ("Feriados legales en Chile (gob.cl)", "https://www.feriados.cl/"),

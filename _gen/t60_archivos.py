@@ -352,7 +352,7 @@ def tanda2():
     F = {k: fer_iso(v) for k, v in B2.FERIADOS.items()}
     LL, A4L, H = "letter landscape", "A4 landscape", "190mm"
     for nom, key, tam, titulo in [("calendario-2027-mexico-festivos.pdf", "mx", LL, "México"), ("calendario-2027-espana-festivos.pdf", "es", A4L, "España"),
-                                  ("calendario-2027-colombia-festivos.pdf", "co", LL, "Colombia"), ("calendario-2027-chile-feriados.pdf", "cl", LL, "Chile")]:
+                                  ("calendario-2027-colombia-festivos.pdf", "co", LL, "Colombia"), ("calendario-2027-chile-feriados.pdf", "cl", LL, "Chile"), ("calendario-2027-peru-feriados.pdf", "pe", A4L, "Perú")]:
         pdf(nom, anual("es", F[key], f"Calendario <span class='k'>2027</span> · {titulo}") + mensuales("es", F[key]), tam, H, f"Calendario 2027 {titulo}")
     pdf("calendario-2027-semanas-numeradas.pdf", anual("es", {}, "Calendario <span class='k'>2027</span> · semanas numeradas", wk=True) + mensuales("es", {}, wk=True), A4L, H, "Calendario 2027 con semanas numeradas")
     pdf("2027-calendar-week-numbers.pdf", anual("en", {}, "<span class='k'>2027</span> Calendar · ISO week numbers", wk=True) + mensuales("en", {}, wk=True), LL, H, "2027 calendar with week numbers")
