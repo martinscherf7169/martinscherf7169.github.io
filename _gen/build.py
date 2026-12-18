@@ -809,6 +809,7 @@ def main():
     hechos += T60.construir(sys.modules[__name__])
     hechos += T62.construir(sys.modules[__name__])
     hechos += T64.construir(sys.modules[__name__])
+    hechos += __import__('t9').aplicar(sys.modules[__name__])  # T9: previews reales, qué incluye, demo gratis
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
               "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml"),
