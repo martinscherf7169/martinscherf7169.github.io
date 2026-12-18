@@ -1,0 +1,35 @@
+# Tukit (Planisheets)
+
+> Free calculators and printables plus low-cost Google Sheets / Excel templates for personal finance (budget, debt payoff, couples' shared expenses), meal planning, 2027 planners, and seller profit (Etsy, Amazon, Mercado Libre). Spanish (neutral, Latin America/Spain) at https://tukit.com.ar/ and English at https://tukit.com.ar/en/. Free tools need no signup; paid templates are one-time payments (USD 6–19) with a 7-day money-back guarantee.
+
+## Free tools (English)
+- [Debt Payoff Calculator: Snowball vs Avalanche](https://tukit.com.ar/en/tools/debt-payoff-calculator/): debt-free date and interest saved for each method.
+- [Split Expenses Couple Calculator](https://tukit.com.ar/en/tools/split-expenses-couple-calculator/): fair share of shared bills by income.
+- [50/30/20 Budget Calculator](https://tukit.com.ar/en/tools/50-30-20-budget-calculator/): needs, wants and savings from take-home pay.
+- [Savings Goal Calculator](https://tukit.com.ar/en/tools/savings-goal-calculator/): how much to save per month for a goal.
+- [Grocery List from Meal Plan](https://tukit.com.ar/en/tools/grocery-list-from-meal-plan/): weekly menu to grocery list by aisle.
+- [Etsy Fee Calculator](https://tukit.com.ar/en/tools/etsy-fee-calculator/), [Amazon Fee Calculator](https://tukit.com.ar/en/tools/amazon-fee-calculator/), [Mercado Libre Fee Calculator](https://tukit.com.ar/en/tools/mercado-libre-fee-calculator/): fees, profit and break-even price.
+- [Printable Calendar 2027](https://tukit.com.ar/en/tools/printable-calendar-2027/) and [Printable Habit Tracker 2027](https://tukit.com.ar/en/tools/printable-habit-tracker/): free PDFs.
+
+## Herramientas gratis (español)
+- [Calculadora para salir de deudas](https://tukit.com.ar/herramientas/calculadora-salir-de-deudas/): bola de nieve vs avalancha.
+- [Calculadora de gastos en pareja](https://tukit.com.ar/herramientas/calculadora-gastos-en-pareja/): cuánto pone cada uno según ingresos.
+- [Calculadora regla 50/30/20](https://tukit.com.ar/herramientas/calculadora-regla-50-30-20/)
+- [Calculadora de costos de Mercado Libre por país](https://tukit.com.ar/herramientas/calculadora-costos-mercado-libre/)
+- [Lista de compras desde el menú semanal](https://tukit.com.ar/herramientas/lista-de-compras-desde-menu/)
+- [Calendario 2027 para imprimir con feriados por país](https://tukit.com.ar/herramientas/calendario-2027-para-imprimir/)
+
+## Templates (paid)
+- [Money Reset 2027 bundle](https://tukit.com.ar/en/money-reset-2027/): Debt Payoff Planner + budget spreadsheet, USD 19.
+- [Debt Payoff Planner 2027](https://tukit.com.ar/en/debt-payoff-planner-2027/): snowball vs avalanche spreadsheet for up to 10 debts, USD 9.
+- [Meal Planner 2027](https://tukit.com.ar/en/meal-planner-2027/): weekly menu with automatic grocery list (Spanish labels), USD 6.
+- [2027 Printable Planner PDF](https://tukit.com.ar/en/2027-planners/printable-planner-2027/): A4 and US Letter, yearly/monthly/weekly.
+- [Plantilla de presupuesto personal 2027](https://tukit.com.ar/plantilla-presupuesto-personal/): Excel y Google Sheets, USD 7.
+- [Plan para salir de deudas 2027](https://tukit.com.ar/plan-para-salir-de-deudas-2027/): planilla bola de nieve, USD 7.
+- [Finanzas en pareja 2027](https://tukit.com.ar/plantilla-presupuesto-de-pareja-excel/): presupuesto de pareja, USD 6.
+- [Planificador de comidas 2027](https://tukit.com.ar/planificador-de-comidas-2027/): menú semanal y lista de compras, USD 6.
+- [Planner 2027 PDF en español](https://tukit.com.ar/planner-2027/): para imprimir y digital, USD 6.
+- [Calculadora de rentabilidad Mercado Libre México 2027](https://tukit.com.ar/planilla-rentabilidad-mercado-libre/): Excel, USD 9.
+
+## Optional
+- [All English tools](https://tukit.com.ar/en/tools/), [Herramientas en español](https://tukit.com.ar/herramientas/), [Sitemap](https://tukit.com.ar/sitemap.xml)
