@@ -308,7 +308,7 @@ def construir(B):
             if p["rec"] == "calc":
                 cta = f'<a class="btn big" href="#calc">{T.TXT[lang]["cta_tool"]} <span class="arr">↓</span></a>'
                 recurso = f'<section class="tool-sec" id="calc"><div class="wrap"><h2 class="center">{T.TXT[lang]["cta_tool"]}</h2>{T.tool_html(lang)}</div></section>'
-                js = '<script src="/assets/pareja.js?v=1" defer></script>'
+                js = '<script src="/assets/pareja.js?v=2" defer></script>'
             else:
                 fn, nom = ARCH[p["rec"]][lang]
                 furl = "/descargas/" + fn

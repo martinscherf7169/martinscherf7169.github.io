@@ -59,7 +59,9 @@
   }
   window.T36simular = simular;
 
+  function withPro(cb){if(window.TukitPro)return cb(window.TukitPro);var s=document.createElement("script");s.src="/assets/pro.js?v=1";s.onload=function(){cb(window.TukitPro)};document.head.appendChild(s)}
   function bola(box) {
+    withPro(function (P) { P.bar(box, "deudas", [[es ? "+ Agregar otra deuda" : "+ Add another debt", "deudas"], [es ? "Exportar plan (Excel / PDF)" : "Export plan (Excel / PDF)", "export"]]); });
     var go = function () {
       var ds = [];
       box.querySelectorAll("tr[data-debt]").forEach(function (tr) {

@@ -1,5 +1,6 @@
 /* T64: lista de compras desde el menú (ES/EN). Datos en <script type=application/json id=cm-data>. */
 (function () {
+  function withPro(cb){if(window.TukitPro)return cb(window.TukitPro);var s=document.createElement("script");s.src="/assets/pro.js?v=1";s.onload=function(){cb(window.TukitPro)};document.head.appendChild(s)}
   var box = document.querySelector('[data-comidas]'); if (!box) return;
   var D = JSON.parse(document.getElementById('cm-data').textContent), es = box.dataset.lang === 'es', li = es ? 0 : 1;
   var f = box.querySelector('form'), out = box.querySelector('[data-o=lista]'), tot = box.querySelector('[data-o=tot]'), txt = box.querySelector('[data-o=txt]');
@@ -36,5 +37,6 @@
   f.addEventListener('input', calc);
   box.querySelector('[data-copy]').addEventListener('click', function (e) { txt.select(); (navigator.clipboard ? navigator.clipboard.writeText(txt.value) : Promise.resolve(document.execCommand('copy'))); e.target.textContent = es ? '¡Copiada!' : 'Copied!'; });
   box.querySelector('[data-clear]').addEventListener('click', function () { f.querySelectorAll('[data-i]').forEach(function (el) { el.value = 0; }); calc(); });
+  withPro(function (P) { P.bar(box, 'comidas', [[es ? 'Guardar este menú' : 'Save this menu', 'guardar'], [es ? 'Exportar (Excel / PDF)' : 'Export (Excel / PDF)', 'export']]); });
   calc();
 })();

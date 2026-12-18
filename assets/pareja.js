@@ -1,5 +1,6 @@
 /* T62: calculadora de gastos en pareja (ES/EN). Todo en el navegador. */
 (function(){
+function withPro(cb){if(window.TukitPro)return cb(window.TukitPro);var s=document.createElement("script");s.src="/assets/pro.js?v=1";s.onload=function(){cb(window.TukitPro)};document.head.appendChild(s)}
 document.querySelectorAll("[data-pareja]").forEach(function(root){
   var es=root.dataset.lang==="es", f=root.querySelector("form"), box=root.querySelector("[data-gastos]");
   var nf=new Intl.NumberFormat(es?"es-AR":"en-US",{maximumFractionDigits:0});
@@ -41,6 +42,7 @@ document.querySelectorAll("[data-pareja]").forEach(function(root){
   root.querySelector("[data-add]").addEventListener("click",function(){fila("","").children[0].focus();calc()});
   root.querySelector("[data-copy]").addEventListener("click",function(e){var b=e.target,ta=o("txt");
     (navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).catch(function(){ta.select();document.execCommand("copy")}).then(function(){b.textContent=es?"¡Copiado!":"Copied!"})});
+  withPro(function(P){P.bar(root,"pareja",[[es?"Exportar acuerdo (PDF / Excel)":"Export agreement (PDF / Excel)","export"]])});
   calc();
 });
 })();

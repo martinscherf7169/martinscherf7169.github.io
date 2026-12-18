@@ -16,7 +16,7 @@ LAND = {"es": "/planificador-de-comidas-2027/", "en": "/en/meal-planner-2027/"}
 FREE = {"es": "/planificador-cena-de-navidad-y-ano-nuevo/", "en": "/en/christmas-dinner-planner-printable/"}
 PDF = {"es": "/descargas/planificador-cena-navidad-ano-nuevo.pdf", "en": "/descargas/christmas-dinner-planner-printable.pdf"}
 OG = "og-presupuesto.jpg"
-JS = '<script src="/assets/comidas.js?v=1" defer></script>'
+JS = '<script src="/assets/comidas.js?v=2" defer></script>'
 L = lambda lang, a, b: a if lang == "es" else b
 
 CSS = """<style>[data-comidas] .cm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 14px}

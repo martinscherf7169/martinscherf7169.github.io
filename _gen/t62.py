@@ -173,7 +173,7 @@ def construir(B):
 <section class="tool-sec"><div class="wrap">{tool_html(lang)}</div></section>
 <section><div class="wrap">{producto_box(lang, 'tool-pareja-medio')}</div></section>
 <section><div class="wrap"><article class="art" style="padding-top:0">{x['t_body']}<h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(x['faq'])}</div>{T62B.relacionados(lang, 'tool')}</article></div></section></main>"""
-        h += B.footer(lang) + '<script src="/assets/pareja.js?v=1" defer></script>'
+        h += B.footer(lang) + '<script src="/assets/pareja.js?v=2" defer></script>'
         B.URLS.append((path, "0.9", dict(TOOL)))
         hechos.append(B.write(path, h))
         # ---- landing SEO
@@ -193,7 +193,7 @@ def construir(B):
 <section><div class="wrap"><div class="center"><div class="kicker">{x['rel']}</div><h2>{x['buy_h']}</h2><p>{x['buy_p']}</p></div>{producto_box(lang, 'lp-pareja-medio')}</div></section>
 <section class="alt"><div class="wrap"><h2 class="center">{U['k_faq']}</h2><div class="faq">{B.faq_html(lf)}</div>
 <p class="center" style="margin-top:20px">{buy(lang, 'lp-pareja-final')}</p><p class="center" style="margin-top:12px"><a class="btn ghost" href="{TOOL[lang]}">{x['cta_tool']} →</a></p><article class="art">{T62B.relacionados(lang, 'land')}</article></div></section></main>"""
-        h += B.footer(lang, T1.sticky(lang, buy(lang, 'lp-pareja-sticky', PRECIO, 'btn'), PROD[lang])) + '<script src="/assets/pareja.js?v=1" defer></script>'
+        h += B.footer(lang, T1.sticky(lang, buy(lang, 'lp-pareja-sticky', PRECIO, 'btn'), PROD[lang])) + '<script src="/assets/pareja.js?v=2" defer></script>'
         B.URLS.append((path, "0.9", dict(LAND)))
         hechos.append(B.write(path, h))
     return hechos + T62B.construir(B)
