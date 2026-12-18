@@ -644,3 +644,6 @@ LANDINGS["deudas"] = dict(
     sticky="Plan para salir de deudas 2027", tools=["b503020"],
 )
 DEMO.update({"debt": None, "moneyreset": None, "deudas": None})
+# T1 (conversión): pago y entrega, las dudas que frenan la compra
+LANDINGS["deudas"]["faq"].insert(-1, ("¿Cómo se paga y cómo recibo el archivo?", "Pago único con tarjeta de débito o crédito en el checkout seguro de Impultienda. Al confirmarse el pago te llega un email con el enlace de descarga (Google Drive); si no lo ves, revisa spam o promociones. Si no te sirve, tienes garantía de 7 días."))
+LANDINGS["debt"]["faq"].insert(-1, ("How do I pay and get the file?", "One-time payment by debit or credit card in Impultienda's secure checkout. Once your payment goes through, you get an email with the download link (Google Drive); if you don't see it, check spam or promotions. If it doesn't work for you, there's a 7-day money-back guarantee."))

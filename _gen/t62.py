@@ -3,12 +3,16 @@
 Llamado desde build.py: T62.construir(build)."""
 import html
 
+import t1conv as T1
+
 E = html.escape
 CHECKOUT = "https://planillas-agendas-ar.impultienda.ar/checkout/finanzas-en-pareja-2027"
 PRECIO = "USD 6"
 TOOL = {"es": "/herramientas/calculadora-gastos-en-pareja/", "en": "/en/tools/split-expenses-couple-calculator/"}
 LAND = {"es": "/como-dividir-gastos-en-pareja/", "en": "/en/how-to-split-finances-as-a-couple/"}
 PROD = {"es": "Finanzas en pareja 2027", "en": "Couple Finances 2027"}
+FORMATO = ("Planilla .xlsx (vacía y de ejemplo) + PDF imprimible, en español e inglés. Funciona en Excel 2010 o posterior, Google Sheets y LibreOffice, sin macros; en Google Sheets la pueden compartir y usar desde el celular.",
+           "An .xlsx spreadsheet (blank and filled-in example) + a printable PDF, in English and Spanish. Works in Excel 2010 or later, Google Sheets and LibreOffice, no macros; in Google Sheets you can share it and use it on your phones.")
 
 
 def buy(lang, pag, texto=None, cls="btn big"):
@@ -139,7 +143,7 @@ def producto_box(lang, pag):
     x = TXT[lang]
     li = "".join(f"<li>{i}</li>" for i in x["p_items"])
     return f"""<div class="final rv t-fin" style="text-align:left"><h2>{x['p_nombre']}</h2><p>{x['p_sub']}</p><ul>{li}</ul>
-<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PRECIO}</b></div></div></div>"""
+<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PRECIO}</b></div></div>{T1.confianza(lang)}</div>"""
 
 
 def card(lang):
@@ -179,7 +183,8 @@ def construir(B):
                B.crumbs_ld([(B.MARCA, home), (x["l_h1"], path)])]
         h = B.head(lang, x["l_title"], x["l_desc"], path, "og-presupuesto.jpg", "t-fin", sch, dict(LAND), tools_css=True) + CSS
         h += B.header(lang, dict(LAND))
-        lf = x["faq_l"]
+        lf = [q for q in x["faq_l"] if not q[0].startswith(("¿Cómo recibo", "How do I get", "¿Tiene reembolso", "Is there a refund"))]
+        lf += T1.faq_compra(lang, PRECIO, *FORMATO)
         h += f"""<main><section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap" style="grid-template-columns:1fr">
 <div><div class="crumbs"><a href="{home}">{U['home_name']}</a></div><h1>{x['l_h1']}</h1><p class="lead">{x['l_lead']}</p>
 <ul class="chips">{''.join(f'<li>{c}</li>' for c in x['chips'])}</ul><div class="cta-row"><a class="btn big" href="#calc">{x['cta_tool']} <span class="arr">↓</span></a>{buy(lang, 'lp-pareja-hero', None, 'btn ghost')}</div></div></div></section>
@@ -187,8 +192,8 @@ def construir(B):
 <section class="tool-sec" id="calc"><div class="wrap"><h2 class="center">{x['cta_tool']}</h2>{tool_html(lang)}</div></section>
 <section><div class="wrap"><div class="center"><div class="kicker">{x['rel']}</div><h2>{x['buy_h']}</h2><p>{x['buy_p']}</p></div>{producto_box(lang, 'lp-pareja-medio')}</div></section>
 <section class="alt"><div class="wrap"><h2 class="center">{U['k_faq']}</h2><div class="faq">{B.faq_html(lf)}</div>
-<p class="center" style="margin-top:20px"><a class="btn ghost" href="{TOOL[lang]}">{x['cta_tool']} →</a></p><article class="art">{T62B.relacionados(lang, 'land')}</article></div></section></main>"""
-        h += B.footer(lang) + '<script src="/assets/pareja.js?v=1" defer></script>'
+<p class="center" style="margin-top:20px">{buy(lang, 'lp-pareja-final')}</p><p class="center" style="margin-top:12px"><a class="btn ghost" href="{TOOL[lang]}">{x['cta_tool']} →</a></p><article class="art">{T62B.relacionados(lang, 'land')}</article></div></section></main>"""
+        h += B.footer(lang, T1.sticky(lang, buy(lang, 'lp-pareja-sticky', PRECIO, 'btn'), PROD[lang])) + '<script src="/assets/pareja.js?v=1" defer></script>'
         B.URLS.append((path, "0.9", dict(LAND)))
         hechos.append(B.write(path, h))
     return hechos + T62B.construir(B)

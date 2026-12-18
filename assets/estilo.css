@@ -262,3 +262,7 @@ footer .fh{color:var(--fg);margin:0 0 8px;font-size:.95rem;font-weight:600}
 @media(max-width:760px){.top .lang{margin-left:auto}}
 
 .art code{overflow-wrap:anywhere}
+/* T1 conversión: línea de confianza legible sobre fondos oscuros y botones que no desbordan en móvil */
+.t1-conf a{color:inherit;text-decoration:underline;font-weight:600}
+.hero .t1-conf,.final .t1-conf{color:inherit;opacity:.92}
+@media(max-width:760px){.final .cta-row .btn,.hero .cta-row .btn{white-space:normal;max-width:100%;text-align:center;justify-content:center}}

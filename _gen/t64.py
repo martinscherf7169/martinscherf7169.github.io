@@ -3,6 +3,8 @@ freebie 'planificador de cena de Navidad y Año Nuevo' (PDF en /descargas, hecho
 Datos: _gen/t64_datos.json (t64_archivos.py). JS: assets/comidas.js. Llamado desde build.py: T64.construir(build)."""
 import html, json, os
 
+import t1conv as T1
+
 E = html.escape
 AQUI = os.path.dirname(os.path.abspath(__file__))
 D = json.load(open(os.path.join(AQUI, "t64_datos.json")))
@@ -81,7 +83,7 @@ def producto_box(lang, pag):
     x = PROD[lang]
     li = "".join(f"<li>{i}</li>" for i in x["items"])
     return f"""<div class="final rv t-fin" style="text-align:left"><h2>{x['nombre']}</h2><p>{x['sub']}</p><ul>{li}</ul>
-<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PRECIO}</b></div></div></div>"""
+<div class="cta-row">{buy(lang, pag)}<div class="price"><b>{PRECIO}</b></div></div>{T1.confianza(lang)}</div>"""
 
 
 def card(lang):
@@ -201,7 +203,7 @@ def relacionados(lang, actual):
     return f"<h2>{h}</h2><ul>" + "".join(f'<li><a href="{u}">{E(t)}</a></li>' for u, t in links if u != actual) + "</ul>"
 
 
-def _page(B, lang, alt, path, title, desc, h1, lead, cta, cuerpo_html, recurso, faq, sch_extra, pag, og_type="website", tool_bc=False):
+def _page(B, lang, alt, path, title, desc, h1, lead, cta, cuerpo_html, recurso, faq, sch_extra, pag, og_type="website", tool_bc=False, producto=False):
     home = "/" if lang == "es" else "/en/"
     U = B.I.UI[lang]
     bc = [(B.MARCA, home)] + ([(U["tools_name"], U["tools_path"])] if tool_bc else []) + [(h1, path)]
@@ -210,12 +212,12 @@ def _page(B, lang, alt, path, title, desc, h1, lead, cta, cuerpo_html, recurso, 
     cr = f'<a href="{home}">{U["home_name"]}</a>' + (f' › <a href="{U["tools_path"]}">{U["tools_name"]}</a>' if tool_bc else "")
     x = PROD[lang]
     h += f"""<main><section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap" style="grid-template-columns:1fr">
-<div><div class="crumbs">{cr}</div><h1>{E(h1)}</h1><p class="lead">{lead}</p><div class="cta-row">{cta}{buy(lang, pag + '-hero', None, 'btn ghost')}</div></div></div></section>
+<div><div class="crumbs">{cr}</div><h1>{E(h1)}</h1><p class="lead">{lead}</p><div class="cta-row">{cta}{'' if producto else buy(lang, pag + '-hero', None, 'btn ghost')}</div>{T1.confianza(lang) if producto else ''}</div></div></section>
 {f'<section><div class="wrap"><article class="art">{cuerpo_html}</article></div></section>' if cuerpo_html else ''}
 {recurso}
 <section><div class="wrap"><div class="center"><h2>{x['buy_h']}</h2><p>{x['buy_p']}</p></div>{producto_box(lang, pag + '-medio')}</div></section>
-<section class="alt"><div class="wrap"><article class="art"><h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(faq)}</div>{relacionados(lang, path)}</article></div></section></main>"""
-    h += B.footer(lang) + JS
+<section class="alt"><div class="wrap"><article class="art"><h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(faq)}</div>{f'<p class="center" style="margin-top:20px">{buy(lang, pag + "-final")}</p>' if producto else ''}{relacionados(lang, path)}</article></div></section></main>"""
+    h += B.footer(lang, T1.sticky(lang, buy(lang, pag + '-sticky', PRECIO, 'btn'), x['nombre']) if producto else '') + JS
     return B.write(path, h)
 
 
@@ -250,9 +252,9 @@ def construir(B):
         prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": PROD[lang]["nombre"], "description": PROD[lang]["buy_p"], "image": B.SITE + "/img/" + OG,
                    "brand": {"@type": "Brand", "name": B.MARCA}, "offers": {"@type": "Offer", "price": "6.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": B.SITE + LAND[lang]}}
         lfaq = [(L(lang, "¿Funciona en Google Sheets?", "Does it work in Google Sheets?"), L(lang, "Sí: Excel, Google Sheets y LibreOffice, sin macros.", "Yes: Excel, Google Sheets and LibreOffice, no macros.")),
-                (L(lang, "¿Cómo lo recibo?", "How do I get it?"), L(lang, "Después del pago te llega el enlace de descarga al email: planillas y PDF en español e inglés.", "Right after payment you get a download link by email: spreadsheets and PDFs in English and Spanish.")),
                 (L(lang, "¿Sirve para dieta o para bajar de peso?", "Is it a diet plan?"), L(lang, "Es una herramienta de organización: tú eliges las comidas. Trae un seguimiento de peso, agua y hábitos, pero no es un plan nutricional.", "It's an organizing tool: you choose the meals. It includes a weight, water and habit tracker, but it isn't a nutrition plan.")),
-                (L(lang, "¿Tiene reembolso?", "Is there a refund?"), L(lang, "Sí, 7 días. Responde el email de tu compra.", "Yes, 7 days. Reply to your purchase email."))]
+] + T1.faq_compra(lang, PRECIO, "Planilla .xlsx + PDF imprimible, en español e inglés. Funciona en Excel 2010 o posterior, Google Sheets y LibreOffice, sin macros; la lista de compras se puede abrir en el celular.",
+                                  "An .xlsx spreadsheet + a printable PDF, in English and Spanish. Works in Excel 2010 or later, Google Sheets and LibreOffice, no macros; you can open the grocery list on your phone.")
         cuerpo = L(lang, """<h2>Qué resuelve</h2><p>Planificar el menú es fácil; lo que cansa es pasar el menú a una lista de compras, sumar cantidades para toda la familia y adivinar cuánto vas a gastar. El planificador lo hace solo: eliges las comidas de cada día de una lista desplegable y la hoja <b>Lista de compras</b> suma los ingredientes de la semana, los ordena por categoría del súper y calcula el costo.</p>
 <h2>Cómo se usa</h2><ol><li>Pon cuántos son en casa y tus precios (vienen precios de referencia).</li><li>Elige las comidas en el menú de la semana 1 a 4.</li><li>Elige la semana e imprime o pasa al celular la lista de compras.</li><li>Anota lo que gastaste y compara con el presupuesto.</li></ol>""",
                    """<h2>What it solves</h2><p>Planning a menu is easy; the tiring part is turning it into a grocery list, scaling amounts for the whole household and guessing what you'll spend. The planner does it for you: pick each day's meals from a dropdown and the <b>Grocery list</b> sheet adds up the week's ingredients, sorts them by aisle and works out the cost.</p>
@@ -262,7 +264,7 @@ def construir(B):
                               "Meal Planner 2027 for Excel and Google Sheets: 4-week menu, automatic grocery list by aisle, grocery budget, habit tracker and 40 meals. Printable PDF included."),
                             L(lang, "Planificador de comidas 2027", "Meal Planner 2027"),
                             L(lang, "Menú semanal, lista de compras que se arma sola y presupuesto del súper, en una planilla para Excel y Google Sheets + PDF para la heladera.", "Weekly menu, a grocery list that builds itself and a grocery budget, in one spreadsheet for Excel and Google Sheets + a PDF for the fridge."),
-                            buy(lang, "lp-comidas-top"), cuerpo + producto_box(lang, "lp-comidas-inicio"), recurso_calc, lfaq, [prod_ld], "lp-comidas"))
+                            buy(lang, "lp-comidas-top") + cta_calc.replace('btn big', 'btn ghost'), cuerpo + producto_box(lang, "lp-comidas-inicio"), recurso_calc, lfaq, [prod_ld], "lp-comidas", producto=True))
         B.URLS.append((LAND[lang], "0.9", dict(LAND)))
         # ---- freebie navidad
         ffaq = [(L(lang, "¿Es gratis?", "Is it free?"), L(lang, "Sí, sin registro, para uso personal.", "Yes, no sign-up, for personal use.")),

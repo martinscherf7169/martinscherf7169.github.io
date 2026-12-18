@@ -240,7 +240,7 @@ def footer(lang, extra="", tools_js=False):
 
 
 def sticky(k, pagina, texto):
-    url_btn = btn(k, pagina + "-sticky", f"USD {P[k]['precio']} →", "btn")
+    url_btn = btn(k, pagina + "-sticky", f"USD {P[k]['precio']}", "btn")
     return f'<div class="sticky"><span>{E(texto)}</span>{url_btn}</div>'
 
 
