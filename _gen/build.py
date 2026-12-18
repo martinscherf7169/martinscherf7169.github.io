@@ -833,6 +833,7 @@ def main():
     sitemap()
     notfound()
     enlaces()
+    __import__("t77").aplicar(RAIZ)  # T77: línea de compra temprana
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
     sin = [k for k, (u, _) in CHECKOUTS.items() if not u and k != "kit"]
