@@ -176,7 +176,7 @@ def xlsx(nombre, hojas):
     def celda(ref, v):
         st = 0
         if isinstance(v, tuple):
-            st = {"b": 1, "m": 2, "mb": 3, "h": 4}[v[0]]
+            st = {"b": 1, "m": 2, "mb": 3, "h": 4, "d": 5}[v[0]]
             v = v[1]
         if v is None or v == "":
             return f'<c r="{ref}" s="{st}"/>' if st else ""
@@ -198,7 +198,7 @@ def xlsx(nombre, hojas):
     z.writestr("xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00"/></numFmts>'
                '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'
                '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF18203A"/></patternFill></fill></fills>'
-               '<borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" applyNumberFormat="1" applyFont="1"/><xf fontId="2" fillId="2" applyFont="1" applyFill="1"/></cellXfs></styleSheet>')
+               '<borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" applyNumberFormat="1" applyFont="1"/><xf fontId="2" fillId="2" applyFont="1" applyFill="1"/><xf numFmtId="14" applyNumberFormat="1"/></cellXfs></styleSheet>')
     for i, (_, filas, anchos) in enumerate(hojas):
         cols = "<cols>" + "".join(f'<col min="{j+1}" max="{j+1}" width="{w}" customWidth="1"/>' for j, w in enumerate(anchos)) + "</cols>"
         rows = "".join(f'<row r="{r+1}">' + "".join(celda(f"{col(c)}{r+1}", v) for c, v in enumerate(f)) + "</row>" for r, f in enumerate(filas))

@@ -215,20 +215,20 @@ def path(p):
     return ("/" if p["lang"] == "es" else "/en/") + p["slug"] + "/"
 
 
-def relacionados(p):
+def relacionados(p, P=P):
     li = "".join(f'<li><a href="{path(o)}">{E(o["h1"])}</a></li>' for o in P if o["lang"] == p["lang"] and o is not p)
     t = "Más plantillas y calculadoras gratis" if p["lang"] == "es" else "More free templates and calculators"
     nom, url = HUB[p["lang"]]
     return f'<h2>{t}</h2><ul>{li}<li><a href="{url}">{nom}</a></li></ul>'
 
 
-def bloque_hub(lang):
-    t = "Presupuesto, ahorro y deudas: plantillas gratis" if lang == "es" else "Budget, savings & debt: free templates"
+def bloque_hub(lang, P=P, tag="t78", t=None):
+    t = (t or {"es": "Presupuesto, ahorro y deudas: plantillas gratis", "en": "Budget, savings & debt: free templates"})[lang]
     li = "".join(f'<li><a href="{path(p)}">{E(p["h1"])}</a></li>' for p in P if p["lang"] == lang)
-    return f'<section class="alt" data-t78><div class="wrap"><h2 class="center">{t}</h2><ul>{li}</ul></div></section>'
+    return f'<section class="alt" data-{tag}><div class="wrap"><h2 class="center">{t}</h2><ul>{li}</ul></div></section>'
 
 
-def construir(B):
+def construir(B, P=P, tag="t78", CALC=CALC, CALC_JS=CALC_JS, titulo_hub=None):
     hechos = []
     for p in P:
         lang, es, pth = p["lang"], p["lang"] == "es", path(p)
@@ -250,8 +250,8 @@ def construir(B):
             sch.append({"@context": "https://schema.org", "@type": "DigitalDocument", "name": nom, "description": p["desc"], "inLanguage": lang, "url": B.SITE + furl,
                         "encodingFormat": mime, "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": B.MARCA, "url": B.SITE + "/"}})
             ext = fn.rsplit(".", 1)[1]
-            cta = f'<a class="btn big" href="{furl}" download data-dl="t78-{p["slug"]}">{"Descargar gratis" if es else "Download free"} (.{ext}) <span class="arr">↓</span></a>'
-            nota = ("Sin registro · Excel, Google Sheets y LibreOffice · cualquier moneda" if es else "No sign-up · Excel, Google Sheets & LibreOffice · any currency") if ext == "xlsx" \
+            cta = f'<a class="btn big" href="{furl}" download data-dl="{tag}-{p["slug"]}">{"Descargar gratis" if es else "Download free"} (.{ext}) <span class="arr">↓</span></a>'
+            nota = p.get("nota") or ("Sin registro · Excel, Google Sheets y LibreOffice · cualquier moneda" if es else "No sign-up · Excel, Google Sheets & LibreOffice · any currency") if ext == "xlsx" \
                 else "No sign-up · US Letter / A4 · 13 pages"
             recurso = f'<section class="alt" id="descarga"><div class="wrap center"><h2>{E(nom)}</h2><p class="sub">{nota}</p><p>{cta}</p></div></section>'
             js = ""
@@ -265,7 +265,7 @@ def construir(B):
 <div class="cta-row">{cta}</div><p style="margin-top:12px;font-size:.85rem;opacity:.8">{upd}</p></div></div></section>
 {recurso}
 <section><div class="wrap"><article class="art">{p['cuerpo']}</article></div></section>
-<section class="alt"><div class="wrap"><article class="art"><h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(p['faq'])}</div>{compra}{relacionados(p)}</article></div></section></main>"""
+<section class="alt"><div class="wrap"><article class="art"><h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(p['faq'])}</div>{compra}{relacionados(p, P)}</article></div></section></main>"""
         h += B.footer(lang) + js
         B.URLS.append((pth, "0.8", alt))
         hechos.append(B.write(pth, h))
@@ -273,7 +273,7 @@ def construir(B):
     for lang in ("es", "en"):
         f = os.path.join(B.RAIZ, HUB[lang][1].strip("/"), "index.html")
         s = open(f, encoding="utf-8").read()
-        if "data-t78" not in s:
-            s = s.replace("</main>", bloque_hub(lang) + "</main>", 1)
+        if f"data-{tag}" not in s:
+            s = s.replace("</main>", bloque_hub(lang, P, tag, titulo_hub) + "</main>", 1)
             open(f, "w", encoding="utf-8").write(s)
     return hechos
