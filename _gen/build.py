@@ -763,6 +763,17 @@ def notfound():
     h = head("es", "Página no encontrada | " + MARCA, "La página que buscas no existe.", "/404.html", P["presupuesto"]["og"], robots="noindex")
     h += header("es") + f"""<main><section><div class="wrap center"><h1>{U['no_encontrada']}</h1><p class="sub">{U['no_encontrada_p']}</p>
 <a class="btn big" href="/">{U['ir_inicio']}</a> <a class="btn ghost" href="/en/">English</a></div></section></main>""" + footer("es")
+    # T60: sin canonical (GoatCounter lo usaba y perdía la URL rota); registrar la ruta real
+    # y redirigir solo si la URL normalizada coincide con una página; si no, sugerir parecidas.
+    h = re.sub(r'<link rel="canonical"[^>]*>\n?', "", h)
+    rutas = json.dumps(sorted({u for u, _, _ in URLS}))
+    js = """<script>(function(){var R=%s,p=location.pathname,q=decodeURIComponent(p).toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
+.replace(/index\\.html?$|\\.html?$/,"").replace(/[^a-z0-9\\/-]+/g,"-").replace(/\\/+/g,"/").replace(/[-.]+(\\/|$)/g,"$1");if(q.slice(-1)!="/")q+="/";
+window.goatcounter={path:"404"+p+location.search,title:"404 "+document.referrer};
+if(R.indexOf(q)>=0&&q!=p){location.replace(q+location.search+location.hash);return}
+var t=q.split(/[\\/-]/).filter(Boolean);document.addEventListener("DOMContentLoaded",function(){var s=R.map(function(r){var n=0;t.forEach(function(w){if(w.length>1&&r.indexOf(w)>=0)n+=w.length});return[n,r]}).filter(function(x){return x[0]>3}).sort(function(a,b){return b[0]-a[0]}).slice(0,5);
+if(!s.length)return;var u=document.createElement("ul");u.className="sub";s.forEach(function(x){var li=document.createElement("li"),a=document.createElement("a");a.href=x[1];a.textContent="tukit.com.ar"+x[1];li.appendChild(a);u.appendChild(li)});var w=document.querySelector("main .wrap");w&&w.appendChild(u)})})()</script>""" % rutas
+    h = h.replace('<script data-goatcounter', js + '<script data-goatcounter', 1)
     open(os.path.join(RAIZ, "404.html"), "w").write(h)
 
 
