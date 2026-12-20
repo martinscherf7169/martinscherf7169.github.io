@@ -27,6 +27,7 @@ import t62 as T62  # noqa: E402  (T62: finanzas en pareja)
 import t64 as T64  # noqa: E402  (T64: planificador de comidas)
 import t78 as T78  # noqa: E402  (T78: tanda SEO 3, long tail)
 import t79 as T79  # noqa: E402  (T79: tanda SEO 4, long tail)
+import t80 as T80  # noqa: E402  (T80: tanda SEO 5, Año Nuevo / enero)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
 except ImportError:
@@ -826,6 +827,7 @@ def main():
     hechos += T64.construir(sys.modules[__name__])
     hechos += T78.construir(sys.modules[__name__])
     hechos += T79.construir(sys.modules[__name__])
+    hechos += T80.construir(sys.modules[__name__])
     hechos += __import__('t9').aplicar(sys.modules[__name__])  # T9: previews reales, qué incluye, demo gratis
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),

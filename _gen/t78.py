@@ -235,11 +235,11 @@ def construir(B, P=P, tag="t78", CALC=CALC, CALC_JS=CALC_JS, titulo_hub=None):
         home, U = ("/" if es else "/en/"), B.I.UI[lang]
         hub = HUB[lang]
         sch = [{"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["desc"], "inLanguage": lang,
-                "image": [B.SITE + "/img/og-presupuesto.jpg"], "datePublished": FECHA, "dateModified": FECHA,
+                "image": [B.SITE + "/img/og-presupuesto.jpg"], "datePublished": p.get("fecha", FECHA), "dateModified": p.get("fecha", FECHA),
                 "author": {"@type": "Organization", "name": B.MARCA}, "publisher": {"@type": "Organization", "name": B.MARCA, "logo": {"@type": "ImageObject", "url": B.SITE + "/favicon.svg"}},
                 "mainEntityOfPage": B.SITE + pth}, B.faq_ld(p["faq"]), B.crumbs_ld([(B.MARCA, home), hub, (p["h1"], pth)])]
         if p.get("calc"):
-            cta = f'<a class="btn big" href="#calc-fe">{"Calcular mi fondo" if es else "Calculate my fund"} <span class="arr">↓</span></a>'
+            cta = f'<a class="btn big" href="#calc-fe">{p.get("cta_calc") or ("Calcular mi fondo" if es else "Calculate my fund")} <span class="arr">↓</span></a>'
             recurso = f'<section class="tool-sec" id="calc"><div class="wrap">{CALC[lang]}</div></section>'
             js = CALC_JS
             sch.append({"@context": "https://schema.org", "@type": "WebApplication", "name": p["h1"], "applicationCategory": "FinanceApplication", "operatingSystem": "Any",
@@ -252,13 +252,13 @@ def construir(B, P=P, tag="t78", CALC=CALC, CALC_JS=CALC_JS, titulo_hub=None):
             ext = fn.rsplit(".", 1)[1]
             cta = f'<a class="btn big" href="{furl}" download data-dl="{tag}-{p["slug"]}">{"Descargar gratis" if es else "Download free"} (.{ext}) <span class="arr">↓</span></a>'
             nota = p.get("nota") or ("Sin registro · Excel, Google Sheets y LibreOffice · cualquier moneda" if es else "No sign-up · Excel, Google Sheets & LibreOffice · any currency") if ext == "xlsx" \
-                else "No sign-up · US Letter / A4 · 13 pages"
+                else (p.get("nota") or "No sign-up · US Letter / A4 · 13 pages")
             recurso = f'<section class="alt" id="descarga"><div class="wrap center"><h2>{E(nom)}</h2><p class="sub">{nota}</p><p>{cta}</p></div></section>'
             js = ""
         alt = {lang: pth}
         h = B.head(lang, p["title"], p["desc"], pth, "og-presupuesto.jpg", "t-fin", sch, alt, og_type="article", tools_css=True)
         h += B.header(lang, alt)
-        upd = "Actualizado el 18 de diciembre de 2026" if es else "Updated December 18, 2026"
+        upd = p.get("upd") or ("Actualizado el 18 de diciembre de 2026" if es else "Updated December 18, 2026")
         compra = t77.linea(p["prod"], lang)
         h += f"""<main><section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap" style="grid-template-columns:1fr">
 <div><div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{hub[1]}">{hub[0]}</a></div><h1>{E(p['h1'])}</h1><p class="lead">{E(p['lead'])}</p>{compra}
