@@ -839,18 +839,21 @@ def main():
     hechos += T78.construir(sys.modules[__name__])
     hechos += T79.construir(sys.modules[__name__])
     hechos += T80.construir(sys.modules[__name__])
+    hechos += __import__('t90').construir(sys.modules[__name__])  # Acerca de / About
     hechos += __import__('t9').aplicar(sys.modules[__name__])  # T9: previews reales, qué incluye, demo gratis
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
               "/calculadora-mercado-libre/": ML_TOOL_PATH or ppath("ml"),
               "/en/planner-2027-pdf/": "/en/2027-planners/printable-planner-2027/",
-              "/finanzas-2027/": "/presupuesto-2027-excel/", "/agenda-2027/": "/agenda-2027-semanal-para-imprimir/"}
+              "/finanzas-2027/": "/presupuesto-2027-excel/", "/agenda-2027/": "/agenda-2027-semanal-para-imprimir/",
+              "/regalos/": "/kit-organiza-tu-2027/", "/about-us/": "/en/about/"}
     for o, n in viejas.items():
         redirect(o, n)
     sitemap()
     notfound()
     enlaces()
     __import__("t77").aplicar(RAIZ)  # T77: línea de compra temprana
+    __import__("t90").aplicar(RAIZ)  # T90: conversión páginas top Google
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
     sin = [k for k, (u, _) in CHECKOUTS.items() if not u and k != "kit"]
