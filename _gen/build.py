@@ -232,7 +232,7 @@ def footer(lang, extra="", tools_js=False):
     return f"""{extra}
 {lead_form(lang)}
 <footer><div class="wrap cols">
-<div><p class="fh">{MARCA}</p><p>{U['foot_txt']}</p><p>{U['foot_legal']}</p><p id="reembolso"><b>{U['reemb_h']}.</b> {U['reemb_p']}</p></div>
+<div><p class="fh">{MARCA}</p><p>{U['foot_txt']}</p><p>{U['foot_legal']}</p><p><a href="{'/acerca/' if lang == 'es' else '/en/about/'}">{'Acerca de tukit' if lang == 'es' else 'About tukit'}</a></p><p id="reembolso"><b>{U['reemb_h']}.</b> {U['reemb_p']}</p></div>
 <div><p class="fh">{U['foot_prod']}</p>{prods}</div>
 <div><p class="fh">{U['foot_tools']}</p><a href="{U['tools_path']}">{U['tools_name']}</a>{tools}</div>
 {guias}
@@ -859,6 +859,7 @@ def main():
     __import__("t90").aplicar(RAIZ)  # T90: conversión páginas top Google
     __import__("t95").aplicar(RAIZ)  # T95: bloque calendarios por país
     __import__("t91").aplicar(RAIZ)  # T91: títulos/meta para CTR (trafico/ctr-titulos.csv)
+    __import__("t96").aplicar(RAIZ)  # T96: enlazado interno hacia páginas con impresiones (trafico/enlazado-interno.csv)
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
     sin = [k for k, (u, _) in CHECKOUTS.items() if not u and k != "kit"]
