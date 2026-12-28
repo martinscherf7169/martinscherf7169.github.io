@@ -383,7 +383,7 @@ def compra(g, lang, pagina):
     href = (url + ("&" if "?" in url else "?") + f"utm_source=sitio&utm_medium=organico&utm_campaign=dinero-vida&utm_content={pagina}") if url else "#"
     hid = "" if url else " hidden"
     return (f'<div class="t77-top dv-buy" data-dv-prod="{slug}"{hid} style="margin:14px 0 4px;padding:10px 12px;border:1px solid rgba(0,0,0,.12);border-radius:10px;'
-            f'display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.92rem;background:rgba(255,255,255,.6)"><span style="flex:1 1 220px"><b>{t[0]}:</b> {E(nom)}{pre}</span>'
+            f'display:{"none" if hid else "flex"};flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.92rem;background:rgba(255,255,255,.6)"><span style="flex:1 1 220px"><b>{t[0]}:</b> {E(nom)}{pre}</span>'
             f'<a class="btn" style="padding:8px 14px;font-size:.9rem" href="{E(href)}" rel="nofollow noopener" data-buy="dv-{slug}">{t[1]} →</a></div>')
 
 
