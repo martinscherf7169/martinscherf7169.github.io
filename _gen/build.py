@@ -841,6 +841,7 @@ def main():
     hechos += T79.construir(sys.modules[__name__])
     hechos += T80.construir(sys.modules[__name__])
     hechos += T11.construir(sys.modules[__name__])
+    hechos += __import__('dinero_vida').construir(sys.modules[__name__])  # Dinero y vida (despido, hijos, deudas)
     hechos += __import__('t90').construir(sys.modules[__name__])  # Acerca de / About
     hechos += __import__('t9').aplicar(sys.modules[__name__])  # T9: previews reales, qué incluye, demo gratis
     # URLs viejas (sitio AR del 14/12/2026) -> universales
