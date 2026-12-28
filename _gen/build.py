@@ -854,6 +854,7 @@ def main():
     enlaces()
     __import__("t77").aplicar(RAIZ)  # T77: línea de compra temprana
     __import__("t90").aplicar(RAIZ)  # T90: conversión páginas top Google
+    __import__("t91").aplicar(RAIZ)  # T91: títulos/meta para CTR (trafico/ctr-titulos.csv)
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
     sin = [k for k, (u, _) in CHECKOUTS.items() if not u and k != "kit"]
