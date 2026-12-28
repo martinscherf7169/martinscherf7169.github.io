@@ -861,6 +861,7 @@ def main():
     __import__("t95").aplicar(RAIZ)  # T95: bloque calendarios por país
     __import__("t91").aplicar(RAIZ)  # T91: títulos/meta para CTR (trafico/ctr-titulos.csv)
     __import__("t96").aplicar(RAIZ)  # T96: enlazado interno hacia páginas con impresiones (trafico/enlazado-interno.csv)
+    __import__("t97").aplicar(RAIZ)  # T97: ampliar páginas en posición 5-20 de GSC (FAQ/tabla) + enlaces contextuales + Acerca (trafico/gsc-oportunidades.csv)
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
     sin = [k for k, (u, _) in CHECKOUTS.items() if not u and k != "kit"]
