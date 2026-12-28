@@ -249,7 +249,7 @@ def paginas(B):
              faq=[Q("Does it work in Google Sheets?", "Yes. In Google Drive choose New › File upload, then open it with Google Sheets. All formulas work."),
                   Q("Which currency does it use?", "None is fixed: amounts are plain numbers, so it works in any currency."),
                   Q("What does the paid version add?", "<a href=\"/en/money-reset-2027/\">Money Reset 2027</a> adds daily expense tracking, savings goals, a debt plan and charts.")]),
-    ] + __import__("t60b").paginas()  # tanda 2
+    ] + __import__("t60b").paginas() + __import__("t95").paginas()  # tanda 2 + T95
 
 
 def construir(B):

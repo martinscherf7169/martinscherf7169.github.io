@@ -47,6 +47,7 @@ PAGINAS = {
         [("/en/2027-planner-by-use/", "2027 planner by use"), ("/en/2027-planners/printable-planner-2027/", "Printable 2027 planner"),
          ("/en/tools/printable-habit-tracker/", "Printable habit tracker")]),
 }
+PAGINAS.update(__import__("t95").t90_paginas())  # T95: calendarios por país
 TX = {"es": ("Lo que ganás con la versión paga", "Comprar ahora", "Páginas relacionadas", "Pago único · descarga inmediata · garantía de 7 días"),
       "en": ("What the paid version gets you", "Buy now", "Related pages", "One-time payment · instant download · 7-day money-back guarantee")}
 
