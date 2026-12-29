@@ -305,8 +305,8 @@ def aplicar(root):
     for dest, origenes in L.items():
         for org, frase in origenes:
             f, s = _leer(root, org)
-            if s is None:
-                print("T97 AVISO: origen inexistente", org)
+            if s is None or "</main>" not in s:
+                print("T97 AVISO: origen inexistente o redirección", org)
                 continue
             href = f'href="/{dest}/"'
             if f'data-t97="{dest}"' in s:

@@ -17,6 +17,7 @@ LISTA = [
  ("dir", "Huzzler", "https://huzzler.so/products/CFfWZLT4iP/tukit-com-ar", "Ficha del producto en Huzzler.", "Product page on Huzzler."),
  ("dir", "PeerPush", "https://peerpush.com/p/planisheets", "Ficha de Planisheets en PeerPush.", "Planisheets profile on PeerPush."),
  ("dir", "IndieTools", "https://www.indietools.app/products/planisheets", "Directorio de herramientas de makers independientes.", "Directory of indie maker tools."),
+ ("dir", "Dofollow.Tools", "https://dofollow.tools/product/planisheets-herramientas-gratis", "Ficha de las herramientas gratis en Dofollow.Tools.", "Free tools listing on Dofollow.Tools."),
  ("dir", "SumoDir", "https://sumodir.com/item/planisheets-tukit", "Ficha con descripción completa de las herramientas.", "Listing with a full description of the tools."),
  ("dir", "Awesome Indie", "https://awesomeindie.com/product/planisheets", "Página de producto de Planisheets.", "Planisheets product page."),
  ("dir", "Indie Hackers", "https://www.indiehackers.com/product/planisheets", "Página de producto en Indie Hackers.", "Product page on Indie Hackers."),
