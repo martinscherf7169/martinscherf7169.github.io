@@ -29,6 +29,7 @@ import t78 as T78  # noqa: E402  (T78: tanda SEO 3, long tail)
 import t79 as T79  # noqa: E402  (T79: tanda SEO 4, long tail)
 import t80 as T80  # noqa: E402  (T80: tanda SEO 5, Año Nuevo / enero)
 import t11 as T11  # noqa: E402  (T11: Etsy Seller Pro Kit, CTA + long tail EN)
+import t12 as T12  # noqa: E402  (T12: Kit Pro Mercado Libre AR, CTA + long tail ES)
 try:
     from herramientas import HERRAMIENTAS  # noqa: E402  (T20)
 except ImportError:
@@ -559,7 +560,7 @@ def tool_page(t, lang):
 <section class="tool-hero"><div class="wrap"><div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{U['tools_path']}">{U['tools_name']}</a></div>
 <h1>{x['h1']}</h1><p class="lead">{x['lead']}</p><p class="meta">{rev_txt}</p></div></section>
 <section class="tool-sec"><div class="wrap">{x['tool_html']}</div></section>
-{calc_cta}{T11.cta_tool() if t["id"] == "etsy" and lang == "en" else ""}{cta}
+{calc_cta}{T11.cta_tool() if t["id"] == "etsy" and lang == "en" else ""}{T12.cta_tool() if t["id"] == "ml" and lang == "es" else ""}{cta}
 <section><div class="wrap"><article class="art" style="padding-top:0">{x['cuerpo_html']}
 {f'<h2>{U["k_faq"]}</h2><div class="faq">{faq_html(x["faq"])}</div>' if x.get('faq') else ''}
 {f'<h2>{U["fuentes"]}</h2><ul class="src">{fuentes}</ul><p class="meta">{rev_txt}</p>' if fuentes else ''}
@@ -842,6 +843,7 @@ def main():
     hechos += T80.construir(sys.modules[__name__])
     hechos += T11.construir(sys.modules[__name__])
     hechos += __import__('dinero_vida').construir(sys.modules[__name__])  # Dinero y vida (despido, hijos, deudas)
+    hechos += T12.construir(sys.modules[__name__])
     hechos += __import__('t90').construir(sys.modules[__name__])  # Acerca de / About
     hechos += __import__('t52').construir(sys.modules[__name__])  # Encontranos en la web / Find us
     hechos += __import__('t9').aplicar(sys.modules[__name__])  # T9: previews reales, qué incluye, demo gratis
