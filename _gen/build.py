@@ -847,6 +847,7 @@ def main():
     hechos += __import__('t90').construir(sys.modules[__name__])  # Acerca de / About
     hechos += __import__('t52').construir(sys.modules[__name__])  # Encontranos en la web / Find us
     hechos += __import__('t4_gsc1030').construir(sys.modules[__name__])  # T4: URL nueva del ciclo GSC 10-30 (trafico/gsc-10-30.csv)
+    hechos += __import__('t98_landings').construir(sys.modules[__name__])  # T98: landings de kits + Semana Santa/puentes 2027 (páginas nuevas)
     hechos += __import__('t9').aplicar(sys.modules[__name__])  # T9: previews reales, qué incluye, demo gratis
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
@@ -866,6 +867,7 @@ def main():
     __import__("t96").aplicar(RAIZ)  # T96: enlazado interno hacia páginas con impresiones (trafico/enlazado-interno.csv)
     __import__("t97").aplicar(RAIZ)  # T97: ampliar páginas en posición 5-20 de GSC (FAQ/tabla) + enlaces contextuales + Acerca (trafico/gsc-oportunidades.csv)
     __import__("t4_gsc1030").aplicar(RAIZ)  # T4: después de t96/t97, no pisa páginas en medición
+    __import__("t98_landings").aplicar(RAIZ)  # T98: enlace en /guias/ a las páginas de feriados
     for h in hechos:
         print("ok", os.path.relpath(h, RAIZ))
     sin = [k for k, (u, _) in CHECKOUTS.items() if not u and k != "kit"]
