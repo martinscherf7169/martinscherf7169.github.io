@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de ahorro | Tukit</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://tukit.com.ar/herramientas/calculadora-de-ahorro/"><style>*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#18203a;background:#fff}
+.w{padding:14px 16px}h1{font-size:17px;margin:0 0 10px}form{display:grid;gap:9px}label{display:grid;gap:3px;font-size:13px;font-weight:600}
+input,select{font:inherit;padding:8px 10px;border:1px solid #c9cfdb;border-radius:8px;width:100%}.out{margin-top:12px;padding:12px;background:#f3f6fb;border-radius:10px}
+.res{font-size:24px;font-weight:800;color:#0f766e}.row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px solid #e3e7ef}
+.brand{margin-top:12px;font-size:12px;text-align:right}.brand a{color:#0f766e;font-weight:700;text-decoration:none}.tool{display:block}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:9px}</style>
+<script data-goatcounter="https://planisheets.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head>
+<body><div class="w"><h1>Calculadora de ahorro</h1><form oninput="c()"><label>Meta de ahorro<input name="g" type="number" min="0" step="any" value="1000000"></label>
+<label>Lo que ya tienes ahorrado<input name="a" type="number" min="0" step="any" value="100000"></label>
+<label>Plazo (meses)<input name="n" type="number" min="1" step="1" value="12"></label>
+<label>Interés anual (%) — opcional<input name="r" type="number" min="0" step="any" value="0"></label></form>
+<div class="out" aria-live="polite"><div>Necesitas ahorrar por mes</div><div class="res" id="m"></div>
+<div class="row"><span>Total que aportas</span><b id="t"></b></div><div class="row"><span>Intereses ganados</span><b id="i"></b></div></div>
+<script>var f=document.forms[0];function c(){var g=+f.g.value||0,a=+f.a.value||0,n=Math.max(1,Math.round(+f.n.value||1)),i=(+f.r.value||0)/1200,m;
+if(!i)m=Math.max(0,(g-a)/n);else{var q=Math.pow(1+i,n);m=Math.max(0,(g-a*q)*i/(q-1))}var F=function(v){return '$'+Math.round(v).toLocaleString('es-AR')};
+document.getElementById('m').textContent=F(m);document.getElementById('t').textContent=F(m*n);document.getElementById('i').textContent=F(Math.max(0,g-a-m*n))}c()</script>
+<p class="brand"><a href="https://tukit.com.ar/herramientas/calculadora-de-ahorro/?utm_source=embed&amp;utm_medium=iframe" target="_blank" rel="noopener">Calculadora de Tukit</a> · <a href="https://tukit.com.ar/" target="_blank" rel="noopener">tukit.com.ar</a></p></div></body></html>

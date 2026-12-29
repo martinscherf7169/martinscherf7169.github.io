@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de indemnización por despido (Argentina 2027) | Tukit</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://tukit.com.ar/calculadora-indemnizacion-despido-argentina-2027/"><style>*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#18203a;background:#fff}
+.w{padding:14px 16px}h1{font-size:17px;margin:0 0 10px}form{display:grid;gap:9px}label{display:grid;gap:3px;font-size:13px;font-weight:600}
+input,select{font:inherit;padding:8px 10px;border:1px solid #c9cfdb;border-radius:8px;width:100%}.out{margin-top:12px;padding:12px;background:#f3f6fb;border-radius:10px}
+.res{font-size:24px;font-weight:800;color:#0f766e}.row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px solid #e3e7ef}
+.brand{margin-top:12px;font-size:12px;text-align:right}.brand a{color:#0f766e;font-weight:700;text-decoration:none}.tool{display:block}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:9px}</style>
+<script data-goatcounter="https://planisheets.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head>
+<body><div class="w"><h1>Calculadora de indemnización por despido (Argentina 2027)</h1><div class="tool" id="calc-dv"><form autocomplete="off" oninput="dvCalc(this)" style="display:grid;gap:10px">
+<label>Fecha de ingreso<input name="ing" type="date" value="2021-03-01"></label>
+<label>Fecha de despido (último día trabajado)<input name="egr" type="date" value="2027-02-12"></label>
+<label>Mejor remuneración mensual, normal y habitual del último año (bruta, sin aguinaldo)<input name="s" type="number" min="0" step="any" value="1200000"></label>
+<label>Tope del convenio: promedio de remuneraciones del CCT (opcional; dejá 0 si no sabés o estás fuera de convenio)<input name="c" type="number" min="0" step="any" value="0"></label>
+<label>Días de vacaciones de este año ya gozados<input name="vg" type="number" min="0" step="1" value="0"></label>
+<label>¿Te dieron preaviso por escrito?<select name="p"><option value="0" selected>No (despido sin preaviso)</option><option value="1">Sí, trabajé el preaviso</option></select></label></form>
+<div class="out" aria-live="polite"><div>Total estimado (bruto)</div><div class="res" data-o="t"></div>
+<div class="row"><span>Antigüedad</span><b data-o="a"></b></div>
+<div class="row"><span>Indemnización por antigüedad (art. 245)</span><b data-o="i"></b></div>
+<div class="row"><span>Preaviso omitido (arts. 231/232) + SAC</span><b data-o="pr"></b></div>
+<div class="row"><span>Integración mes de despido (art. 233) + SAC</span><b data-o="in"></b></div>
+<div class="row"><span>Días trabajados del mes</span><b data-o="d"></b></div>
+<div class="row"><span>SAC proporcional del semestre</span><b data-o="sac"></b></div>
+<div class="row"><span>Vacaciones no gozadas (art. 156) + SAC</span><b data-o="v"></b></div>
+<p data-o="m" style="font-size:.85rem;margin:.6em 0 0"></p></div></div><script>function dvCalc(f){var o=function(k){return f.parentNode.querySelector('[data-o='+k+']')},n=function(x){return '$'+Math.round(x).toLocaleString('es-AR')},
+I=new Date(f.ing.value+'T12:00'),X=new Date(f.egr.value+'T12:00'),s=+f.s.value||0,c=+f.c.value||0,vg=+f.vg.value||0,pre=f.p.value=='1';
+if(isNaN(I)||isNaN(X)||X<I){o('t').textContent='—';o('m').textContent='Revisá las fechas.';return}
+var y=X.getFullYear()-I.getFullYear(),mm=X.getMonth()-I.getMonth(),dd=X.getDate()-I.getDate();if(dd<0){mm--;dd+=30}if(mm<0){y--;mm+=12}
+var prueba=(y==0&&mm<6),anios=y+((mm>3||(mm==3&&dd>0))?1:0);anios=Math.max(anios,1);
+var base=c>0?Math.min(s,Math.max(3*c,0.67*s)):s,ind=prueba?0:anios*base;
+var dm=new Date(X.getFullYear(),X.getMonth()+1,0).getDate(),dia=X.getDate(),diario=s/30;
+var prm=prueba||pre?0:(y>=5&&(y>5||mm>0||dd>0)?2:1),prv=prm*s*13/12;
+var inv=(prueba||pre||dia==dm)?0:diario*(dm-dia)*13/12;
+var trab=dia==dm?s:diario*Math.min(dia,30);
+var sem0=new Date(X.getFullYear(),X.getMonth()<6?0:6,1),ini=I>sem0?I:sem0,dsem=X.getMonth()<6?181:184,dtrab=Math.floor((X-ini)/864e5)+1,sac=s/2*dtrab/dsem;
+var a31=new Date(X.getFullYear(),11,31),ya=(a31-I)/(365.25*864e5),dv=ya<=5?14:ya<=10?21:ya<=20?28:35;
+var ia=new Date(X.getFullYear(),0,1),ini2=I>ia?I:ia,dan=Math.floor((X-ini2)/864e5)+1,vd=Math.max(dv*dan/365-vg,0),vac=s/25*vd*13/12;
+var t=ind+prv+inv+trab+sac+vac;o('t').textContent=n(t);o('a').textContent=y+' años, '+mm+' meses, '+dd+' días';o('i').textContent=prueba?'No corresponde (período de prueba)':n(ind)+' ('+anios+' × '+n(base)+')';
+o('pr').textContent=prm?n(prv)+' ('+prm+(prm>1?' meses':' mes')+')':'No corresponde';o('in').textContent=inv?n(inv)+' ('+(dm-dia)+' días)':'No corresponde';
+o('d').textContent=n(trab);o('sac').textContent=n(sac);o('v').textContent=n(vac)+' ('+vd.toFixed(1)+' días)';
+o('m').textContent=(prueba?'Estás dentro de los 6 meses de período de prueba (art. 92 bis): no corresponden art. 245, preaviso ni integración; sí lo trabajado, SAC y vacaciones proporcionales. ':'')+(c>0&&base<s?'Se aplicó el tope del convenio (con el piso del 67 % de tu sueldo). ':'')+'Montos brutos: el recibo descuenta aportes de los conceptos remunerativos.';
+if(window.goatcounter&&!f._c){f._c=1;goatcounter.count({path:'calc-indemnizacion-despido',event:true})}}
+(function(){var f=document.querySelector('#calc-dv form');if(f){f._c=1;dvCalc(f);f._c=0}})()</script>
+<p class="brand"><a href="https://tukit.com.ar/calculadora-indemnizacion-despido-argentina-2027/?utm_source=embed&amp;utm_medium=iframe" target="_blank" rel="noopener">Calculadora de Tukit</a> · <a href="https://tukit.com.ar/" target="_blank" rel="noopener">tukit.com.ar</a></p></div></body></html>

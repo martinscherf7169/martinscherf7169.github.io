@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split expenses calculator for couples | Tukit</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://tukit.com.ar/en/tools/split-expenses-couple-calculator/"><style>*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#18203a;background:#fff}
+.w{padding:14px 16px}h1{font-size:17px;margin:0 0 10px}form{display:grid;gap:9px}label{display:grid;gap:3px;font-size:13px;font-weight:600}
+input,select{font:inherit;padding:8px 10px;border:1px solid #c9cfdb;border-radius:8px;width:100%}.out{margin-top:12px;padding:12px;background:#f3f6fb;border-radius:10px}
+.res{font-size:24px;font-weight:800;color:#0f766e}.row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px solid #e3e7ef}
+.brand{margin-top:12px;font-size:12px;text-align:right}.brand a{color:#0f766e;font-weight:700;text-decoration:none}.tool{display:block}
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:9px}</style>
+<script data-goatcounter="https://planisheets.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head>
+<body><div class="w"><h1>Split expenses calculator for couples</h1><form oninput="c()"><div class="pj"><label>Partner 1 income<input name="a" type="number" min="0" step="any" value="5000"></label>
+<label>Partner 2 income<input name="b" type="number" min="0" step="any" value="3000"></label></div>
+<label>Shared monthly expenses (rent, food, bills…)<input name="g" type="number" min="0" step="any" value="3200"></label>
+<label>How to split<select name="m"><option value="p">Proportional to income</option><option value="h">50/50</option></select></label></form>
+<div class="out" aria-live="polite"><div>Partner 1 / Partner 2 pay</div><div class="res" id="r"></div>
+<div class="row"><span>% of each income</span><b id="p"></b></div><div class="row"><span>Left for each</span><b id="q"></b></div></div>
+<script>var f=document.forms[0];function c(){var a=+f.a.value||0,b=+f.b.value||0,g=+f.g.value||0,s=f.m.value=='h'||a+b==0?.5:a/(a+b),A=g*s,B=g-A,
+F=function(v){return '$'+Math.round(v).toLocaleString('en-US')},P=function(x,y){return y?Math.round(x/y*100)+'%':'—'};
+document.getElementById('r').textContent=F(A)+' / '+F(B);document.getElementById('p').textContent=P(A,a)+' / '+P(B,b);document.getElementById('q').textContent=F(a-A)+' / '+F(b-B)}c()</script>
+<p class="brand"><a href="https://tukit.com.ar/en/tools/split-expenses-couple-calculator/?utm_source=embed&amp;utm_medium=iframe" target="_blank" rel="noopener">Calculator by Tukit</a> · <a href="https://tukit.com.ar/en/" target="_blank" rel="noopener">tukit.com.ar</a></p></div></body></html>

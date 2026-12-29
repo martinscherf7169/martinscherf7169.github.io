@@ -848,6 +848,7 @@ def main():
     hechos += __import__('t52').construir(sys.modules[__name__])  # Encontranos en la web / Find us
     hechos += __import__('t4_gsc1030').construir(sys.modules[__name__])  # T4: URL nueva del ciclo GSC 10-30 (trafico/gsc-10-30.csv)
     hechos += __import__('t98_landings').construir(sys.modules[__name__])  # T98: landings de kits + Semana Santa/puentes 2027 (páginas nuevas)
+    hechos += __import__('t84_enlaces').construir(sys.modules[__name__])  # T84: calculadoras insertables + estudios citables (páginas nuevas)
     hechos += __import__('t9').aplicar(sys.modules[__name__])  # T9: previews reales, qué incluye, demo gratis
     # URLs viejas (sitio AR del 14/12/2026) -> universales
     viejas = {"/planilla-gastos-mensuales-excel/": ppath("presupuesto"), "/agenda-2027-imprimible-pdf/": ppath("planner"),
