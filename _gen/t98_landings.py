@@ -138,6 +138,18 @@ def caja(d, k, pos):
 <p style="margin:10px 0 0;font-size:.85rem">✔ {t['gar']}</p></div>"""
 
 
+X = {'kit-despido-argentina': ('Te despidieron: qué responder, qué plazos corren y cuánto te tienen que pagar', ['Telegramas y cartas documento listos para completar y enviar', 'Planilla que calcula tu liquidación final con tu sueldo y tus fechas', 'Checklist de 30 días para no dejar vencer plazos'], [('1-modelos-telegrama-laboral', 'Modelos de telegrama laboral (Word)'), ('4-planilla-liquidacion-final', 'Planilla de liquidación final (Excel)'), ('3-checklist-primeros-30-dias', 'Checklist de los primeros 30 días (PDF)')]), 'kit-separacion-con-hijos': ('Te separas con hijos: organiza tiempos, gastos y bienes sin pelear cada detalle', ['Plan de parentalidad editable para acordar días, vacaciones y decisiones', 'Planilla de calendario, gastos compartidos y bienes', 'Todo ordenado para llevar a la mediación o al abogado'], [('1-plan-de-parentalidad', 'Plan de parentalidad (Word)'), ('2-planilla-calendario-gastos-y-bienes', 'Planilla de calendario, gastos y bienes (Excel)')]), 'co-parenting-kit': ('Separating with kids? Agree on schedules, expenses and assets without fighting over every detail', ['Editable co-parenting plan: schedules, holidays and decisions', 'Spreadsheet for the calendar, shared child expenses and assets', 'Everything organized to bring to mediation or your lawyer'], [('1-co-parenting-plan', 'Co-parenting plan (Word)'), ('2-calendar-expenses-and-assets-spreadsheet', 'Calendar, expenses & assets spreadsheet (Excel)')]), 'kit-negociar-deudas': ('No llegas a pagar tus deudas: negocia quitas y planes de pago con un método claro', ['Cartas modelo para pedir quita, plan de pagos o validación de la deuda', 'Guion para las llamadas con acreedores y cobradores', 'Planilla bola de nieve y avalancha para salir de deudas en orden'], [('1-cartas-modelo', 'Cartas modelo (Word)'), ('4-planilla-bola-de-nieve-y-avalancha', 'Planilla bola de nieve y avalancha (Excel)')]), 'debt-negotiation-kit': ("Can't keep up with your debts? Negotiate settlements and payment plans with a clear method", ['Letter templates to request a settlement, payment plan or debt validation', 'Phone script for calls with creditors and collectors', 'Snowball & avalanche payoff planner to get out of debt in order'], [('1-debt-letter-templates', 'Debt letter templates (Word)'), ('4-debt-payoff-planner-snowball-avalanche', 'Debt payoff planner (Excel)')])}
+
+
+def prev(k):
+    es = k['lang'] == 'es'
+    _, _, ims = X[k['slug']]
+    figs = ''.join(f'<figure style="margin:0"><img src="/img/kits/{f}.webp" alt="{E(c)}" loading="lazy" width="700" style="width:100%;height:320px;object-fit:cover;object-position:top;border:1px solid rgba(0,0,0,.15);border-radius:8px;background:#fff"><figcaption style="font-size:.85rem;margin-top:4px">{E(c)}</figcaption></figure>' for f, c in ims)
+    t = 'Vista previa: así son los archivos' if es else 'Preview: what the files look like'
+    n = 'Capturas reales de los archivos del kit (los datos son de ejemplo).' if es else 'Real screenshots of the kit files (sample data).'
+    return f'<h2>{t}</h2><p style="font-size:.9rem">{n}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0">{figs}</div>'
+
+
 def kit_page(B, k, d):
     lang, es, pth = k["lang"], k["lang"] == "es", path_kit(k)
     t, U, home = TXT[lang], B.I.UI[lang], ("/" if k["lang"] == "es" else "/en/")
@@ -153,9 +165,9 @@ def kit_page(B, k, d):
     gr = "".join(f'<li><a href="{u}">{E(n)}</a></li>' for u, n in k["gratis"])
     av = f'<p class="dv-aviso" style="font-size:.85rem;padding:10px 12px;border-left:4px solid #b45309;background:rgba(180,83,9,.07);margin:14px 0"><b>{t["aviso"]}:</b> {E(k["aviso"])}</p>'
     h += f"""<main><section class="hero"><span class="blob a"></span><span class="blob b"></span><div class="wrap" style="grid-template-columns:1fr"><div>
-<div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{k['hub'][1]}">{k['hub'][0]}</a></div><h1>{E(k['h1'])}</h1><p class="lead">{E(k['lead'])}</p>
-{caja(d, k, 'hero')}<p style="margin-top:8px;font-size:.85rem;opacity:.8">{t['upd']}</p></div></div></section>
-<section><div class="wrap"><article class="art"><h2>{t['prob']}</h2>{k['problema']}<h2>{t['inc']}</h2><ul>{inc}</ul>{caja(d, k, 'medio')}
+<div class="crumbs"><a href="{home}">{U['home_name']}</a> › <a href="{k['hub'][1]}">{k['hub'][0]}</a></div><h1>{E(X[k['slug']][0])}</h1><p style="margin:4px 0 8px;font-weight:700">{E(k['h1'])}</p><ul style="margin:0 0 4px;padding-left:1.2em">{''.join(f'<li>{E(b)}</li>' for b in X[k['slug']][1])}</ul>
+{caja(d, k, 'hero')}<p class="lead" style="font-size:1rem">{E(k['lead'])}</p><p style="margin-top:8px;font-size:.85rem;opacity:.8">{t['upd']}</p></div></div></section>
+<section><div class="wrap"><article class="art"><h2>{t['prob']}</h2>{k['problema']}{prev(k)}<h2>{t['inc']}</h2><ul>{inc}</ul>{caja(d, k, 'medio')}
 <h2>{t['gr']}</h2><p>{t['gr_p']}</p><ul>{gr}<li><a href="{k['hub'][1]}">{k['hub'][0]}</a></li></ul>{av}</article></div></section>
 <section class="alt"><div class="wrap"><article class="art"><h2>{U['k_faq']}</h2><div class="faq">{B.faq_html(faq)}</div>{caja(d, k, 'final')}</article></div></section></main>"""
     h += B.footer(lang)
